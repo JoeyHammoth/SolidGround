@@ -90,6 +90,18 @@
       "deprecated": false
     },
     {
+      "version": "0.13.15",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.9.8",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-11-29T16:36:48.145Z",
+      "deprecated": false
+    },
+    {
       "version": "0.13.14",
       "tag": null,
       "stability": "stable",
@@ -112,18 +124,6 @@
       "clean": null,
       "publishedAt": "2026-08-10T01:26:50.047Z",
       "deprecated": false
-    },
-    {
-      "version": "0.13.12",
-      "tag": null,
-      "stability": "stable",
-      "phase": "stable",
-      "solidRange": "^1.8.15",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-06-30T23:43:36.528Z",
-      "deprecated": false
     }
   ],
   "upstream": {
@@ -139,14 +139,14 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-11-29T11:58:07.376Z",
+  "checkedAt": "2026-11-30T13:43:08.780Z",
   "tested": {
     "solid": "2.0.4",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 6595757,
+  "downloadsWeekly": 6601115,
   "links": {
     "npm": "https://www.npmjs.com/package/@kobalte/core",
     "repository": "https://github.com/kobaltedev/kobalte",
