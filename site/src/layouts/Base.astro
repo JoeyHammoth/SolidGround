@@ -1,6 +1,10 @@
 ---
-import { AUDIT_DAYS } from "@solid-ground/smoke/status";
-import { apiCheck, controls } from "../lib/data";
+import {
+  API_CHECK_MAX_AGE_HOURS,
+  AUDIT_DAYS,
+  apiCheckStale,
+} from "@solid-ground/smoke/status";
+import { apiCheck, controls, relativeAge } from "../lib/data";
 import { fixtureTooltip } from "../lib/fixture-status.js";
 
 interface Props {
@@ -14,9 +18,12 @@ const gateNote = controls.auditMet
   ? "The two-week control gate is met; new passes may publish"
   : `${remaining} more clean control day(s) before new smoke passes publish`;
 // The badge is the one place every page shows, so the deployed API's last
-// check rides along: a drift is visible without opening the health page.
+// check rides along: a drift is visible without opening the health page. A
+// passing check from days ago is not the same claim as one from an hour ago,
+// and past the nightly window it stops proving the recorder still runs, so the
+// tooltip names the age too and says when it has gone quiet.
 const apiNote = apiCheck
-  ? `API check ${apiCheck.ok ? "passed" : "failed"} ${apiCheck.checkedAt ?? "at an unrecorded time"}`
+  ? `API check ${apiCheck.ok ? "passed" : "failed"} ${apiCheck.checkedAt ? `${apiCheck.checkedAt} (${relativeAge(apiCheck.checkedAt)})` : "at an unrecorded time"}${apiCheckStale(apiCheck.checkedAt) ? `, older than ${API_CHECK_MAX_AGE_HOURS} hours, so the recorder may have stopped recording` : ""}`
   : "API check not recorded yet";
 // The badge is also the only place a reader on an arbitrary page learns that
 // the gate counts a recording that trails the deployed answer.

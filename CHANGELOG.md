@@ -8,6 +8,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- The header badge's tooltip names how old the recorded API check is and, past
+  the nightly window, says the recorder may have stopped. The badge is the only
+  place every page shows, so a quiet `live API` job is visible from anywhere,
+  not just `/health/`.
 - A test builds the site from a dataset whose recorded API check is three days
   old and asserts the published `/health/` banner: the helper was covered, but
   only the built page proves the warning reaches a reader.
