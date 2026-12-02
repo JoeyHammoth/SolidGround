@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
-import { gateState } from "@solid-ground/smoke/status";
-import { apiCheck, controls, deployValidation } from "../lib/data";
+import { API_CHECK_MAX_AGE_HOURS, apiCheckStale, gateState } from "@solid-ground/smoke/status";
+import { apiCheck, controls, deployValidation, relativeAge } from "../lib/data";
 import { describeFixtureStatus, refreshOutcome } from "../lib/fixture-status.js";
 
 export const GET: APIRoute = () => {
@@ -21,6 +21,12 @@ export const GET: APIRoute = () => {
   const fixture = recorded
     ? `Recorded gate fixture (fixtures/live/controls.json): ${describeFixtureStatus(recorded.status)}${recorded.lastRun ? ` (recorded at ${recorded.lastRun})` : ""}.${fixtureTrailer}`
     : "Recorded gate fixture (fixtures/live/controls.json): not recorded in this build.";
+  // The schema proves a check happened, not that the recorder still writes.
+  // Name the age here too, so an agent that never opens /health/ can notice a
+  // stopped live API job from the document it reads first.
+  const check = apiCheck
+    ? `Recorded deployed-API check: ${apiCheck.ok ? "passed" : "failed"} at ${apiCheck.checkedAt ?? "an unrecorded time"}${apiCheck.checkedAt ? ` (${relativeAge(apiCheck.checkedAt)})` : ""} over ${apiCheck.endpoints} endpoint(s) with ${apiCheck.problems.length} problem(s).${apiCheckStale(apiCheck.checkedAt) ? ` It is older than ${API_CHECK_MAX_AGE_HOURS} hours, so the nightly live API job may have stopped recording.` : ""}`
+    : "Recorded deployed-API check: not recorded in this edition; the nightly live API job writes one.";
 
   const body = `# Solid Ground: SolidJS 2 ecosystem compatibility data
 
@@ -70,11 +76,12 @@ The smoke matrix may only change a record after ${gate.required} clean control d
 Current: ${gate.streak} clean day(s) in a row; ${gate.remaining} more needed${gate.ready ? " (gate met)" : ""}.
 Last control run: ${gate.lastRun ?? "never"}.
 ${fixture}
-Machine-readable gate state, including the recorded fixture verdict: /api/v1/gate.json.
+Machine-readable gate state, including the recorded fixture verdict and the check's timestamp: /api/v1/gate.json.
 Control-day history with grouped failure reasons: /api/v1/controls.json.
 Dataset schema validation: ${validation}.
 Machine-readable validation summary: /api/v1/validation.json.
-Recorded deployed-API check, including the fixture verdict and blocker issue: /api/v1/api-check.json (an \`error\` body when this edition has no recorded check).
+${check}
+Machine-readable check, including the fixture verdict and blocker issue: /api/v1/api-check.json (an \`error\` body when this edition has no recorded check).
 Response schemas: https://github.com/JoeyHammoth/SolidGround/blob/main/packages/schema/schemas/gate.schema.json,
 https://github.com/JoeyHammoth/SolidGround/blob/main/packages/schema/schemas/controls.schema.json
 and https://github.com/JoeyHammoth/SolidGround/blob/main/packages/schema/schemas/validation.schema.json.

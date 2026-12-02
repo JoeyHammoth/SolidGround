@@ -37,20 +37,34 @@ describe("refreshOutcome", () => {
 describe("publicFixture", () => {
   it("publishes only what the gate schema lists", () => {
     const published = publicFixture({
+      checkedAt: "2026-11-28T01:06:11.353Z",
+      fixture: {
+        status: "behind",
+        lastRun: "2026-11-28T01:06:11.353Z",
+        refresh: "blocked",
+        issue: 83,
+      },
+    });
+    expect(published).toEqual({
       status: "behind",
       lastRun: "2026-11-28T01:06:11.353Z",
-      refresh: "blocked",
-      issue: 83,
+      checkedAt: "2026-11-28T01:06:11.353Z",
     });
-    expect(published).toEqual({ status: "behind", lastRun: "2026-11-28T01:06:11.353Z" });
     // The gate schema forbids extra properties; passing the record through is
     // what failed the deployed check on 2026-11-28.
-    expect(Object.keys(published ?? {}).sort()).toEqual(["lastRun", "status"]);
+    expect(Object.keys(published ?? {}).sort()).toEqual(["checkedAt", "lastRun", "status"]);
+  });
+
+  it("publishes a null timestamp when the record does not carry one", () => {
+    expect(
+      publicFixture({ fixture: { status: "behind", lastRun: null } }),
+    ).toEqual({ status: "behind", lastRun: null, checkedAt: null });
   });
 
   it("publishes null when there is no record", () => {
     expect(publicFixture(null)).toBeNull();
     expect(publicFixture(undefined)).toBeNull();
+    expect(publicFixture({ checkedAt: "2026-11-28T01:06:11.353Z", fixture: null })).toBeNull();
   });
 });
 

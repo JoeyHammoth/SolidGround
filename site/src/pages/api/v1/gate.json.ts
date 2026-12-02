@@ -11,12 +11,13 @@ export const GET: APIRoute = () =>
         $schema: GATE_SCHEMA_URL,
         ...gateState(controls),
         // The gate counts the recorded fixture, a batch behind the deployed
-        // answer between refreshes. Publish that verdict with the numbers so a
-        // monitor does not read a lagging streak as current. Null until a
-        // Verify run has recorded a check for this edition. Only the fields the
-        // schema lists: the refresh outcome and blocker issue stay in
-        // api-check.json, where /health/ reads them.
-        fixture: publicFixture(apiCheck?.fixture),
+        // answer between refreshes. Publish that verdict, the run and the check
+        // timestamp with the numbers so a monitor does not read a lagging streak
+        // as current, or a stale record as live. Null until a Verify run has
+        // recorded a check for this edition. Only the fields the schema lists:
+        // the refresh outcome and blocker issue stay in api-check.json, where
+        // /health/ reads them.
+        fixture: publicFixture(apiCheck),
       },
       null,
       2,

@@ -27,6 +27,12 @@
           "type": ["string", "null"],
           "format": "date-time",
           "maxLength": 40
+        },
+        "checkedAt": {
+          "description": "When the API check that produced this verdict ran. Compare it with the current time to see that a recorded verdict, like the recorder itself, has gone stale. Null when the record did not carry a timestamp; optional so a payload built before the field existed still validates.",
+          "type": ["string", "null"],
+          "format": "date-time",
+          "maxLength": 40
         }
       }
     }
