@@ -97,6 +97,8 @@ describe("/api/v1/api-check.json from a stale-fixture dataset", () => {
     expect(body.fixture).toEqual({
       status: "stale",
       lastRun: record.fixture.lastRun,
+      // The check time travels with the verdict, so a monitor can age it.
+      checkedAt: record.checkedAt,
     });
     expect(validateGateState(body)).toEqual([]);
   });
@@ -106,5 +108,11 @@ describe("/api/v1/api-check.json from a stale-fixture dataset", () => {
     expect(text).toContain("more than one batch behind");
     expect(text).toContain("blocked refresh");
     expect(text).not.toContain("until the refresh pull request is merged");
+    // The record is fixed in the past, so its age is always beyond the window.
+    expect(text).toContain(
+      "Recorded deployed-API check: failed at 2026-11-28T01:06:11.353Z",
+    );
+    expect(text).toMatch(/over 7 endpoint\(s\) with 1 problem\(s\)\./);
+    expect(text).toContain("older than 26 hours");
   });
 });

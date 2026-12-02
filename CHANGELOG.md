@@ -8,6 +8,15 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- A test builds the site from a dataset whose recorded API check is three days
+  old and asserts the published `/health/` banner: the helper was covered, but
+  only the built page proves the warning reaches a reader.
+- `/llms.txt` names the recorded API check's time and age, and says when it is
+  older than the nightly window, so an agent reading the document notices a
+  stopped `live API` job without opening `/health/`.
+- `/api/v1/gate.json` publishes the check's `checkedAt` inside `fixture` beside
+  the verdict and run, so a monitor can age a lagging recording. It is optional
+  in the schema, so a payload built before the field existed still validates.
 - `/health/` shows how old the recorded API check is, and a banner once it is
   older than the nightly cadence, so a `live API` job that stopped recording is
   visible on the page instead of only in an Actions log.

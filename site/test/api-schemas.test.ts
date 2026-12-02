@@ -46,6 +46,18 @@ describe("API response schemas", () => {
     expect(validateGateState({ ...gate, fixture: { status: "behind", lastRun: null } })).toEqual(
       [],
     );
+    // The check time is what lets a monitor age the verdict; the schema
+    // accepts it, and an edition recorded before it existed still validates.
+    expect(
+      validateGateState({
+        ...gate,
+        fixture: {
+          status: "behind",
+          lastRun: "2026-11-27T15:47:28.855Z",
+          checkedAt: "2026-11-28T01:06:11.353Z",
+        },
+      }),
+    ).toEqual([]);
   });
 
   it("rejects workflow state inside the published fixture", () => {
@@ -69,6 +81,12 @@ describe("API response schemas", () => {
     const gate = { streak: 1, required: 14, remaining: 13, ready: false, lastRun: null };
     expect(validateGateState({ ...gate, fixture: "behind" }).length).toBeGreaterThan(0);
     expect(validateGateState({ ...gate, fixture: { status: "" } }).length).toBeGreaterThan(0);
+    expect(
+      validateGateState({
+        ...gate,
+        fixture: { status: "behind", lastRun: null, checkedAt: 20261128 },
+      }).length,
+    ).toBeGreaterThan(0);
   });
 
   it("validation.json matches the validation schema in either state", async () => {

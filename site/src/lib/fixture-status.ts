@@ -41,13 +41,25 @@ export function refreshOutcome(
 /**
  * The public half of a recorded fixture, for `/api/v1/gate.json`. The refresh
  * outcome and the blocker issue belong to `/health/` and `api-check.json`; the
- * gate payload is published against a schema that lists only these two, so it
- * must not pass the whole record through.
+ * gate payload is published against a schema that lists only the verdict, the
+ * run and the check's timestamp, so it must not pass the whole record through.
+ * A monitor needs the timestamp to see that a lagging verdict is also old.
  */
 export function publicFixture(
-  fixture: { status: string; lastRun: string | null } | null | undefined,
-): { status: string; lastRun: string | null } | null {
-  return fixture ? { status: fixture.status, lastRun: fixture.lastRun } : null;
+  record:
+    | {
+        checkedAt?: string | null;
+        fixture?: { status: string; lastRun: string | null } | null;
+      }
+    | null
+    | undefined,
+): { status: string; lastRun: string | null; checkedAt: string | null } | null {
+  if (!record?.fixture) return null;
+  return {
+    status: record.fixture.status,
+    lastRun: record.fixture.lastRun,
+    checkedAt: record.checkedAt ?? null,
+  };
 }
 
 /**

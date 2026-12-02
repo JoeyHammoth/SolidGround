@@ -30,4 +30,16 @@ describe("GET /llms.txt", () => {
       : "Recorded gate fixture (fixtures/live/controls.json): not recorded in this build.";
     expect(text).toContain(fixture);
   });
+
+  it("says when no deployed-API check is recorded", async () => {
+    const text = await (await GET({} as never)).text();
+    // The golden dataset has no api-check.json; an edition built from a dataset
+    // with one names the check's time and age instead (see the stale-dataset
+    // integration test).
+    if (apiCheck) {
+      expect(text).toContain(`Recorded deployed-API check: ${apiCheck.ok ? "passed" : "failed"} at `);
+    } else {
+      expect(text).toContain("Recorded deployed-API check: not recorded in this edition");
+    }
+  });
 });
