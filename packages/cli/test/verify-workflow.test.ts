@@ -19,6 +19,7 @@ const workflow = parse(
     {
       permissions?: Record<string, string>;
       steps?: Array<{
+        id?: string;
         name?: string;
         run?: string;
         if?: string;
@@ -35,12 +36,21 @@ function stepRun(job: string, name: string): string {
 }
 
 describe("verify workflow issue wiring", () => {
-  it("lets the audit job own its issue and still exits red when stale", () => {
+  it("lets the audit job own its issue and goes red only for a new state", () => {
     expect(workflow.jobs["audit"]?.permissions?.["issues"]).toBe("write");
     const run = stepRun("audit", "Sync the audit issue");
-    expect(run).toContain("pnpm run audit:issue --stale");
+    // The outcome has to leave the step for the nudge to be conditional; a
+    // repeated state is already on record and must not fail every night.
+    expect(run).toContain("pnpm run audit:issue --stale --github-output");
     expect(run).toContain("pnpm run audit:issue --clean");
-    expect(run).toContain("exit 1");
+
+    const nudge = workflow.jobs["audit"]?.steps?.find(
+      (candidate) => candidate.name === "Fail only when the stale state is new to the issue",
+    );
+    expect(nudge?.if).toContain("steps.issue.outputs.outcome");
+    expect(nudge?.if).toContain("'created'");
+    expect(nudge?.if).toContain("'commented'");
+    expect(nudge?.run).toContain("exit 1");
   });
 
   it("validates the checked-out dataset on every run", () => {

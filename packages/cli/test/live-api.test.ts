@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   API_CHECK_PATH,
   checkLiveEndpoints,
+  checkTimestampProblems,
   compareRecordedControls,
   reportProblems,
   schemaFileName,
@@ -51,6 +52,15 @@ const API_CHECK = {
     lastRun: "2026-11-28T04:11:00Z",
     refresh: "current",
     issue: null,
+  },
+};
+
+const GATE_WITH_FIXTURE = {
+  ...GATE,
+  fixture: {
+    status: "current",
+    lastRun: "2026-11-28T04:11:00Z",
+    checkedAt: API_CHECK.checkedAt,
   },
 };
 
@@ -268,5 +278,47 @@ describe("checkLiveEndpoints", () => {
 
     expect(report.problems).toContain("/api/v1/meta.json: unreachable (HTTP 404)");
     expect(report.valid).toEqual(["/api/v1/gate.json"]);
+  });
+
+  it("fails a gate timestamp that disagrees with the recorded check", async () => {
+    const report = await checkLiveEndpoints({
+      base: "https://example.test",
+      now: Date.parse("2026-11-28T03:00:00Z"),
+      fetchJson: fetchMap({
+        "/api/v1/gate.json": GATE_WITH_FIXTURE,
+        "/api/v1/api-check.json": { ...API_CHECK, checkedAt: "2026-11-28T01:00:00Z" },
+      }),
+    });
+
+    expect(report.valid).toContain("/api/v1/gate.json");
+    expect(report.valid).toContain(API_CHECK_PATH);
+    expect(report.problems).toContain(
+      "/api/v1/gate.json: fixture.checkedAt 2026-11-28T01:06:11Z does not match /api/v1/api-check.json checkedAt 2026-11-28T01:00:00Z",
+    );
+  });
+
+  it("accepts the gate and the record naming the same check", async () => {
+    const report = await checkLiveEndpoints({
+      base: "https://example.test",
+      now: Date.parse("2026-11-28T03:00:00Z"),
+      fetchJson: fetchMap({
+        "/api/v1/gate.json": GATE_WITH_FIXTURE,
+        "/api/v1/api-check.json": API_CHECK,
+      }),
+    });
+
+    expect(report.problems.join("\n")).not.toContain("does not match");
+  });
+});
+
+describe("checkTimestampProblems", () => {
+  it("says nothing when either answer has no recorded check", () => {
+    expect(checkTimestampProblems({})).toEqual([]);
+    expect(
+      checkTimestampProblems({ "/api/v1/gate.json": GATE, [API_CHECK_PATH]: API_CHECK }),
+    ).toEqual([]);
+    expect(
+      checkTimestampProblems({ "/api/v1/gate.json": GATE_WITH_FIXTURE }),
+    ).toEqual([]);
   });
 });

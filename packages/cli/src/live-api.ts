@@ -62,6 +62,32 @@ export function staleApiCheckProblem(
   return `${API_CHECK_PATH}: recorded at ${String(checkedAt)}, ${hours} hours ago; the live API job has not recorded a check within ${API_CHECK_MAX_AGE_HOURS} hours`;
 }
 
+/**
+ * `/api/v1/gate.json` republishes the timestamp `/api/v1/api-check.json` owns,
+ * so a monitor can age the recorded fixture without fetching the whole record.
+ * Both are static files from one build; a deploy that served them out of step
+ * would let the gate's verdict look newer than the check behind it. Only names
+ * a problem when both answers carry a timestamp: null means the edition
+ * recorded no check, not that the two disagree.
+ */
+export function checkTimestampProblems(bodies: Record<string, unknown>): string[] {
+  const gate = bodies["/api/v1/gate.json"];
+  const check = bodies[API_CHECK_PATH];
+  if (typeof gate !== "object" || gate === null) return [];
+  if (typeof check !== "object" || check === null) return [];
+  const fixture = (gate as Record<string, unknown>)["fixture"];
+  const gateAt =
+    typeof fixture === "object" && fixture !== null
+      ? (fixture as Record<string, unknown>)["checkedAt"]
+      : null;
+  const checkAt = (check as Record<string, unknown>)["checkedAt"];
+  if (typeof gateAt !== "string" || typeof checkAt !== "string") return [];
+  if (gateAt === checkAt) return [];
+  return [
+    `/api/v1/gate.json: fixture.checkedAt ${gateAt} does not match ${API_CHECK_PATH} checkedAt ${checkAt}`,
+  ];
+}
+
 export type FetchJson = (url: string) => Promise<unknown>;
 
 export interface FixtureNote {
@@ -227,6 +253,8 @@ export async function checkLiveEndpoints(options: {
     valid.push(endpoint.path);
     bodies[endpoint.path] = value;
   }
+
+  problems.push(...checkTimestampProblems(bodies));
 
   const deployedControls = bodies["/api/v1/controls.json"];
   const fixture =

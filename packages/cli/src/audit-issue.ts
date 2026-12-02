@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { appendFileSync } from "node:fs";
 
 /**
  * Keep the blocked-package audit drift visible. The workflow hands this module
@@ -105,8 +106,15 @@ async function main(argv: string[]): Promise<number> {
     console.error("usage: audit-issue.ts <--stale|--clean>");
     return 2;
   }
-  const outcome = syncAuditIssue({ stale });
-  console.log(`audit issue: ${outcome}`);
+  const result = syncAuditIssueResult({ stale });
+  // The workflow reserves the red run for a state the issue had not recorded
+  // yet, and a repeated state must leave it green. It reads that from here
+  // rather than from stdout, so the nudge is a step condition, not a parse.
+  const output = process.env["GITHUB_OUTPUT"];
+  if (argv.includes("--github-output") && output) {
+    appendFileSync(output, `outcome=${result.outcome}\n`);
+  }
+  console.log(`audit issue: ${result.outcome}`);
   return 0;
 }
 

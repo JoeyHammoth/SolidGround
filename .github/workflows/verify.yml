@@ -362,16 +362,16 @@ jobs:
             echo "stale=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Sync the audit issue
+        id: issue
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           case "${{ steps.audit.outputs.stale }}" in
             true)
-              # Creates or comments, then fails the job: the issue is the durable
-              # record, the red run is the nudge.
-              pnpm run audit:issue --stale
-              exit 1
+              # Records the state and reports whether it was new, so the red
+              # run below is reserved for a change the issue had not seen.
+              pnpm run audit:issue --stale --github-output
               ;;
             false)
               pnpm run audit:issue --clean
@@ -380,6 +380,14 @@ jobs:
               echo "::notice::Audit check skipped; no issue to sync."
               ;;
           esac
+      - name: Fail only when the stale state is new to the issue
+        # A repeated state is already on record, so a nightly red run would
+        # only train a reader to ignore it. A created issue or a changed
+        # comment means the drift is news, and the run is the nudge.
+        if: steps.issue.outputs.outcome == 'created' || steps.issue.outputs.outcome == 'commented'
+        run: |
+          echo "::error::The blocked-package audit is stale and this run recorded a new state on its issue."
+          exit 1
       - name: Announce the publish gate
         # Runs even when the audit step failed: the control log is independent
         # of the note, and a met gate must not wait for a doc fix.

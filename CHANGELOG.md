@@ -8,6 +8,14 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- The blocked-package audit job goes red only when the stale state is new to
+  its issue — the issue was created or received a changed comment. A state the
+  issue already records leaves the run green, so a scheduled run no longer
+  fails every night over a note someone is already tracking.
+- `pnpm check:live` compares the check timestamp `/api/v1/gate.json` republishes
+  with the one `/api/v1/api-check.json` owns. Both are static files from one
+  build, so a deploy that served them out of step now fails instead of letting
+  the gate's fixture look newer than the recorded check behind it.
 - The header badge's tooltip names how old the recorded API check is and, past
   the nightly window, says the recorder may have stopped. The badge is the only
   place every page shows, so a quiet `live API` job is visible from anywhere,
