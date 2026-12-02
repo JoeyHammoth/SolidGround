@@ -15,6 +15,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 describe("the health page built from a stale-record dataset", () => {
   let dir: string;
   let health: string;
+  let home: string;
 
   beforeAll(() => {
     dir = mkdtempSync(path.join(tmpdir(), "sg-stale-health-"));
@@ -42,6 +43,7 @@ describe("the health page built from a stale-record dataset", () => {
       timeout: 180_000,
     });
     health = readFileSync(path.join(out, "health", "index.html"), "utf8");
+    home = readFileSync(path.join(out, "index.html"), "utf8");
   }, 180_000);
 
   afterAll(() => {
@@ -52,5 +54,14 @@ describe("the health page built from a stale-record dataset", () => {
     expect(health).toContain("(3 days ago)");
     expect(health).toContain("older than 26 hours");
     expect(health).toContain("may have stopped recording");
+  });
+
+  it("names the same age in the header badge every page carries", () => {
+    // The badge is a `title` on the gate pill; a reader on any page gets the
+    // claim without visiting /health/, so the age has to reach the markup.
+    const title = home.match(/class="pill gate[^"]*"[^>]*title="([^"]*)"/)?.[1];
+    expect(title).toContain("API check passed");
+    expect(title).toContain("(3 days ago)");
+    expect(title).toContain("older than 26 hours");
   });
 });
