@@ -27,7 +27,10 @@ still writing, so a stopped recorder is visible from outside. `/health/` shows
 the record's age and a banner once it passes that window. `/llms.txt` names the
 age too, and `/api/v1/gate.json` publishes it as `fixture.checkedAt` beside the
 verdict, so a monitor can age the lagging recording without fetching the full
-record.
+record. The check also compares that timestamp with the one
+`/api/v1/api-check.json` owns: both are static files from the same build, so a
+deploy that serves them out of step fails instead of letting the gate's verdict
+look newer than the check behind it.
 
 The scheduled `live API` job runs it, opens one issue while it fails
 (`api: issue …`), and closes it on the next passing run. It also writes
