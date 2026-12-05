@@ -1,11 +1,11 @@
 {
   "$schema": "https://raw.githubusercontent.com/JoeyHammoth/SolidGround/main/packages/schema/schemas/controls.schema.json",
   "schemaVersion": 1,
-  "streak": 4,
+  "streak": 7,
   "required": 14,
-  "remaining": 10,
+  "remaining": 7,
   "auditMet": false,
-  "lastRun": "2026-12-01T22:30:15.255Z",
+  "lastRun": "2026-12-04T05:07:47.561Z",
   "days": [
     {
       "day": "2026-11-27",
@@ -53,6 +53,30 @@
       "clean": true,
       "runs": 3,
       "at": "2026-12-01T22:30:15.255Z",
+      "failures": 0,
+      "groups": []
+    },
+    {
+      "day": "2026-12-02",
+      "clean": true,
+      "runs": 6,
+      "at": "2026-12-02T16:41:58.724Z",
+      "failures": 0,
+      "groups": []
+    },
+    {
+      "day": "2026-12-03",
+      "clean": true,
+      "runs": 3,
+      "at": "2026-12-03T03:42:06.135Z",
+      "failures": 0,
+      "groups": []
+    },
+    {
+      "day": "2026-12-04",
+      "clean": true,
+      "runs": 3,
+      "at": "2026-12-04T05:07:47.561Z",
       "failures": 0,
       "groups": []
     }
