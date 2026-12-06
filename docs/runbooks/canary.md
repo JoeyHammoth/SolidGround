@@ -11,7 +11,9 @@ a package status, a `verified` flag, or the publish gate.
 
 1. **plan** reads `data/meta.json` and plans only `channel: "next"` cells,
    capped by `max-cells` (20 by default). Controls are skipped: the stable
-   Verify workflow owns the audit.
+   Verify workflow owns the audit. An optional `shard` input (`<index>/<count>`)
+   splits the plan by a stable hash of the package name for a parallel dispatch;
+   empty runs the whole plan.
 2. **smoke** runs one cell per job through the same sandboxed runner, with
    Harden-Runner in **block** mode and a read-only token. The allowlist is the
    one `harden-egress-trial.yml` exercises against a real install and artifact
