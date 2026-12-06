@@ -47,7 +47,9 @@ what is planned.
   reusable workflow against a committed consumer fixture. M6 is waiting on
   maintainer attestations, not tooling.
 - The deployed API check now separates schema drift from a stale recorder, so an
-  old recording is not filed as a contract change.
+  old recording is not filed as a contract change. It runs as its own `Live API`
+  workflow (05:10 UTC), so a stale fixture no longer makes a green smoke matrix
+  look like a failed one.
 - A daily `Fixture drift` workflow compares `fixtures/dataset` with the edition
   on the `data` branch and keeps one issue open while statuses, `verified` flags
   or counts disagree. The fixture is what CI builds the site from, so the check
