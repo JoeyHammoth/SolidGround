@@ -1,0 +1,49 @@
+name: Rules drift
+
+on:
+  schedule:
+    # Daily, after collect and the hourly sentinel/watchdog slots.
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: rules-drift
+  cancel-in-progress: false
+
+jobs:
+  surface:
+    name: surface
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Rebuild the published Solid 2 surface
+        # The build reads tarballs and parses their entry exports; it never
+        # installs or runs a package. --out keeps the committed rules untouched.
+        run: pnpm --filter @solid-ground/scanner exec tsx src/build-surface.ts --out "$RUNNER_TEMP/surface.json"
+      - name: Compare with the committed surface
+        id: drift
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: pnpm run rules:drift -- --observed "$RUNNER_TEMP/surface.json" --github-output
+      - name: Fail only when the change is new to the issue
+        # The issue is the durable record; a state it already carries leaves the
+        # run green, so a persistent difference is not re-announced every day.
+        if: steps.drift.outputs.outcome == 'created' || steps.drift.outputs.outcome == 'commented'
+        run: |
+          echo "::error::The published Solid 2 export surface moved; review the issue the previous step names."
+          exit 1

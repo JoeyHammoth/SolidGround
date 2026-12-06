@@ -36,3 +36,5 @@ jobs:
         run: pnpm run validate registry fixtures
       - name: Build the static site and JSON API
         run: pnpm run site:build
+      - name: Check accessibility of the built site
+        run: pnpm run a11y
