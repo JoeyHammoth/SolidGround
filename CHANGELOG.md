@@ -12,7 +12,9 @@ All notable changes to this project are documented here. The format follows
   only and writes `smoke/canary.json`, published at `/api/v1/canary.json`. It
   is advisory and never touches a package record, so a failing prerelease
   cannot change a status. A batch that loses one cell keeps that package's
-  previous canary result instead of dropping it.
+  previous canary result instead of dropping it. A `next` tag that is not
+  newer than stable plans no cells: npm kept `2.0.0-rc.23` on `next` beside
+  `2.0.4`, and that is not a canary.
 - The lockfile parsers moved to `@solid-ground/lockfiles`, shared by the CLI and
   the browser checker. `/check/` now accepts a pasted or chosen
   `package.json`, `package-lock.json`, `pnpm-lock.yaml` or `yarn.lock`; the
