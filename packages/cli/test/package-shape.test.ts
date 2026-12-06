@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 interface PackageJson {
   name?: string;
   private?: boolean;
+  repository?: { type?: string; url?: string; directory?: string };
   bin?: Record<string, string>;
   files?: string[];
   scripts?: Record<string, string>;
@@ -19,6 +20,11 @@ describe("CLI package shape", () => {
   it("uses the scope decided in #127", () => {
     expect(pkg.name).toBe("@solid-ground/cli");
     expect(pkg.private).toBe(false);
+  });
+
+  it("names the repository npm provenance will match", () => {
+    expect(pkg.repository?.url).toBe("git+https://github.com/JoeyHammoth/SolidGround.git");
+    expect(pkg.repository?.directory).toBe("packages/cli");
   });
 
   it("points bin at the bundled JavaScript", () => {
