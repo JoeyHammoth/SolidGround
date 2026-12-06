@@ -81,13 +81,15 @@ record. The check also compares that timestamp with the one
 deploy that serves them out of step fails instead of letting the gate's verdict
 look newer than the check behind it.
 
-The scheduled `live API` job runs it and keeps two issues, because a stale
-recorded check is not a schema problem: drift in a published document opens
+The scheduled `Live API` workflow (`live-api.yml`, 05:10 UTC) runs it and keeps
+two issues, because a stale recorded check is not a schema problem: drift in a
+published document opens
 `api: the deployed JSON no longer matches its schemas`, while a record older
 than the window opens `api: the recorded deployed-API check is stale`. Each
 closes on the next run that clears its own condition, and the recorder issue
 goes red only when its state is new to the issue, so one late scheduled run
-does not fail the night. The job also writes
+does not fail the night. It is a separate workflow so a stale recording is red
+on its own run instead of on the smoke matrix's. It writes
 `api-check.json` to the `data` branch and redeploys, which is what the
 "Deployed API" line on `/health/` reads; a failing check is recorded there too,
 so the page never hides a bad result behind the issue.
@@ -111,7 +113,7 @@ is served rather than a screenshot of it.
 
 ### The scheduled refresh
 
-`main` requires a pull request, so the `live API` job proposes the refresh
+`main` requires a pull request, so the `Live API` workflow proposes the refresh
 instead of pushing it. When the deployed answer is newer than the recording, it
 rebuilds the fixture from `data/smoke/controls.jsonl`, force-pushes the
 `automation/api-fixture` branch and opens — or reuses — one pull request against

@@ -11,9 +11,8 @@ import { parse } from "yaml";
  * dropped step or a missing permission fails the suite instead of silently
  * disarming the nudge.
  */
-const workflow = parse(
-  readFileSync(new URL("../../../.github/workflows/verify.yml", import.meta.url), "utf8"),
-) as {
+interface Workflow {
+  on?: { schedule?: Array<{ cron: string }> };
   jobs: Record<
     string,
     {
@@ -27,24 +26,46 @@ const workflow = parse(
       }>;
     }
   >;
-};
+}
 
-function stepRun(job: string, name: string): string {
-  const step = workflow.jobs[job]?.steps?.find((candidate) => candidate.name === name);
-  expect(step, `${job} has no step named ${name}`).toBeDefined();
+function read(file: string): Workflow {
+  return parse(
+    readFileSync(new URL(`../../../.github/workflows/${file}`, import.meta.url), "utf8"),
+  ) as Workflow;
+}
+
+const verify = read("verify.yml");
+const liveApi = read("live-api.yml");
+
+/** The API job moved out of Verify; the tests still name the job, not the file. */
+function job(name: string) {
+  const found = verify.jobs[name] ?? liveApi.jobs[name];
+  expect(found, `${name} is in neither workflow`).toBeDefined();
+  return found;
+}
+
+function stepRun(jobName: string, name: string): string {
+  const step = job(jobName)?.steps?.find((candidate) => candidate.name === name);
+  expect(step, `${jobName} has no step named ${name}`).toBeDefined();
   return step?.run ?? "";
 }
 
 describe("verify workflow issue wiring", () => {
+  it("keeps the live API check out of the matrix workflow", () => {
+    expect(verify.jobs["api"]).toBeUndefined();
+    expect(liveApi.jobs["api"]).toBeDefined();
+    expect(liveApi.on?.schedule?.map((entry) => entry.cron)).toEqual(["10 5 * * *"]);
+  });
+
   it("lets the audit job own its issue and goes red only for a new state", () => {
-    expect(workflow.jobs["audit"]?.permissions?.["issues"]).toBe("write");
+    expect(job("audit")?.permissions?.["issues"]).toBe("write");
     const run = stepRun("audit", "Sync the audit issue");
     // The outcome has to leave the step for the nudge to be conditional; a
     // repeated state is already on record and must not fail every night.
     expect(run).toContain("pnpm run audit:issue --stale --github-output");
     expect(run).toContain("pnpm run audit:issue --clean");
 
-    const nudge = workflow.jobs["audit"]?.steps?.find(
+    const nudge = job("audit")?.steps?.find(
       (candidate) => candidate.name === "Fail only when the stale state is new to the issue",
     );
     expect(nudge?.if).toContain("steps.issue.outputs.outcome");
@@ -66,7 +87,7 @@ describe("verify workflow issue wiring", () => {
   });
 
   it("closes the gate reminder from the publish job", () => {
-    expect(workflow.jobs["publish"]?.permissions?.["issues"]).toBe("write");
+    expect(job("publish")?.permissions?.["issues"]).toBe("write");
     expect(stepRun("publish", "Close the gate notification")).toContain(
       "pnpm run smoke:gate --close",
     );
@@ -84,7 +105,7 @@ describe("verify workflow issue wiring", () => {
     expect(recorder).toContain("pnpm run api:issue --recorder --stale --github-output");
     expect(recorder).toContain("pnpm run api:issue --recorder --clean");
 
-    const nudge = workflow.jobs["api"]?.steps?.find(
+    const nudge = job("api")?.steps?.find(
       (candidate) => candidate.name === "Fail only when the recorder state is new to the issue",
     );
     expect(nudge?.if).toContain("steps.recorder.outputs.outcome");
@@ -99,7 +120,7 @@ describe("verify workflow issue wiring", () => {
   });
 
   it("proposes the fixture refresh as a pull request instead of pushing main", () => {
-    expect(workflow.jobs["api"]?.permissions?.["pull-requests"]).toBe("write");
+    expect(job("api")?.permissions?.["pull-requests"]).toBe("write");
     const run = stepRun("api", "Refresh the recorded API fixture");
     expect(run).toContain("pnpm run smoke:fixture");
     expect(run).toContain("automation/api-fixture");
@@ -123,7 +144,7 @@ describe("verify workflow issue wiring", () => {
   });
 
   it("turns a two-batch lag into a red run", () => {
-    const step = workflow.jobs["api"]?.steps?.find(
+    const step = job("api")?.steps?.find(
       (candidate) => candidate.name === "Fail when the recording is more than one batch behind",
     );
     expect(step?.if).toContain("'stale'");
@@ -131,7 +152,7 @@ describe("verify workflow issue wiring", () => {
   });
 
   it("can use a maintainer token, falling back to the workflow token", () => {
-    const step = workflow.jobs["api"]?.steps?.find(
+    const step = job("api")?.steps?.find(
       (candidate) => candidate.name === "Refresh the recorded API fixture",
     );
     expect(step?.env?.["GH_TOKEN"]).toContain("secrets.FIXTURE_REFRESH_TOKEN");

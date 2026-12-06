@@ -8,6 +8,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- The deployed-API check is its own `Live API` workflow at 05:10 UTC instead of
+  a job inside Verify. A stale recorded fixture, a broken endpoint or a blocked
+  refresh no longer turns a green smoke matrix red; the API run keeps its own
+  status, issues and `/health/` recording.
 - A daily `Fixture drift` workflow compares `fixtures/dataset` with the edition
   on the `data` branch and keeps one issue open while a status, `verified` flag,
   record set or count differs. The job goes red only when the drift state is new
