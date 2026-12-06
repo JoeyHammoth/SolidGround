@@ -23,6 +23,10 @@ on:
         description: Cap on package cells per batch
         type: string
         default: "3"
+      shard:
+        description: 'Shard as <index>/<count>, e.g. 0/4. Empty runs the whole plan.'
+        type: string
+        default: ""
       publish:
         description: Fold this batch into the data branch (only after the two-week gate)
         type: boolean
@@ -74,11 +78,16 @@ jobs:
           PACKAGES: ${{ inputs.packages || '@solid-primitives/storage,@solidjs/meta,@kobalte/core' }}
           MAX_CELLS: ${{ inputs.max-cells || '3' }}
           FORCE: ${{ inputs.force || 'false' }}
+          SHARD: ${{ inputs.shard || '' }}
         run: |
           set -euo pipefail
           rm -rf data/.git
           extra=()
           if [ "$FORCE" = "true" ]; then extra+=(--force); fi
+          # Package names are hashed onto shards, so the same package lands in
+          # the same slice across dispatches. A shard run is a normal batch:
+          # it still runs the controls and can still be published.
+          if [ -n "$SHARD" ]; then extra+=(--shard "$SHARD"); fi
           pnpm run smoke:plan \
             --data data \
             --packages "$PACKAGES" \

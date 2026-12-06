@@ -16,7 +16,8 @@ All notable changes to this project are documented here. The format follows
 - The smoke planner never emits more than GitHub's 256-job matrix limit and can
   split a plan with `--shard <index>/<count>`: packages are assigned by a stable
   FNV-1a hash of the package name, so a package does not move between shards
-  when the tracked set changes.
+  when the tracked set changes. Verify and Canary expose it as an optional
+  `shard` dispatch input.
 - `harden-egress-trial.yml` exercises the Harden-Runner block-mode allowlist
   against the committed consumer fixture — checkout, pnpm, the npm registry and
   an artifact upload — and against a full `@solidjs/meta` cell (install, Vite

@@ -43,6 +43,16 @@ night. The issue closes when the two editions agree again. Refreshing a record
 is the same procedure as the fixture refresh above: copy the published record,
 its index row, and `meta.json`/`solid.json` when the counts move.
 
+## Sharding a large plan
+
+One plan never exceeds GitHub's 256-job limit, and a batch is normally three
+cells. When the tracked set is larger than one batch should cover, dispatch the
+workflow once per shard with `shard: 0/4`, `1/4`, `2/4`, `3/4` (and a matching
+`max-cells`, for example `256`). Packages are assigned by a stable hash of the
+name, so each package stays in the same slice across dispatches and the slices
+together cover the plan once. A shard run is a normal batch: it runs the
+controls, records them, and can be published when the gate allows it.
+
 ## Before publishing
 
 The gate is fourteen consecutive clean control days. Read it with:

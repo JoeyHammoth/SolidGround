@@ -55,7 +55,8 @@ what is planned.
   not serve. `pnpm fixtures:drift --check` is the local form.
 - The smoke planner has a hard 256-cell ceiling and a stable
   `--shard <index>/<count>` split by package-name hash, so a larger tracked set
-  cannot emit a matrix GitHub would reject. Verify and Canary both run
+  cannot emit a matrix GitHub would reject; both dispatch forms expose it as an
+  optional input. Verify and Canary both run
   Harden-Runner in `block` mode; `harden-egress-trial.yml` proves the allowlist
   against a full import/build/types cell and an artifact upload before a change
   reaches either workflow.

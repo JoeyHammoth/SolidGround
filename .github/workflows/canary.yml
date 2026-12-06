@@ -12,6 +12,10 @@ on:
         description: Cap on canary cells per run
         type: string
         default: "20"
+      shard:
+        description: 'Shard as <index>/<count>, e.g. 0/4. Empty runs the whole plan.'
+        type: string
+        default: ""
   schedule:
     # Daily, after Verify has run and before the working day.
     - cron: "40 5 * * *"
@@ -55,14 +59,18 @@ jobs:
         id: plan
         env:
           MAX_CELLS: ${{ inputs.max-cells || '20' }}
+          SHARD: ${{ inputs.shard || '' }}
         run: |
           set -euo pipefail
           rm -rf data/.git
+          extra=()
+          if [ -n "$SHARD" ]; then extra+=(--shard "$SHARD"); fi
           pnpm run smoke:plan \
             --data data \
             --only-next \
             --no-controls \
             --max-cells "$MAX_CELLS" \
+            "${extra[@]}" \
             --out smoke-plan.json
           echo "cells=$(jq -c '.cells' smoke-plan.json)" >> "$GITHUB_OUTPUT"
           echo "count=$(jq '.cells | length' smoke-plan.json)" >> "$GITHUB_OUTPUT"
