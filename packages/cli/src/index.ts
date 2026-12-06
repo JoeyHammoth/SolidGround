@@ -104,5 +104,7 @@ async function main(): Promise<void> {
   if (blocking.length > 0) process.exitCode = 1;
 }
 
-const invoked = process.argv[1] ?? "";
-if (/index\.(?:ts|js|mts|mjs)$/.test(invoked)) await main();
+// This file is the bin entrypoint. A filename check here breaks the installed
+// package: npm runs the `.bin/solid-ground` shim, so argv[1] has no `.js`
+// suffix and the CLI would exit 0 without doing anything.
+await main();
