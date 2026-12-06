@@ -22,11 +22,13 @@ what is planned.
   `ready` in the 2026-12-05 edition.
 - Publish gate: 9 of 14 clean control days after the 2026-12-06 run, so five
   remain. `publish` stays off until 14; the design's `--skip-audit` bootstrap
-  exists but CI never passes it. The only recurring red is the fixture-lag
-  step, which #105 records until the repository permission changes.
-- Owner-only blockers: the fixture refresh cannot open its pull request until
-  the Actions PR permission is on or `FIXTURE_REFRESH_TOKEN` is set (#105), and
-  the second maintainer search is open (#10).
+  exists but CI never passes it. The recording lag that made the nightly API
+  check red is cleared: the fixture is current, and the check now runs in its
+  own `Live API` workflow rather than inside Verify.
+- Owner-only blockers: the automatic fixture refresh still cannot open its pull
+  request until the Actions PR permission is on or `FIXTURE_REFRESH_TOKEN` is
+  set; the state-based #105 closed when the fixture became current and reopens
+  if a future refresh is blocked. The second maintainer search is open (#10).
 - The canary channel is published at `/api/v1/canary.json`: the latest smoke
   cell per package against `solid-js@next`, rebuilt daily. It is advisory and
   separate from the dataset, so it can never change a status. The first

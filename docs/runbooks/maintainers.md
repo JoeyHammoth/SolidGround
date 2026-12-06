@@ -105,6 +105,43 @@ command. This repository's `.github/workflows/reusable-self-test.yml` does
 exactly that against `fixtures/reusable-consumer`, so a change to the workflow
 is exercised before it merges.
 
+### How the workflow itself is tested
+
+`.github/workflows/reusable-self-test.yml` calls the reusable workflow from the
+same repository:
+
+```yaml
+jobs:
+  consumer:
+    uses: ./.github/workflows/reusable-solid2-check.yml
+    with:
+      working-directory: fixtures/reusable-consumer
+      install-command: pnpm install --no-frozen-lockfile --ignore-workspace
+      test-command: pnpm test
+```
+
+`fixtures/reusable-consumer` is a minimal standalone package with its own
+`solid-js` dependency and an import test. The job runs when the workflow, the
+fixture or the self-test changes, so pinning, install, import and the
+resolved-version summary are exercised before a change merges. The same fixture
+is installed under Harden-Runner's block-mode allowlist in
+`harden-egress-trial.yml`.
+
+What this does **not** cover is the cross-repository hop. A maintainer calls
+`uses: JoeyHammoth/SolidGround/.github/workflows/reusable-solid2-check.yml@main`
+from their own repository, which also depends on GitHub resolving that
+`owner/repo/path@ref` reference, the caller's token permissions, checks out the
+caller's repository, and behaves differently for fork pull requests. A local
+`uses: ./…` call proves the workflow logic, not those pieces.
+
+A private scratch repository, `solidground-reusable-fixture`, was the intended
+home for that test, but the project tokens are scoped to `SolidGround` and
+cannot see, create or push it, so it cannot be maintained from CI. The in-repo
+fixture is the current substitute. To close the gap, run
+the snippet above from a repository you control, or give the self-test a
+consumer repository and a token that can read it; until then, treat the
+self-test as workflow coverage, not as proof that cross-repo access works.
+
 Limits worth knowing:
 
 - It runs your tests, so a failing suite fails the job. That is the point: a
