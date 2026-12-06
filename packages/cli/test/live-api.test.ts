@@ -56,6 +56,15 @@ const API_CHECK = {
   },
 };
 
+const CANARY = {
+  $schema: "https://example.test/schemas/canary.schema.json",
+  schemaVersion: 1,
+  channel: "next",
+  generatedAt: null,
+  solid: null,
+  results: [],
+};
+
 const GATE_WITH_FIXTURE = {
   ...GATE,
   fixture: {
@@ -220,6 +229,7 @@ describe("checkLiveEndpoints", () => {
       fetchJson: fetchMap({
         "/api/v1/gate.json": GATE,
         "/api/v1/controls.json": CONTROLS,
+        "/api/v1/canary.json": CANARY,
         "/api/v1/api-check.json": API_CHECK,
       }),
     });
@@ -227,6 +237,7 @@ describe("checkLiveEndpoints", () => {
     expect(report.valid).toEqual([
       "/api/v1/gate.json",
       "/api/v1/controls.json",
+      "/api/v1/canary.json",
       "/api/v1/api-check.json",
     ]);
     expect(report.problems).toHaveLength(4);

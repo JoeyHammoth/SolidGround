@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import { AUDIT_DAYS, API_CHECK_MAX_AGE_HOURS, apiCheckStale } from "@solid-ground/smoke/status";
 import {
   apiCheck,
+  canary,
   consistencyProblems,
   controls,
   deployValidation,
@@ -26,6 +27,11 @@ const controlDays = controls.days.slice(-14);
 const failedDays = controlDays.filter((day) => !day.clean);
 const lastControlDay = controls.days.at(-1);
 const remaining = Math.max(0, AUDIT_DAYS - controls.streak);
+// A canary cell with no `false` step has no known failure; types stays null
+// when a package ships none, which is not a failure.
+const canaryPassing = canary?.results.filter((cell) =>
+  [cell.smoke.import, cell.smoke.build, cell.smoke.types].every((step) => step !== false),
+).length ?? 0;
 ---
 
 <Base title="Health" description="Freshness, coverage and provenance of the Solid Ground dataset.">
@@ -48,6 +54,18 @@ const remaining = Math.max(0, AUDIT_DAYS - controls.streak);
     <li>Oldest record checked: <code>{oldest?.checkedAt ?? "none"}</code>{oldest ? ` (${oldest.name})` : ""}</li>
     <li>Last successful collect: <code>{meta.lastSuccessfulCollect ?? "never"}</code></li>
     <li>Last successful verify: <code>{meta.lastSuccessfulVerify ?? "not run yet"}</code></li>
+    <li>
+      Canary (<code>solid-js@next</code>):{" "}
+      {canary?.generatedAt ? (
+        <span>
+          {canaryPassing} of {canary.results.length} cell(s) with no failing step at{" "}
+          <code>{canary.generatedAt}</code> against <code>{canary.solid ?? "unknown"}</code>{" "}
+          (<a href={`${base}/api/v1/canary.json`}>JSON</a>). Advisory: it never changes a verified status.
+        </span>
+      ) : (
+        <span>no run recorded yet; the daily Canary workflow fills it.</span>
+      )}
+    </li>
   </ul>
 
   <h2>Dataset validation</h2>

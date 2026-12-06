@@ -1,6 +1,7 @@
 export * from "./types.js";
 export {
   validateApiCheck,
+  validateCanary,
   validateChangeEvent,
   validateControlLog,
   validateControlSummary,

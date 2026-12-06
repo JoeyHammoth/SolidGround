@@ -2,7 +2,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { IndexRow } from "@solid-ground/schema";
-import { parseDependencies, type PackageJson } from "./lockfiles.js";
+import { parseDependencies, type PackageJson } from "@solid-ground/lockfiles";
 
 const BLOCKING = new Set(["blocked", "in-progress", "prerelease", "unknown"]);
 

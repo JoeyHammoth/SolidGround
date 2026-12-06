@@ -1,0 +1,207 @@
+name: Canary
+
+# The advisory channel: the smoke matrix against `solid-js@next`. It writes
+# `smoke/canary.json` and nothing else, so a failing prerelease can never
+# change a package status or remove a `verified` flag. Controls are not run
+# here; the stable Verify workflow owns the publish gate.
+
+on:
+  workflow_dispatch:
+    inputs:
+      max-cells:
+        description: Cap on canary cells per run
+        type: string
+        default: "20"
+  schedule:
+    # Daily, after Verify has run and before the working day.
+    - cron: "40 5 * * *"
+
+permissions: {}
+
+concurrency:
+  group: canary
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      cells: ${{ steps.plan.outputs.cells }}
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Check out the published dataset
+        uses: actions/checkout@v7
+        continue-on-error: true
+        with:
+          ref: data
+          path: data
+          persist-credentials: false
+      - name: Plan the next-channel batch
+        id: plan
+        env:
+          MAX_CELLS: ${{ inputs.max-cells || '20' }}
+        run: |
+          set -euo pipefail
+          rm -rf data/.git
+          pnpm run smoke:plan \
+            --data data \
+            --only-next \
+            --no-controls \
+            --max-cells "$MAX_CELLS" \
+            --out smoke-plan.json
+          echo "cells=$(jq -c '.cells' smoke-plan.json)" >> "$GITHUB_OUTPUT"
+          echo "count=$(jq '.cells | length' smoke-plan.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: canary-plan
+          path: smoke-plan.json
+          retention-days: 7
+
+  smoke:
+    name: canary ${{ matrix.cell.id }}
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        cell: ${{ fromJSON(needs.plan.outputs.cells) }}
+    steps:
+      - uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Run the cell
+        env:
+          SPEC: ${{ toJSON(matrix.cell) }}
+          CELL_ID: ${{ matrix.cell.id }}
+          SMOKE_WORKDIR: ${{ runner.temp }}
+        run: |
+          set -o pipefail
+          printf '%s' "$SPEC" | pnpm exec tsx packages/smoke/src/runner.ts | tee "$RUNNER_TEMP/$CELL_ID.json"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: canary-cell-${{ matrix.cell.id }}
+          path: ${{ runner.temp }}/${{ matrix.cell.id }}.json
+          if-no-files-found: warn
+          retention-days: 7
+
+  report:
+    name: report
+    needs: [plan, smoke]
+    if: always() && needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: canary-cell-*
+          path: results
+          merge-multiple: true
+      # `--no-controls`: this channel is advisory. A batch whose artifacts are
+      # unreadable still fails here, so bad JSON never reaches the channel.
+      - name: Validate the next-channel artifacts
+        run: pnpm run smoke:report --dir results --out smoke/results.ndjson --no-controls
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: canary-results
+          path: smoke/results.ndjson
+          if-no-files-found: ignore
+          retention-days: 7
+
+  publish:
+    name: publish canary
+    needs: [plan, report]
+    if: needs.report.result == 'success' && needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    concurrency:
+      group: data-write
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - uses: actions/checkout@v7
+        with:
+          ref: data
+          path: data
+      - uses: actions/download-artifact@v8
+        with:
+          name: canary-results
+          path: smoke
+      - name: Write the canary channel
+        run: pnpm run smoke:canary --data data --results smoke/results.ndjson
+      - name: Validate the dataset and the channel
+        run: pnpm run validate data
+      - name: Commit the channel to the data branch
+        working-directory: data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "solid-ground-canary"
+          git config user.email "canary@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "::notice::The canary channel did not change."
+            exit 0
+          fi
+          git commit -m "chore(data): record canary batch $(date -u +%FT%TZ)"
+          git push
+          # A push made with GITHUB_TOKEN does not trigger other workflows.
+          gh workflow run deploy.yml --ref main

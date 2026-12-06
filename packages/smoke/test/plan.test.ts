@@ -100,6 +100,17 @@ describe("planBatch", () => {
     expect(cells[0]?.channel).toBe("next");
   });
 
+  it("restricts a canary batch to the next channel", () => {
+    const cells = planBatch({
+      records: [record()],
+      solid: { ...SOLID, next: "2.1.0-next.1" },
+      includeNext: true,
+      channel: "next",
+      now: NOW,
+    });
+    expect(cells.map((cell) => cell.channel)).toEqual(["next"]);
+  });
+
   it("replans everything under force", () => {
     const cells = planBatch({
       records: [record()],
