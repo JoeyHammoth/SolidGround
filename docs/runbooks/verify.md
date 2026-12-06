@@ -6,14 +6,21 @@ batch into the `data` branch. Schedule: nightly at 04:10 UTC, after `collect`.
 
 ## Egress policy
 
-Harden-Runner runs in **audit** mode in this workflow. A blocked endpoint here
-would fail the cell, discard the batch and break the publish-gate streak, so the
-promotion waits until a real canary batch has run green under
-`egress-policy: block` (#121). The canary runs block mode today, and
-`harden-egress-trial.yml` exercises the same allowlist against the committed
-consumer fixture — checkout, pnpm, the npm registry and an artifact upload —
-whenever that file or the fixture changes. Read the trial job for the allowed
-domains before changing either workflow.
+Harden-Runner runs in **block** mode in this workflow and in Canary. A blocked
+endpoint fails the cell and can discard a control day, so the allowlist is not
+the place to guess: `harden-egress-trial.yml` runs both a consumer install and a
+full `@solidjs/meta` cell — install, Vite build and type check — plus an
+artifact upload under the same list whenever that file or the fixture changes.
+A missing domain shows up there, not on a scheduled control run.
+
+The allowed domains are the npm registry (`registry.npmjs.org:443`), the GitHub
+hosts the checkout and artifact steps use (`github.com`, `api.github.com`,
+`codeload.github.com`, `objects.githubusercontent.com`,
+`raw.githubusercontent.com`, `*.actions.githubusercontent.com`,
+`*.blob.core.windows.net`) and `nodejs.org:443`. If a dependency starts
+fetching elsewhere, add it to the trial first, confirm the trial job is green,
+then copy the list to `verify.yml` and `canary.yml`. A denied endpoint is in the
+job log; it is never recorded as a package failure.
 
 ## Fixture drift
 

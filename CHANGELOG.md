@@ -17,11 +17,11 @@ All notable changes to this project are documented here. The format follows
   split a plan with `--shard <index>/<count>`: packages are assigned by a stable
   FNV-1a hash of the package name, so a package does not move between shards
   when the tracked set changes.
-- `harden-egress-trial.yml` exercises the candidate Harden-Runner block-mode
-  allowlist against the committed consumer fixture — checkout, pnpm, the npm
-  registry and an artifact upload. The canary's smoke jobs now run in block mode
-  with that allowlist; Verify stays on `audit` until a real canary batch has run
-  green under block (#121).
+- `harden-egress-trial.yml` exercises the Harden-Runner block-mode allowlist
+  against the committed consumer fixture — checkout, pnpm, the npm registry and
+  an artifact upload — and against a full `@solidjs/meta` cell (install, Vite
+  build, type check). Verify and Canary now run their smoke jobs in `block`
+  mode with that allowlist.
 - `/needs-help/` lists the packages a contributor can help: blocked and
   in-progress entries ordered by weekly downloads, each with its reason,
   upstream work, attestation state and migration link. It is linked from the
