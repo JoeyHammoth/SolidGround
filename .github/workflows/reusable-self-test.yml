@@ -1,9 +1,16 @@
 name: Reusable workflow self-test
 
 # Exercises `reusable-solid2-check.yml` end to end against the committed
-# consumer fixture: install, pin, import and the resolved-version summary. Keep
-# it manual so it never adds a required check to unrelated pull requests.
+# consumer fixture: install, pin, import and the resolved-version summary. It
+# runs when the workflow, its fixture or this file changes, so an edit to the
+# push model cannot land without the consumer path being exercised. It does not
+# run on unrelated pull requests.
 on:
+  push:
+    paths:
+      - .github/workflows/reusable-solid2-check.yml
+      - .github/workflows/reusable-self-test.yml
+      - fixtures/reusable-consumer/**
   workflow_dispatch:
 
 permissions:
