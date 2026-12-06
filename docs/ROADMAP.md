@@ -20,8 +20,10 @@ what is planned.
 - Published edition: 14 tracked packages — 9 `ready`, 1 `prerelease`, 4
   `blocked` — checked against Solid `2.0.4`; `@astrojs/solid-js` 8.0.0 moved to
   `ready` in the 2026-12-05 edition.
-- Publish gate: 8 of 14 clean control days. `publish` stays off until 14; the
-  design's `--skip-audit` bootstrap exists but CI never passes it.
+- Publish gate: 9 of 14 clean control days after the 2026-12-06 run, so five
+  remain. `publish` stays off until 14; the design's `--skip-audit` bootstrap
+  exists but CI never passes it. The only recurring red is the fixture-lag
+  step, which #105 records until the repository permission changes.
 - Owner-only blockers: the fixture refresh cannot open its pull request until
   the Actions PR permission is on or `FIXTURE_REFRESH_TOKEN` is set (#105), and
   the second maintainer search is open (#10).
