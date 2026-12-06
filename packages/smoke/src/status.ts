@@ -49,6 +49,28 @@ const DAY_MS = 86_400_000;
  */
 export const API_CHECK_MAX_AGE_HOURS = 26;
 
+/**
+ * How old a canary channel or cell may be and still describe the current
+ * prerelease. The Canary workflow runs daily and keeps the previous result when
+ * an artifact is missing, so two missed days is the point where an old cell
+ * stops meaning "this still passes" and starts meaning "nothing has run".
+ */
+export const CANARY_MAX_AGE_HOURS = 48;
+
+/**
+ * True when a canary timestamp is older than two days. Null means the channel
+ * has never run, which is a different state from stale and is not flagged here.
+ */
+export function canaryStale(
+  at: string | null | undefined,
+  now: number = Date.now(),
+): boolean {
+  if (!at) return false;
+  const time = Date.parse(at);
+  if (Number.isNaN(time)) return false;
+  return now - time > CANARY_MAX_AGE_HOURS * 3_600_000;
+}
+
 /** True when a record exists and is too old to prove the recorder still writes. */
 export function apiCheckStale(
   checkedAt: string | null | undefined,

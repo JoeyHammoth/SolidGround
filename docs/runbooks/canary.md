@@ -26,7 +26,14 @@ a package status, a `verified` flag, or the publish gate.
 [`canary.schema.json`](../../packages/schema/schemas/canary.schema.json). The
 body is always valid: before the first run, or while Solid publishes no `next`
 tag, `results` is empty and `generatedAt` is null. `/health/` shows the pass
-count and the timestamp.
+count and the timestamp, and each package page shows that package's cell.
+
+A result is advisory but not immortal. `/health/` marks a channel whose
+`generatedAt` is older than 48 hours as stale, and a package page marks a cell
+whose `at` is that old. The channel keeps the previous result when a package
+produces no artifact, so a stale cell is the normal signature of a stopped
+workflow or a package that dropped out of the plan — never evidence that the
+prerelease still passes.
 
 ## When it fails
 

@@ -49,7 +49,9 @@ export {
 } from "./publish.js";
 export {
   AUDIT_DAYS,
+  CANARY_MAX_AGE_HOURS,
   DEFAULT_RETENTION_DAYS,
+  canaryStale,
   compactControlLog,
   describeControls,
   groupControlFailures,

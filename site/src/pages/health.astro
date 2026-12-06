@@ -1,6 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
-import { AUDIT_DAYS, API_CHECK_MAX_AGE_HOURS, apiCheckStale } from "@solid-ground/smoke/status";
+import {
+  AUDIT_DAYS,
+  API_CHECK_MAX_AGE_HOURS,
+  CANARY_MAX_AGE_HOURS,
+  apiCheckStale,
+  canaryStale,
+} from "@solid-ground/smoke/status";
 import {
   apiCheck,
   canary,
@@ -67,6 +73,13 @@ const canaryPassing = canary?.results.filter((cell) =>
       )}
     </li>
   </ul>
+  {canary && canary.generatedAt && canaryStale(canary.generatedAt) && (
+    <div class="banner" role="status">
+      The canary channel was last rebuilt more than {CANARY_MAX_AGE_HOURS} hours ago, so its
+      next-channel results are stale. The daily Canary workflow may have stopped. The stable
+      channel is unaffected.
+    </div>
+  )}
 
   <h2>Dataset validation</h2>
   <p>

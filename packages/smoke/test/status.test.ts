@@ -5,6 +5,8 @@ import { describe, expect, it } from "vitest";
 import type { SmokeResult } from "@solid-ground/schema";
 import {
   AUDIT_DAYS,
+  CANARY_MAX_AGE_HOURS,
+  canaryStale,
   compactControlLog,
   describeControls,
   groupControlFailures,
@@ -201,6 +203,25 @@ describe("compactControlLog", () => {
       },
     ]);
     expect(lines).toContain("archived 2026-05  2 day(s), 2 clean, 6 result(s)");
+  });
+});
+
+describe("canaryStale", () => {
+  const now = new Date("2026-12-06T12:00:00Z").getTime();
+
+  it("is fresh inside the two-day window, measured from the timestamp", () => {
+    expect(canaryStale("2026-12-04T12:00:01Z", now)).toBe(false);
+    expect(CANARY_MAX_AGE_HOURS).toBe(48);
+  });
+
+  it("is stale once two days have passed", () => {
+    expect(canaryStale("2026-12-04T11:59:59Z", now)).toBe(true);
+  });
+
+  it("does not flag a channel that never ran or a damaged timestamp", () => {
+    expect(canaryStale(null, now)).toBe(false);
+    expect(canaryStale(undefined, now)).toBe(false);
+    expect(canaryStale("not a date", now)).toBe(false);
   });
 });
 

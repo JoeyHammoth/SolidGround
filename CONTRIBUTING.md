@@ -9,6 +9,7 @@ By participating you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 ## Ways to help
 
 - **Correct a status.** Use the [“Correct a package status”](https://github.com/JoeyHammoth/SolidGround/issues/new?template=correct-status.yml) form. If you maintain the package, say so — maintainers get priority on their own entry.
+- **Attest for your package.** A maintainer can record a dated, evidence-backed claim for their own entry. [`docs/runbooks/maintainers.md`](docs/runbooks/maintainers.md) has the registry shape, the expiry rule and the reusable workflow that runs your tests against Solid 2.
 - **Add a package.** Use the [“Add a package”](https://github.com/JoeyHammoth/SolidGround/issues/new?template=add-package.yml) form or open a PR adding a file under `registry/packages/`.
 - **Improve the rules.** Replacement hints live in `rules/removed-apis.yml`; scoring and staleness policy live in `rules/status-policy.yml`.
 - **Fix the pipeline or the site.** Issues labelled [`good first issue`](https://github.com/JoeyHammoth/SolidGround/labels/good%20first%20issue) are scoped for newcomers.
