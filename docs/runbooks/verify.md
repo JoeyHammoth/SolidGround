@@ -134,28 +134,66 @@ what that run did about the lag, so the page links the `ci: …` issue when the
 refresh was blocked instead of promising a pull request that does not exist;
 the header badge carries the same lag on every page.
 
-The automation needs two repository settings:
+## Enable the automatic refresh
 
-- **Settings → Actions → General → Workflow permissions → "Allow GitHub Actions
-  to create and approve pull requests"** must be enabled, or the job needs the
-  maintainer token described next. Without either, the workflow token cannot
-  open the pull request: the job still pushes the branch, prints a warning and
-  opens one `ci: …` issue, which `/health/` links by number and which closes on
-  the next run that opens the pull request. Turning the setting on is the whole
-  fix. The issue comments once per fixture state — one batch behind, or more
-  than one — rather than once per run.
-- **Or store a `FIXTURE_REFRESH_TOKEN` secret.** A fine-grained personal access
-  token scoped to this repository with Contents, Pull requests and Issues write
-  makes the refresh step push and open the pull request as its owner rather than
-  as `github-actions`; the issue lifecycle for a blocked refresh uses the same
-  token. Nothing is required when the setting above is on: delete the secret and
-  the step falls back to the workflow token. Rotate it like any credential.
-- **The `Protect main` ruleset** requires the `test` and `analyze` checks and
-  enables _require extra approval for unattributed changes_, so a bot commit
-  needs one human approval. A pull request created by a workflow token starts its
-  checks in the approval-required state: open the pull request and use
-  **Approve workflows to run**, then approve and merge as usual. The bot never
-  merges.
+The refresh step uses `github.token` unless `FIXTURE_REFRESH_TOKEN` is set. Pick
+one path; the secret wins when both exist. Without either, the job still pushes
+the `automation/api-fixture` branch, prints a warning and opens one `ci: …`
+issue, which `/health/` links by number and which closes on the next run that
+opens the pull request or finds nothing to refresh. The issue comments once per
+fixture state, not once per run.
+
+### Option A: repository setting (no secret)
+
+1. Open **Settings → Actions → General**.
+2. Under **Workflow permissions**, select **Read and write permissions**.
+3. Tick **Allow GitHub Actions to create and approve pull requests**.
+4. Save. If a `FIXTURE_REFRESH_TOKEN` secret exists, delete it so only one path
+   is in use.
+
+### Option B: fine-grained token
+
+1. GitHub **Settings → Developer settings → Personal access tokens →
+   Fine-grained tokens → Generate new token**.
+2. **Resource owner**: the account or organisation that owns the repository.
+   **Repository access**: Only select repositories → `SolidGround`.
+3. **Permissions**: `Contents: Read and write`, `Pull requests: Read and write`,
+   `Issues: Read and write`. Metadata is read-only and granted automatically.
+4. **Expiration**: 90 days unless the account enforces another maximum. Note the
+   date; the rotation step below depends on it.
+5. Generate and copy the token once.
+6. In the repository: **Settings → Secrets and variables → Actions → New
+   repository secret**, name `FIXTURE_REFRESH_TOKEN`, paste the value, save.
+7. The next `Live API` run reads the secret; no workflow change is needed.
+
+### Rotating the token
+
+Create the replacement with the same repository access and permissions first,
+update the `FIXTURE_REFRESH_TOKEN` secret, then revoke the old token. No workflow
+edit is needed because the secret is read at run time. Put a reminder a week
+before expiry: once it lapses the step falls back to `github.token`, and a
+blocked refresh reopens the `ci:` issue.
+
+### Confirm it worked
+
+Open a `Live API` run and read **Refresh the recorded API fixture**:
+
+- `refresh=opened` — the pull request exists; find it with
+  `gh pr list --head automation/api-fixture`.
+- `refresh=current` — nothing lagged, so there was nothing to open.
+- `refresh=blocked` plus a `ci:` issue — the token still cannot open it; the
+  issue names the setting to enable.
+
+`/health/` links the blocker issue by number, so this check does not depend on
+opening the Actions log.
+
+### The `Protect main` ruleset
+
+The ruleset requires the `test` and `analyze` checks and enables _require extra
+approval for unattributed changes_, so a bot commit needs one human approval. A
+pull request created by a workflow token starts its checks in the
+approval-required state: open the pull request and use **Approve workflows to
+run**, then approve and merge as usual. The bot never merges.
 
 ### Bypassing the rule instead (not recommended)
 
