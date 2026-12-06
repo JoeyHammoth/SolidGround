@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { PackageRecord, SmokeResult, SolidState } from "@solid-ground/schema";
-import { cellId, planBatch } from "../src/index.js";
+import { cellId, MAX_CELLS_PER_RUN, planBatch, shardOf } from "../src/index.js";
 
 function record(overrides: Partial<PackageRecord> = {}): PackageRecord {
   return {
@@ -137,5 +137,41 @@ describe("planBatch", () => {
     const cells = planBatch({ records, solid: SOLID, maxCells: 3, now: NOW });
     expect(cells).toHaveLength(3);
     expect(cells.map(cellId)).toEqual(["pkg-0@2.0.4~2.0.4", "pkg-1@2.0.4~2.0.4", "pkg-2@2.0.4~2.0.4"]);
+  });
+
+  it("never plans more than GitHub's 256-job matrix limit", () => {
+    const records = Array.from({ length: 300 }, (_, index) => record({ name: `pkg-${index}` }));
+    expect(planBatch({ records, solid: SOLID, maxCells: 1000, now: NOW })).toHaveLength(
+      MAX_CELLS_PER_RUN,
+    );
+    expect(MAX_CELLS_PER_RUN).toBe(256);
+  });
+
+  it("plans no cells when the cap is zero", () => {
+    expect(planBatch({ records: [record()], solid: SOLID, maxCells: 0, now: NOW })).toEqual([]);
+  });
+
+  it("partitions records across shards without overlap", () => {
+    const records = Array.from({ length: 40 }, (_, index) => record({ name: `pkg-${index}` }));
+    const shards = [0, 1, 2, 3].map((index) =>
+      planBatch({ records, solid: SOLID, shard: { index, count: 4 }, now: NOW }),
+    );
+    const names = shards.flat().map((cell) => cell.name);
+    expect(names).toHaveLength(records.length);
+    expect(new Set(names).size).toBe(records.length);
+  });
+
+  it("keeps a package in the same shard across runs", () => {
+    const first = shardOf("@solidjs/router", 8);
+    expect(shardOf("@solidjs/router", 8)).toBe(first);
+    expect(first).toBeGreaterThanOrEqual(0);
+    expect(first).toBeLessThan(8);
+  });
+
+  it("rejects a shard that cannot exist", () => {
+    expect(() =>
+      planBatch({ records: [record()], solid: SOLID, shard: { index: 4, count: 4 }, now: NOW }),
+    ).toThrow(/shard index/);
+    expect(() => shardOf("pkg", 0)).toThrow(/positive integer/);
   });
 });

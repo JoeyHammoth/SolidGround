@@ -1,0 +1,63 @@
+name: Harden egress trial
+
+# Proves the candidate egress allowlist against a real install and import before
+# the sandboxed matrix runs in block mode (#121). It uses the committed consumer
+# fixture so the network profile is the one a matrix cell has: checkout, pnpm,
+# the npm registry, and an artifact upload. It runs only when this file or the
+# fixture changes.
+
+on:
+  push:
+    paths:
+      - .github/workflows/harden-egress-trial.yml
+      - fixtures/reusable-consumer/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  block:
+    name: install and import in block mode
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      # The allowlist below is the one canary.yml uses. A denied endpoint fails
+      # the job loudly instead of being recorded and ignored.
+      - uses: step-security/harden-runner@v2
+        with:
+          egress-policy: block
+          allowed-endpoints: >
+            github.com:443
+            api.github.com:443
+            codeload.github.com:443
+            objects.githubusercontent.com:443
+            raw.githubusercontent.com:443
+            registry.npmjs.org:443
+            nodejs.org:443
+            *.actions.githubusercontent.com:443
+            *.blob.core.windows.net:443
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install the consumer and run its import
+        working-directory: fixtures/reusable-consumer
+        run: |
+          set -euo pipefail
+          pnpm install --no-frozen-lockfile --ignore-workspace
+          pnpm test
+      - name: Upload an artifact under the same allowlist
+        uses: actions/upload-artifact@v7
+        with:
+          name: harden-egress-trial
+          path: fixtures/reusable-consumer/package.json
+          retention-days: 7

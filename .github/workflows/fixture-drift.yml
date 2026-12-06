@@ -1,0 +1,66 @@
+name: Fixture drift
+
+# The site builds from fixtures in CI but from the `data` branch in production.
+# A fixture that lags the published edition makes the tests agree with an answer
+# nobody serves, so this compares the two daily and keeps one issue open while
+# they disagree. The job goes red only when the drift state is new to the issue,
+# which is the same rule the audit and API monitors use.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "20 6 * * *"
+
+permissions: {}
+
+concurrency:
+  group: fixture-drift
+  cancel-in-progress: false
+
+jobs:
+  drift:
+    name: compare the fixture to the published edition
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Check out the published dataset
+        uses: actions/checkout@v7
+        continue-on-error: true
+        with:
+          ref: data
+          path: data
+          persist-credentials: false
+      - name: Compare the fixture with the published edition
+        id: drift
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ ! -f data/index.json ]; then
+            echo "::notice::The data branch has no index.json; leaving the issue as it is."
+            exit 0
+          fi
+          rm -rf data/.git
+          pnpm run fixtures:drift \
+            --fixtures fixtures/dataset \
+            --data data \
+            --issue \
+            --github-output
+      # A repeated state stays green; only a newly recorded one is the nudge.
+      - name: Nudge only on a new drift state
+        if: steps.drift.outputs.outcome == 'created' || steps.drift.outputs.outcome == 'commented'
+        run: exit 1

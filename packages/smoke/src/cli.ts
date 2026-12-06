@@ -48,6 +48,18 @@ function flagValue(args: string[], name: string): string | undefined {
   return index === -1 ? undefined : args[index + 1];
 }
 
+function parseShard(value: string | undefined): { index: number; count: number } | undefined {
+  if (value === undefined) return undefined;
+  const match = /^(\d+)\/(\d+)$/.exec(value);
+  if (!match) throw new Error("--shard must be <index>/<count>, e.g. 0/4");
+  const index = Number(match[1]);
+  const count = Number(match[2]);
+  if (count < 1 || index >= count) {
+    throw new Error(`--shard ${value}: index must be less than count and count at least 1`);
+  }
+  return { index, count };
+}
+
 async function readJsonFile(file: string): Promise<unknown> {
   return JSON.parse(await readFile(file, "utf8")) as unknown;
 }
@@ -83,6 +95,7 @@ async function planCommand(args: string[]): Promise<number> {
   const dataDir = flagValue(args, "--data") ?? "data";
   const out = flagValue(args, "--out");
   const maxCells = Number(flagValue(args, "--max-cells") ?? "20");
+  const shard = parseShard(flagValue(args, "--shard"));
   const only = (flagValue(args, "--packages") ?? "")
     .split(",")
     .map((name) => name.trim())
@@ -108,6 +121,7 @@ async function planCommand(args: string[]): Promise<number> {
     maxCells,
     includeNext: onlyNext || args.includes("--include-next"),
     ...(onlyNext ? { channel: "next" as SmokeChannel } : {}),
+    ...(shard ? { shard } : {}),
   });
 
   const cells: PlannedCell[] = [];
@@ -129,7 +143,8 @@ async function planCommand(args: string[]): Promise<number> {
     await writeFile(out, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
   const controlCount = cells.length - planned.length;
   console.log(
-    `planned ${planned.length} package cells and ${controlCount} controls against solid ${solid.stable2}`,
+    `planned ${planned.length} package cells and ${controlCount} controls against solid ${solid.stable2}` +
+      (shard ? ` shard ${shard.index}/${shard.count}` : ""),
   );
   return 0;
 }

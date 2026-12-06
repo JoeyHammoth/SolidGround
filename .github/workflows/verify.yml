@@ -1,7 +1,9 @@
 name: Verify
 
 # Phase 0 of the sandboxed matrix (issue #4): harness plus controls, three
-# hand-picked packages, Harden-Runner in audit mode. A scheduled run cannot
+# hand-picked packages. Harden-Runner stays in audit mode here until a real
+# canary batch has run green in block mode (#121): a blocked endpoint in this
+# job would discard a control day and break the publish gate. A scheduled run cannot
 # change a record: folding a batch into the dataset needs the manual `publish`
 # input, and only after the controls have run clean for two weeks.
 
