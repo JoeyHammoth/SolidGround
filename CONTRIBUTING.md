@@ -52,6 +52,7 @@ Useful commands:
 | `pnpm site:dev` | Run the dashboard locally |
 | `pnpm site:build` | Build the static site |
 | `pnpm check:app package.json` | Run the dependency checker on a project |
+| `actionlint .github/workflows/*.yml` | Lint workflow YAML (install the [actionlint](https://github.com/rhysd/actionlint) binary first) |
 
 The test suite is offline: recorded fixtures stand in for npm. The live
 collector is only run deliberately, with a polite `User-Agent` and modest
@@ -62,7 +63,7 @@ concurrency.
 1. **Open or comment on an issue first** for anything beyond a typo, so the approach can be agreed before code is written.
 2. Fork the repository and branch from `main`: `git checkout -b fix/short-description`.
 3. Keep changes focused. Add tests for engine or collector behaviour; update docs in the same PR.
-4. Run `pnpm typecheck && pnpm test && pnpm validate registry fixtures` locally.
+4. Run `pnpm typecheck && pnpm test && pnpm validate registry fixtures` locally. If you changed a workflow, also run `actionlint .github/workflows/*.yml`; the `Workflow lint` workflow runs it on every workflow change.
 5. Open a PR using the template. Link the issue it closes.
 
 Commits use [Conventional Commits](https://www.conventionalcommits.org/)
