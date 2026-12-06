@@ -34,6 +34,11 @@ jobs:
         run: pnpm test
       - name: Validate registry and dataset against schemas
         run: pnpm run validate registry fixtures
+      - name: Check attestation evidence links
+        # Static host/handle/date rules run in `validate`; this asks whether the
+        # links a maintainer cited still resolve. It exits before any request
+        # while the registry has no attestations.
+        run: pnpm run evidence:check
       - name: Build the static site and JSON API
         run: pnpm run site:build
       - name: Check accessibility of the built site

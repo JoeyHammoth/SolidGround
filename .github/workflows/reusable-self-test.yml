@@ -1,0 +1,28 @@
+name: Reusable workflow self-test
+
+# Exercises `reusable-solid2-check.yml` end to end against the committed
+# consumer fixture: install, pin, import and the resolved-version summary. It
+# runs when the workflow, its fixture or this file changes, so an edit to the
+# push model cannot land without the consumer path being exercised. It does not
+# run on unrelated pull requests.
+on:
+  push:
+    paths:
+      - .github/workflows/reusable-solid2-check.yml
+      - .github/workflows/reusable-self-test.yml
+      - fixtures/reusable-consumer/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  consumer:
+    uses: ./.github/workflows/reusable-solid2-check.yml
+    with:
+      working-directory: fixtures/reusable-consumer
+      # The fixture sits inside this repository's pnpm workspace but is not a
+      # member of it. `--ignore-workspace` makes pnpm treat it as the standalone
+      # package a maintainer's caller repo would have.
+      install-command: pnpm install --no-frozen-lockfile --ignore-workspace
+      test-command: pnpm test

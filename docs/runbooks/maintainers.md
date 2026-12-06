@@ -38,6 +38,26 @@ counting the claim after it passes.
    contradicts the scan or smoke evidence stays visible in the record as
    disputed, with the reason.
 
+### Evidence rules
+
+`pnpm validate registry` enforces these before a reviewer reads the claim:
+
+- the link must be `https://` on an allowed host: `github.com`,
+  `gist.github.com`, `raw.githubusercontent.com`, `npmjs.com` or
+  `www.npmjs.com`. A link to an arbitrary domain is rejected, because it is not
+  a public record a reviewer can audit;
+- it must point at a specific run, pull request, release or package, not a host
+  root, and it must not carry credentials;
+- `attestedBy` must be a public `github:<handle>` or `npm:<handle>`;
+- `expires` must be a real `YYYY-MM-DD` date (the default is 90 days from
+  merge), not a string that merely looks like one.
+
+CI also runs `pnpm evidence:check`, which probes every cited link. A link that
+returns 404 or 410, or cannot be reached, fails the pull request. A host that
+refuses an anonymous probe (401, 403, 405 or 429) or returns a 5xx is reported
+as a warning, so a rate limiter does not block an otherwise sound claim. The
+check runs before any request when the registry has no attestations.
+
 If a status is simply wrong, the
 [“Correct a package status”](https://github.com/JoeyHammoth/SolidGround/issues/new?template=correct-status.yml)
 form is the faster path; you do not need an attestation to report a bug.
@@ -77,6 +97,13 @@ Defaults test `["latest","next"]` on Node 22 with pnpm. Inputs:
 The workflow rewrites any direct `solid-js` declaration and both override
 fields in the ephemeral checkout, then installs. npm and pnpm are supported
 directly; for Yarn, put `corepack enable &&` in front of the install command.
+
+A package inside a pnpm workspace is installed with the whole workspace unless
+the directory is a workspace member of its own. For a fixture or a package that
+should be treated as standalone, add `--ignore-workspace` to the install
+command. This repository's `.github/workflows/reusable-self-test.yml` does
+exactly that against `fixtures/reusable-consumer`, so a change to the workflow
+is exercised before it merges.
 
 Limits worth knowing:
 

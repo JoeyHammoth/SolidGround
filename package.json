@@ -18,6 +18,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "validate": "tsx packages/schema/src/cli.ts",
+    "evidence:check": "tsx packages/schema/src/evidence-cli.ts registry/packages",
     "dataset": "tsx packages/collector/src/cli.ts",
     "site:dev": "pnpm --filter @solid-ground/site dev",
     "site:build": "pnpm --filter @solid-ground/site build",
