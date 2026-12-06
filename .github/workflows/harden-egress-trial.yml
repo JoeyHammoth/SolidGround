@@ -61,3 +61,56 @@ jobs:
           name: harden-egress-trial
           path: fixtures/reusable-consumer/package.json
           retention-days: 7
+
+  # The consumer import covers checkout, pnpm and the registry. A real cell also
+  # fetches Vite, the Solid plugin, TypeScript and @solidjs/web, and runs a
+  # build and a type check, so the allowlist is proven against the steps Verify
+  # actually runs rather than only against an install.
+  cell:
+    name: full cell in block mode
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: step-security/harden-runner@v2
+        with:
+          egress-policy: block
+          allowed-endpoints: >
+            github.com:443
+            api.github.com:443
+            codeload.github.com:443
+            objects.githubusercontent.com:443
+            raw.githubusercontent.com:443
+            registry.npmjs.org:443
+            nodejs.org:443
+            *.actions.githubusercontent.com:443
+            *.blob.core.windows.net:443
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Run a full import, build and types cell
+        env:
+          SPEC: >-
+            {"name":"@solidjs/meta","version":"2.0.0","solid":"2.0.4","channel":"stable",
+            "source":{"kind":"registry"},"steps":{"import":true,"build":true,"types":true},"timeoutMs":120000}
+          SMOKE_REPO_ROOT: ${{ github.workspace }}
+          SMOKE_WORKDIR: ${{ runner.temp }}
+        run: |
+          set -o pipefail
+          printf '%s' "$SPEC" | pnpm exec tsx packages/smoke/src/runner.ts | tee "$RUNNER_TEMP/cell.json"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: harden-egress-cell
+          path: ${{ runner.temp }}/cell.json
+          if-no-files-found: warn
+          retention-days: 7
