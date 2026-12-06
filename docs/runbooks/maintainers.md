@@ -58,6 +58,14 @@ refuses an anonymous probe (401, 403, 405 or 429) or returns a 5xx is reported
 as a warning, so a rate limiter does not block an otherwise sound claim. The
 check runs before any request when the registry has no attestations.
 
+For a cited GitHub Actions run, `pnpm evidence:runs` is the stronger check. It
+asks the GitHub API whether the run exists, belongs to the repository named in
+the link, and completed successfully. A run that belongs to another repository
+or concluded anything other than `success` is a failure; an unfinished run or a
+rate-limited request is a warning. Set `GH_TOKEN` to raise the rate limit. This
+command is networked and is not part of the offline gate; run it when reviewing
+a claim, especially one whose only evidence is a run.
+
 If a status is simply wrong, the
 [“Correct a package status”](https://github.com/JoeyHammoth/SolidGround/issues/new?template=correct-status.yml)
 form is the faster path; you do not need an attestation to report a bug.

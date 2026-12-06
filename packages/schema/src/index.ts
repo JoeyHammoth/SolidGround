@@ -9,6 +9,14 @@ export {
   type EvidenceVerdict,
 } from "./attestations.js";
 export {
+  parseActionsRunUrl,
+  verifyAttestationRun,
+  verifyAttestationRuns,
+  type ActionsRunRef,
+  type RunCheck,
+  type RunVerdict,
+} from "./attestation-runs.js";
+export {
   validateApiCheck,
   validateCanary,
   validateChangeEvent,

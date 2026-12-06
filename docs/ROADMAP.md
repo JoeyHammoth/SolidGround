@@ -11,7 +11,7 @@ what is planned.
 | **M2 Site MVP** | Astro dashboard, package pages, methodology, API JSON, Pages deploy | Live site, working links, data-age banner, accessible | ✅ live; axe in CI (contrast excluded) |
 | **M3 Static scan + badges + sentinel** | Export-surface builder, tarball scanner, Shields endpoints, hourly sentinel | Scanner meets the hand-verified ground truth; sentinel triggers rerun | ✅ 320/320 on the pinned corpus; rules drift live |
 | **M4 Smoke verification + canary** | Sandboxed import/build/types matrix, `next` canary, stale downgrades | Isolation reviewed; `verified` flag live | ✅ matrix and gate live; canary channel live, empty until `next` is newer than stable |
-| **M5 Check my app + CLI** | Lockfile parsers, browser tool, `npx solid-ground check` | npm/pnpm/yarn lockfiles parse; blockers match the dataset | ✅ CLI and `/check/`: npm, pnpm and Yarn lockfiles |
+| **M5 Check my app + CLI** | Lockfile parsers, browser tool, CLI (`pnpm check:app`; publish pending in #127) | npm/pnpm/yarn lockfiles parse; blockers match the dataset | ✅ CLI and `/check/`: npm, pnpm and Yarn lockfiles |
 | **M6 Community + push model** | Attestation flow, reusable Action, needs-help view | 3 maintainers have attested or corrected entries | 🚧 needs-help live; reusable workflow self-tested; evidence hosts and reachability checked; 3 attestations outstanding |
 | **M7 Sustain** | Quarterly rules review, dependency hygiene, succession | Second maintainer onboarded; runbook exercised | ⬜ owner: #10 |
 
@@ -64,6 +64,17 @@ what is planned.
   Harden-Runner in `block` mode; `harden-egress-trial.yml` proves the allowlist
   against a full import/build/types cell and an artifact upload before a change
   reaches either workflow.
+- Every external action in `.github/workflows/` is pinned to a full commit SHA
+  with a version comment. A `Workflow lint` workflow runs actionlint on workflow
+  changes, and a test rejects a tag pin, so a mutable tag cannot return by
+  accident.
+- Attestation evidence has a second, stronger check: `pnpm evidence:runs`
+  resolves a cited GitHub Actions run through the API, requires the run to
+  belong to the repository in the link, and requires a successful conclusion.
+  `pnpm evidence:check` remains the reachability probe in CI.
+- CLI install docs no longer point at the taken unscoped npm name. The publish
+  decision (scope owner, final name, first release) is tracked in #127; until it
+  is settled, `pnpm check:app` from a clone is the documented command.
 
 ## Good next tasks
 
