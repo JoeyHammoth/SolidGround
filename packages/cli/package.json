@@ -4,6 +4,15 @@
   "private": false,
   "description": "Check which of your dependencies block a SolidJS 2 upgrade.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JoeyHammoth/SolidGround.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://joeyhammoth.github.io/SolidGround/",
+  "bugs": {
+    "url": "https://github.com/JoeyHammoth/SolidGround/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=22.12.0"
