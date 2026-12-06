@@ -52,6 +52,7 @@ Useful commands:
 | `pnpm site:dev` | Run the dashboard locally |
 | `pnpm site:build` | Build the static site |
 | `pnpm check:app package.json` | Run the dependency checker on a project |
+| `pnpm check:cli-pack` | Build, pack, install and run the CLI from its tarball |
 | `actionlint .github/workflows/*.yml` | Lint workflow YAML (install the [actionlint](https://github.com/rhysd/actionlint) binary first) |
 
 The test suite is offline: recorded fixtures stand in for npm. The live

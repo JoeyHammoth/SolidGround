@@ -58,9 +58,12 @@ jobs:
           if (bins.length === 0 || bins.some((file) => !String(file).endsWith(".js"))) {
             fail("bin must point at built JavaScript, not TypeScript source");
           }
+          if (Object.keys(pkg.dependencies ?? {}).length > 0) {
+            fail("runtime dependencies must stay empty; the build bundles workspace code");
+          }
           NODE
       - name: Build the package
-        run: pnpm --filter @solid-ground/cli build
+        run: pnpm --dir packages/cli build
       - name: Publish
         working-directory: packages/cli
         env:

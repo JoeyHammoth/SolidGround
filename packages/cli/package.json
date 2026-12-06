@@ -3,17 +3,25 @@
   "version": "0.1.0",
   "private": true,
   "description": "Check which of your dependencies block a SolidJS 2 upgrade.",
+  "license": "MIT",
   "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "bin": {
-    "solid-ground": "./src/index.ts"
+    "solid-ground": "./dist/index.js"
   },
+  "files": [
+    "dist"
+  ],
   "scripts": {
-    "build": "tsc -p tsconfig.json --noEmit"
+    "build": "node scripts/build.mjs",
+    "prepack": "pnpm build"
   },
-  "dependencies": {
+  "devDependencies": {
     "@solid-ground/lockfiles": "workspace:*",
     "@solid-ground/schema": "workspace:*",
     "@solid-ground/smoke": "workspace:*",
-    "yaml": "^2.6.1"
+    "esbuild": "^0.28.2"
   }
 }
