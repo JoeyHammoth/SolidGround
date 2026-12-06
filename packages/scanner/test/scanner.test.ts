@@ -26,16 +26,14 @@ async function fixtureTree(files: Record<string, string | Buffer>): Promise<stri
   return dir;
 }
 
+/** tar 8 writes a web ReadableStream when the archive goes to memory. */
+async function bytesOf(stream: ReadableStream<Uint8Array>): Promise<Buffer> {
+  return Buffer.from(await new Response(stream).arrayBuffer());
+}
+
 async function tarball(files: Record<string, string | Buffer>): Promise<Buffer> {
   const dir = await fixtureTree(files);
-  const chunks: Buffer[] = [];
-  const stream = createTar({ gzip: true, cwd: dir, portable: true }, Object.keys(files));
-  await new Promise<void>((resolve, reject) => {
-    stream.on("data", (chunk: Buffer) => chunks.push(chunk));
-    stream.on("end", () => resolve());
-    stream.on("error", reject);
-  });
-  return Buffer.concat(chunks);
+  return bytesOf(createTar({ gzip: true, cwd: dir, portable: true }, Object.keys(files)));
 }
 
 const rules = {
@@ -107,15 +105,11 @@ describe("archive intake", () => {
   it("skips symlinks and extracts regular files", async () => {
     const dir = await fixtureTree({ "package/index.js": "export const a = 1" });
     await symlink("/etc/passwd", path.join(dir, "package", "link.js"));
-    const chunks: Buffer[] = [];
-    const stream = createTar({ gzip: true, cwd: dir, portable: true }, ["package/index.js", "package/link.js"]);
-    await new Promise<void>((resolve, reject) => {
-      stream.on("data", (chunk: Buffer) => chunks.push(chunk));
-      stream.on("end", () => resolve());
-      stream.on("error", reject);
-    });
+    const buffer = await bytesOf(
+      createTar({ gzip: true, cwd: dir, portable: true }, ["package/index.js", "package/link.js"]),
+    );
 
-    const archive = await extractArchive(Buffer.concat(chunks));
+    const archive = await extractArchive(buffer);
     expect(archive.files).toEqual(["package/index.js"]);
     await archive.cleanup();
   });
