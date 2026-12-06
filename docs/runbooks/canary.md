@@ -33,9 +33,11 @@ count and the timestamp.
 - A red **smoke** job is a package failing the prerelease, not a site outage.
   Look at the job's artifact for the failing step; the channel records the
   result when the batch reports.
-- A red **plan** job usually means the `data` branch has no `meta.json`, or
-  `meta.solid.next` is null and no cell was planned (that case still succeeds
-  with `count=0`, and publish is skipped).
+- A red **plan** job usually means the `data` branch has no `meta.json`. A
+  `next` tag that is null, not newer than stable, or unparseable plans no cells;
+  that case still succeeds with `count=0`, and publish is skipped. npm keeps a
+  stale prerelease on `next` after a stable release, which is why the guard
+  compares versions instead of trusting the tag.
 - A red **publish** job means the channel or the dataset did not validate;
   nothing was committed. Re-run after fixing the result file.
 - The canary never blocks a deploy. If it is noisy, disable the workflow rather

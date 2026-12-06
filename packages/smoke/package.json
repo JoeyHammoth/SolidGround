@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@solid-ground/schema": "workspace:*",
+    "semver": "^7.6.3",
     "yaml": "^2.6.1"
   }
 }

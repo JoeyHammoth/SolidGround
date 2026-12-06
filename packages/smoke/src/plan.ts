@@ -1,3 +1,4 @@
+import semver from "semver";
 import type { PackageRecord, SmokeChannel, SmokeResult, SolidState } from "@solid-ground/schema";
 import { isFresh } from "./report.js";
 
@@ -38,6 +39,20 @@ export interface PlanOptions {
 
 export const DEFAULT_MAX_CELLS = 20;
 export const DEFAULT_STALE_AFTER_DAYS = 7;
+
+/**
+ * A `next` tag is only a canary when it is ahead of the stable line. npm keeps
+ * a stale prerelease on `next` after a stable release (2.0.0-rc.23 next to
+ * 2.0.4 is real), and testing that would report prerelease failures as news
+ * about the future. An unparseable version is not trusted either.
+ */
+export function nextIsAhead(next: string | null, stable: string): boolean {
+  if (!next) return false;
+  const nextVersion = semver.valid(next);
+  const stableVersion = semver.valid(stable);
+  if (!nextVersion || !stableVersion) return false;
+  return semver.gt(nextVersion, stableVersion);
+}
 
 /** Stable identity for a cell, and the key used to look up a known result. */
 export function cellId(cell: Pick<SmokeCell, "name" | "version" | "solid">): string {
@@ -88,11 +103,16 @@ export function planBatch(options: PlanOptions): SmokeCell[] {
         channel: "stable",
       },
     ];
-    if (options.includeNext !== false && options.solid.next !== null) {
+    const next = options.solid.next;
+    if (
+      options.includeNext !== false &&
+      next !== null &&
+      nextIsAhead(next, options.solid.stable2)
+    ) {
       candidates.push({
         name: record.name,
         version,
-        solid: options.solid.next,
+        solid: next,
         channel: "next",
       });
     }

@@ -67,6 +67,16 @@ describe("planBatch", () => {
     expect(withoutNext).toHaveLength(1);
   });
 
+  it("does not plan a next tag that is behind the stable line", () => {
+    const cells = planBatch({
+      records: [record()],
+      solid: { ...SOLID, next: "2.0.0-rc.23" },
+      includeNext: true,
+      now: NOW,
+    });
+    expect(cells.map((cell) => cell.channel)).toEqual(["stable"]);
+  });
+
   it("skips records with no recommended version", () => {
     const cells = planBatch({
       records: [record({ recommendedVersion: null }), record({ name: "b-pkg" })],
