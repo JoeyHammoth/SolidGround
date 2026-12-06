@@ -21,5 +21,8 @@ jobs:
     uses: ./.github/workflows/reusable-solid2-check.yml
     with:
       working-directory: fixtures/reusable-consumer
-      install-command: pnpm install --no-frozen-lockfile
+      # The fixture sits inside this repository's pnpm workspace but is not a
+      # member of it. `--ignore-workspace` makes pnpm treat it as the standalone
+      # package a maintainer's caller repo would have.
+      install-command: pnpm install --no-frozen-lockfile --ignore-workspace
       test-command: pnpm test
