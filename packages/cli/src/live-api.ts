@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import {
   validateApiCheck,
+  validateCanary,
   validateControls,
   validateGateState,
   validateIndexRows,
@@ -44,6 +45,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
   { path: "/api/v1/gate.json", schemaField: true, validate: validateGateState },
   { path: "/api/v1/controls.json", schemaField: true, validate: validateControls },
   { path: "/api/v1/validation.json", schemaField: true, validate: validateValidationSummary },
+  { path: "/api/v1/canary.json", schemaField: true, validate: validateCanary },
   { path: API_CHECK_PATH, schemaField: true, validate: validateApiCheck },
 ];
 

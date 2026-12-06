@@ -133,8 +133,10 @@ classic and berry — without installing anything. It lists the dependencies tha
 block a Solid 2 upgrade, the first version that supports Solid 2, and an upgrade
 order. A non-zero exit code means blockers exist, so it can gate CI. The report's **Probed** column names the
 subpath the sandbox actually imported, matching the site: `root` means the
-package root passed, and — means no sandboxed pass is published. A browser
-version that never uploads your lockfile is on the roadmap.
+package root passed, and — means no sandboxed pass is published. The same
+parsers run in the browser at
+[`/check/`](https://joeyhammoth.github.io/SolidGround/check/), where pasting or
+choosing any of the four files never uploads it.
 
 > **Package name note.** The unscoped npm name `solid-ground` is already taken
 > by an unrelated package, so `npx solid-ground` is **not** the install command.
@@ -169,12 +171,14 @@ The site publishes static, versioned JSON. Nothing is generated per request:
 | `/api/v1/gate.json` | Publish-gate streak, required and remaining days, readiness, recorded fixture state and check time |
 | `/api/v1/controls.json` | Control-day history with grouped failure reasons and audit state |
 | `/api/v1/validation.json` | Deploy-recorded schema validation: timestamp, targets, problems |
+| `/api/v1/canary.json` | Advisory `solid-js@next` channel: latest smoke cell per package; valid but empty before the first canary run |
 | `/api/v1/api-check.json` | Recorded deployed-API check: outcome, endpoints, problems, fixture verdict and blocker issue; an edition with no recorded check publishes an `error` body |
 
-`gate.json`, `controls.json`, `validation.json` and `api-check.json` are described by
-[`gate.schema.json`](packages/schema/schemas/gate.schema.json),
+`gate.json`, `controls.json`, `validation.json`, `canary.json` and `api-check.json` are
+described by [`gate.schema.json`](packages/schema/schemas/gate.schema.json),
 [`controls.schema.json`](packages/schema/schemas/controls.schema.json),
-[`validation.schema.json`](packages/schema/schemas/validation.schema.json) and
+[`validation.schema.json`](packages/schema/schemas/validation.schema.json),
+[`canary.schema.json`](packages/schema/schemas/canary.schema.json) and
 [`api-check.schema.json`](packages/schema/schemas/api-check.schema.json);
 each response names its schema in a `$schema` field.
 

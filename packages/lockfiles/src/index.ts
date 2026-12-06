@@ -1,4 +1,3 @@
-import path from "node:path";
 import { parse as parseYaml } from "yaml";
 
 /**
@@ -162,9 +161,13 @@ function fromYarnClassic(text: string): Map<string, string> {
   return result;
 }
 
+function basename(file: string): string {
+  return file.split(/[\\/]/).pop() ?? file;
+}
+
 /** Pick the parser from the filename, so a caller does not have to sniff. */
 export function parseDependencies(file: string, text: string): Map<string, string> {
-  const base = path.basename(file);
+  const base = basename(file);
   if (base === "package.json") return dependenciesOf(JSON.parse(text) as PackageJson);
   if (base === "package-lock.json" || base === "npm-shrinkwrap.json") {
     return fromNpmLock(JSON.parse(text) as { packages?: Record<string, { version?: string }> });
@@ -172,4 +175,60 @@ export function parseDependencies(file: string, text: string): Map<string, strin
   if (base === "pnpm-lock.yaml") return fromPnpmLock(text);
   if (base === "yarn.lock") return fromYarnLock(text);
   throw new Error(`unsupported input ${base}; pass package.json, package-lock.json, pnpm-lock.yaml or yarn.lock`);
+}
+
+export interface ParsedInput {
+  /** The kind of file the text was recognised as. */
+  file: "package.json" | "package-lock.json" | "pnpm-lock.yaml" | "yarn.lock";
+  /** The manifest's own name, when the input is a manifest. */
+  name: string | null;
+  deps: Map<string, string>;
+}
+
+/**
+ * Recognise the input from its contents, for callers that cannot rely on a
+ * filename — a browser paste or file picker. Lockfiles are matched before
+ * manifests, because an npm lockfile is also valid JSON.
+ */
+export function parseInput(text: string): ParsedInput {
+  const trimmed = text.trim();
+  if (!trimmed) throw new Error("the file is empty");
+
+  if (trimmed.startsWith("{")) {
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(trimmed);
+    } catch {
+      throw new Error("that file is not valid JSON");
+    }
+    if (typeof parsed !== "object" || parsed === null) {
+      throw new Error("that JSON file is not an object");
+    }
+    const value = parsed as Record<string, unknown>;
+    if ("lockfileVersion" in value && typeof value.packages === "object") {
+      return {
+        file: "package-lock.json",
+        name: null,
+        deps: fromNpmLock(value as { packages?: Record<string, { version?: string }> }),
+      };
+    }
+    const pkg = value as PackageJson;
+    return { file: "package.json", name: pkg.name ?? null, deps: dependenciesOf(pkg) };
+  }
+
+  // A classic Yarn file always starts with `# yarn lockfile v1`, but a fragment
+  // pasted without the header still has its quoted `version "..."` lines.
+  if (
+    /^__metadata:/m.test(text) ||
+    /^# yarn lockfile/m.test(text) ||
+    /^\s+version\s+"[^"]+"/m.test(text)
+  ) {
+    return { file: "yarn.lock", name: null, deps: fromYarnLock(text) };
+  }
+  if (/^lockfileVersion:\s*['"]?\d/m.test(text)) {
+    return { file: "pnpm-lock.yaml", name: null, deps: fromPnpmLock(text) };
+  }
+  throw new Error(
+    "unsupported file; paste package.json, package-lock.json, pnpm-lock.yaml or yarn.lock",
+  );
 }

@@ -5,7 +5,8 @@ import {
   fromPnpmLock,
   fromYarnLock,
   parseDependencies,
-} from "../src/lockfiles.js";
+  parseInput,
+} from "../src/index.js";
 
 describe("package.json", () => {
   it("merges dependency groups", () => {
@@ -133,5 +134,33 @@ describe("parseDependencies", () => {
 
   it("names an unsupported file instead of guessing", () => {
     expect(() => parseDependencies("/tmp/Cargo.lock", "")).toThrow(/unsupported input Cargo\.lock/);
+  });
+});
+
+describe("parseInput", () => {
+  it("recognises a manifest and keeps its name", () => {
+    const parsed = parseInput(JSON.stringify({ name: "my-app", dependencies: { a: "^1" } }));
+    expect(parsed.file).toBe("package.json");
+    expect(parsed.name).toBe("my-app");
+    expect([...parsed.deps]).toEqual([["a", "^1"]]);
+  });
+
+  it("recognises an npm lockfile before the manifest it resembles", () => {
+    const parsed = parseInput(
+      JSON.stringify({ lockfileVersion: 3, packages: { "node_modules/a": { version: "1.2.3" } } }),
+    );
+    expect(parsed.file).toBe("package-lock.json");
+    expect([...parsed.deps]).toEqual([["a", "1.2.3"]]);
+  });
+
+  it("recognises pnpm and both Yarn layouts from their headers", () => {
+    expect(parseInput("lockfileVersion: '9.0'\npackages:\n  a@1.0.0: {}\n").file).toBe("pnpm-lock.yaml");
+    expect(parseInput('a@^1.0.0:\n  version "1.2.3"\n').file).toBe("yarn.lock");
+    expect(parseInput("__metadata:\n  version: 8\n").file).toBe("yarn.lock");
+  });
+
+  it("explains what it accepts instead of guessing", () => {
+    expect(() => parseInput("name: Cargo\n")).toThrow(/paste package\.json/);
+    expect(() => parseInput("   ")).toThrow(/empty/);
   });
 });

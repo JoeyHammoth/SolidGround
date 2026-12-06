@@ -29,6 +29,8 @@ export interface PlanOptions {
   force?: boolean;
   /** Adds the `next` channel when Solid publishes a prerelease. */
   includeNext?: boolean;
+  /** Restrict the batch to one channel, e.g. the canary's `next`. */
+  channel?: SmokeChannel;
   now?: Date;
   /** Hard cap per batch, so one run cannot grow without bound. */
   maxCells?: number;
@@ -78,7 +80,7 @@ export function planBatch(options: PlanOptions): SmokeCell[] {
     const version = record.recommendedVersion;
     if (version === null) continue;
 
-    const candidates: SmokeCell[] = [
+    let candidates: SmokeCell[] = [
       {
         name: record.name,
         version,
@@ -93,6 +95,9 @@ export function planBatch(options: PlanOptions): SmokeCell[] {
         solid: options.solid.next,
         channel: "next",
       });
+    }
+    if (options.channel) {
+      candidates = candidates.filter((cell) => cell.channel === options.channel);
     }
 
     for (const cell of candidates) {

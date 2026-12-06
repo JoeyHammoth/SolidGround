@@ -10,8 +10,8 @@ what is planned.
 | **M1 Collector + engine** | Registry schema, npm collector, provenance, pure engine, dataset | 14 curated packages with `D`/`S` verdicts, engine tests green | ✅ v0.1 |
 | **M2 Site MVP** | Astro dashboard, package pages, methodology, API JSON, Pages deploy | Live site, working links, data-age banner, accessible | ✅ live; axe in CI (contrast excluded) |
 | **M3 Static scan + badges + sentinel** | Export-surface builder, tarball scanner, Shields endpoints, hourly sentinel | Scanner meets the hand-verified ground truth; sentinel triggers rerun | ✅ 320/320 on the pinned corpus; rules drift live |
-| **M4 Smoke verification + canary** | Sandboxed import/build/types matrix, `next` canary, stale downgrades | Isolation reviewed; `verified` flag live | 🚧 matrix and gate live; `next` canary left |
-| **M5 Check my app + CLI** | Lockfile parsers, browser tool, `npx solid-ground check` | npm/pnpm/yarn lockfiles parse; blockers match the dataset | ✅ CLI: npm, pnpm and Yarn lockfiles; browser tool still reads package.json |
+| **M4 Smoke verification + canary** | Sandboxed import/build/types matrix, `next` canary, stale downgrades | Isolation reviewed; `verified` flag live | ✅ matrix and gate live; daily canary publishes an advisory `next` channel |
+| **M5 Check my app + CLI** | Lockfile parsers, browser tool, `npx solid-ground check` | npm/pnpm/yarn lockfiles parse; blockers match the dataset | ✅ CLI and `/check/`: npm, pnpm and Yarn lockfiles |
 | **M6 Community + push model** | Attestation flow, reusable Action, needs-help view | 3 maintainers have attested or corrected entries | ⬜ |
 | **M7 Sustain** | Quarterly rules review, dependency hygiene, succession | Second maintainer onboarded; runbook exercised | ⬜ owner: #10 |
 
@@ -27,15 +27,20 @@ what is planned.
 - Owner-only blockers: the fixture refresh cannot open its pull request until
   the Actions PR permission is on or `FIXTURE_REFRESH_TOKEN` is set (#105), and
   the second maintainer search is open (#10).
+- The canary channel is published at `/api/v1/canary.json`: the latest smoke
+  cell per package against `solid-js@next`, rebuilt daily. It is advisory and
+  separate from the dataset, so it can never change a status; before the first
+  run (or while Solid publishes no `next` tag) it is a valid, empty channel.
 - The deployed API check now separates schema drift from a stale recorder, so an
   old recording is not filed as a contract change.
 
 ## Good next tasks
 
-- Canary workflow: run the smoke matrix against `solid-js@next` on its own
-  channel.
-- Browser tool: accept lockfiles in `/check/`, matching the CLI.
 - M6: attestation intake, the reusable Action, and the needs-help view.
+- Canary: surface the `next` channel on package pages once a prerelease has
+  produced results (the endpoint already exists).
+- Stale downgrade: make a canary cell visibly stale when its `generatedAt` is
+  older than two days.
 
 Issues labelled [`good first issue`](https://github.com/JoeyHammoth/SolidGround/labels/good%20first%20issue)
 are scoped for newcomers.

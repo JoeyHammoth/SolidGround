@@ -70,6 +70,18 @@ export interface SmokeResult {
   at: string;
 }
 
+/**
+ * The advisory next-tag channel: the latest smoke cell per package against
+ * `solid-js@next`. Separate from the dataset, so it can never change a status.
+ */
+export interface CanaryFile {
+  schemaVersion: 1;
+  channel: "next";
+  generatedAt: string | null;
+  solid: string | null;
+  results: SmokeResult[];
+}
+
 /** A release line of a package: the version, its channel and what it declares. */
 export interface VersionLine {
   version: string;

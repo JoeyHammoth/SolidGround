@@ -22,6 +22,7 @@ function createValidator() {
   const validationSchema = require("../schemas/validation.schema.json");
   const controlsSchema = require("../schemas/controls.schema.json");
   const apiCheckSchema = require("../schemas/api-check.schema.json");
+  const canarySchema = require("../schemas/canary.schema.json");
   return {
     record: ajv.compile(recordSchema),
     indexRow: ajv.compile(indexSchema),
@@ -32,6 +33,7 @@ function createValidator() {
     validation: ajv.compile(validationSchema),
     controls: ajv.compile(controlsSchema),
     apiCheck: ajv.compile(apiCheckSchema),
+    canary: ajv.compile(canarySchema),
     registry: ajv.compile(registrySchema),
     event: ajv.compile(eventSchema),
     smoke: ajv.compile(smokeSchema),
@@ -148,6 +150,26 @@ export function validateSmokeResult(value: unknown): string[] {
 }
 
 /**
+ * Validate the canary file and every cell in it. The schema cannot say a result
+ * belongs to this channel, so the channel is checked here: a stable result in
+ * the canary file would make the advisory channel disagree with the dataset.
+ */
+export function validateCanary(value: unknown): string[] {
+  if (!validators.canary(value)) return [formatValidationErrors(validators.canary.errors)];
+  const results = (value as { results: unknown[] }).results;
+  const failures: string[] = [];
+  results.forEach((result, index) => {
+    for (const message of validateSmokeResult(result)) {
+      failures.push(`results[${index}]: ${message}`);
+    }
+    if ((result as { channel?: unknown }).channel !== "next") {
+      failures.push(`results[${index}]: channel must be "next"`);
+    }
+  });
+  return failures;
+}
+
+/**
  * Validate an NDJSON document: every non-empty line must be one change event.
  * Failures carry the 1-based line number, because a line has no other identity.
  */
@@ -238,6 +260,13 @@ export async function validatePaths(paths: string[]): Promise<string[]> {
         } catch (error) {
           failures.push(`${target}: invalid JSON (${(error as Error).message})`);
         }
+      } else if (path.basename(target) === "canary.json") {
+        try {
+          const parsed: unknown = JSON.parse(await readFile(target, "utf8"));
+          for (const message of validateCanary(parsed)) failures.push(`${target}: ${message}`);
+        } catch (error) {
+          failures.push(`${target}: invalid JSON (${(error as Error).message})`);
+        }
       } else if (path.basename(target) === "api-check.json") {
         try {
           const parsed: unknown = JSON.parse(await readFile(target, "utf8"));
@@ -301,6 +330,10 @@ export async function validatePaths(paths: string[]): Promise<string[]> {
       }
       if (path.basename(file) === "api-check.json") {
         for (const message of validateApiCheck(parsed)) failures.push(`${file}: ${message}`);
+        continue;
+      }
+      if (path.basename(file) === "canary.json") {
+        for (const message of validateCanary(parsed)) failures.push(`${file}: ${message}`);
         continue;
       }
       const isRecord =

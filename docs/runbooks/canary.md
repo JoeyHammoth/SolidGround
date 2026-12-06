@@ -1,0 +1,42 @@
+# Canary
+
+The canary is the early-warning channel for Solid itself: the smoke matrix run
+against `solid-js@next` instead of the stable version. It is advisory. It writes
+`smoke/canary.json` on the data branch and nothing else, so it can never change
+a package status, a `verified` flag, or the publish gate.
+
+## What runs
+
+`.github/workflows/canary.yml` runs daily at 05:40 UTC and on dispatch.
+
+1. **plan** reads `data/meta.json` and plans only `channel: "next"` cells,
+   capped by `max-cells` (20 by default). Controls are skipped: the stable
+   Verify workflow owns the audit.
+2. **smoke** runs one cell per job through the same sandboxed runner, with
+   Harden-Runner in audit mode and a read-only token.
+3. **report** validates every artifact and writes `smoke/results.ndjson`. A
+   corrupt artifact fails here, so it never reaches the channel.
+4. **publish** merges the batch into `data/smoke/canary.json` (newest result per
+   package wins, previous results are kept), validates the dataset, commits, and
+   dispatches `deploy.yml`.
+
+## Reading it
+
+`/api/v1/canary.json` is described by
+[`canary.schema.json`](../../packages/schema/schemas/canary.schema.json). The
+body is always valid: before the first run, or while Solid publishes no `next`
+tag, `results` is empty and `generatedAt` is null. `/health/` shows the pass
+count and the timestamp.
+
+## When it fails
+
+- A red **smoke** job is a package failing the prerelease, not a site outage.
+  Look at the job's artifact for the failing step; the channel records the
+  result when the batch reports.
+- A red **plan** job usually means the `data` branch has no `meta.json`, or
+  `meta.solid.next` is null and no cell was planned (that case still succeeds
+  with `count=0`, and publish is skipped).
+- A red **publish** job means the channel or the dataset did not validate;
+  nothing was committed. Re-run after fixing the result file.
+- The canary never blocks a deploy. If it is noisy, disable the workflow rather
+  than changing the dataset.

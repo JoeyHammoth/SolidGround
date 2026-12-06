@@ -1,13 +1,15 @@
 import { mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { validateSmokeResult } from "@solid-ground/schema";
+import { validateCanary, validateSmokeResult } from "@solid-ground/schema";
 import type {
   PackageRecord,
+  SmokeChannel,
   SmokeResult,
   SolidState,
 } from "@solid-ground/schema";
 import { checkControls, controlCells, isControlResult } from "./controls.js";
 import { announceGate, closeGateIssue, gateState } from "./gate.js";
+import { buildCanary } from "./canary.js";
 import { artifactId, cellId, planBatch } from "./plan.js";
 import type { CellSource, SmokeCell, SmokeSteps } from "./plan.js";
 import { CONTROL_HISTORY_FILE, loadPolicy, publishBatch } from "./publish.js";
@@ -87,6 +89,7 @@ async function planCommand(args: string[]): Promise<number> {
     .filter((name) => name.length > 0);
   const force = args.includes("--force");
   const includeControls = !args.includes("--no-controls");
+  const onlyNext = args.includes("--only-next");
 
   const meta = (await readJsonFile(path.join(dataDir, "meta.json"))) as {
     solid?: SolidState;
@@ -103,7 +106,8 @@ async function planCommand(args: string[]): Promise<number> {
     known,
     force,
     maxCells,
-    includeNext: args.includes("--include-next"),
+    includeNext: onlyNext || args.includes("--include-next"),
+    ...(onlyNext ? { channel: "next" as SmokeChannel } : {}),
   });
 
   const cells: PlannedCell[] = [];
@@ -250,6 +254,58 @@ async function reportCommand(args: string[]): Promise<number> {
     process.stdout.write(ndjson);
   }
   console.log(`${results.length} results, controls passed`);
+  return 0;
+}
+
+/**
+ * Write the advisory canary channel. It reads validated results, keeps the next
+ * channel only, and writes a separate file; it never touches a package record.
+ */
+async function canaryCommand(args: string[]): Promise<number> {
+  const dataDir = flagValue(args, "--data") ?? "data";
+  const target = flagValue(args, "--results") ?? "smoke/results.ndjson";
+  const out = flagValue(args, "--out") ?? path.join(dataDir, "smoke", "canary.json");
+
+  const meta = (await readJsonFile(path.join(dataDir, "meta.json"))) as {
+    solid?: SolidState;
+  };
+  const { results, failures } = await readBatch(target);
+  if (failures.length > 0) {
+    for (const failure of failures) console.error(`reject: ${failure}`);
+    console.error("canary batch rejected: nothing was written.");
+    return 1;
+  }
+
+  // Merge with the previous channel so a batch that lost one cell's artifact
+  // keeps that package's last result instead of silently dropping it.
+  let previous: SmokeResult[] = [];
+  try {
+    const parsed = (await readJsonFile(out)) as { results?: unknown };
+    if (!Array.isArray(parsed.results)) throw new Error(`${out} has no results array`);
+    for (const problem of validateCanary(parsed)) {
+      throw new Error(`${out} is invalid: ${problem}`);
+    }
+    previous = parsed.results as SmokeResult[];
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+  }
+
+  const file = buildCanary([...previous, ...results], { next: meta.solid?.next ?? null });
+  if (file.results.length === 0) {
+    console.error(`no next-channel results in ${target}; nothing to write`);
+    return 1;
+  }
+  const problems = validateCanary(file);
+  if (problems.length > 0) {
+    for (const problem of problems) console.error(`invalid canary: ${problem}`);
+    return 1;
+  }
+
+  await mkdir(path.dirname(out), { recursive: true });
+  await writeFile(out, `${JSON.stringify(file, null, 2)}\n`, "utf8");
+  console.log(
+    `wrote ${out}: ${file.results.length} next-channel result(s) against solid ${file.solid ?? "unknown"}`,
+  );
   return 0;
 }
 
@@ -422,13 +478,14 @@ export async function main(argv: string[]): Promise<number> {
   const [command, ...args] = argv;
   if (command === "plan") return planCommand(args);
   if (command === "report") return reportCommand(args);
+  if (command === "canary") return canaryCommand(args);
   if (command === "publish") return publishCommand(args);
   if (command === "status") return statusCommand(args);
   if (command === "compact") return compactCommand(args);
   if (command === "fixture") return fixtureCommand(args);
   if (command === "gate") return gateCommand(args);
   console.error(
-    "usage: cli.ts <plan|report|publish|status|compact|gate|fixture> [options]",
+    "usage: cli.ts <plan|report|canary|publish|status|compact|gate|fixture> [options]",
   );
   return 2;
 }

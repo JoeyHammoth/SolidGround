@@ -56,6 +56,9 @@ importers:
 
   packages/cli:
     dependencies:
+      '@solid-ground/lockfiles':
+        specifier: workspace:*
+        version: link:../lockfiles
       '@solid-ground/schema':
         specifier: workspace:*
         version: link:../schema
@@ -93,6 +96,12 @@ importers:
         specifier: ^7.6.3
         version: 7.8.6
 
+  packages/lockfiles:
+    dependencies:
+      yaml:
+        specifier: ^2.6.1
+        version: 2.9.1
+
   packages/scanner:
     dependencies:
       '@solid-ground/schema':
@@ -121,6 +130,9 @@ importers:
 
   site:
     dependencies:
+      '@solid-ground/lockfiles':
+        specifier: workspace:*
+        version: link:../packages/lockfiles
       '@solid-ground/schema':
         specifier: workspace:*
         version: link:../packages/schema

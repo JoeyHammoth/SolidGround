@@ -1,0 +1,13 @@
+{
+  "name": "@solid-ground/lockfiles",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Parse package.json and npm, pnpm and Yarn lockfiles into dependency names.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "yaml": "^2.6.1"
+  }
+}

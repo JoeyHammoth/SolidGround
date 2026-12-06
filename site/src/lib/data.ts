@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import path from "node:path";
-import type { DatasetMeta, IndexRow, PackageRecord, SolidFile } from "@solid-ground/schema";
+import type { CanaryFile, DatasetMeta, IndexRow, PackageRecord, SolidFile } from "@solid-ground/schema";
 // The pure half of the smoke package: no validator, no filesystem, so Astro can
 // bundle it into the prerender without pulling Ajv's JSON schemas along.
 import { parseControlHistory, summarizeControls } from "@solid-ground/smoke/status";
@@ -53,6 +53,19 @@ function readControls() {
 }
 
 export const controls = summarizeControls(readControls());
+
+/** The advisory next-tag channel. Optional: an edition may never have run it. */
+function readCanary(): CanaryFile | null {
+  const file = path.join(dataDir, "smoke", "canary.json");
+  if (!existsSync(file)) return null;
+  try {
+    return JSON.parse(readFileSync(file, "utf8")) as CanaryFile;
+  } catch {
+    return null;
+  }
+}
+
+export const canary = readCanary();
 
 export const records: PackageRecord[] = readdirSync(path.join(dataDir, "packages"))
   .filter((file) => file.endsWith(".json"))

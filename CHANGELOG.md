@@ -8,6 +8,15 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- A daily `Canary` workflow runs the sandboxed matrix against `solid-js@next`
+  only and writes `smoke/canary.json`, published at `/api/v1/canary.json`. It
+  is advisory and never touches a package record, so a failing prerelease
+  cannot change a status. A batch that loses one cell keeps that package's
+  previous canary result instead of dropping it.
+- The lockfile parsers moved to `@solid-ground/lockfiles`, shared by the CLI and
+  the browser checker. `/check/` now accepts a pasted or chosen
+  `package.json`, `package-lock.json`, `pnpm-lock.yaml` or `yarn.lock`; the
+  YAML parser loads on demand, and nothing is uploaded.
 - CI runs axe-core over every built page (`pnpm run a11y`) after the site
   build, failing on WCAG A/AA violations. The check reads the static HTML in
   jsdom rather than downloading a browser; colour contrast needs real layout and
