@@ -74,7 +74,10 @@ what is planned.
   `pnpm evidence:check` remains the reachability probe in CI.
 - CLI install docs no longer point at the taken unscoped npm name. The publish
   decision (scope owner, final name, first release) is tracked in #127; until it
-  is settled, `pnpm check:app` from a clone is the documented command.
+  is settled, `pnpm check:app` from a clone is the documented command. A draft
+  publish workflow and [`release-cli.md`](runbooks/release-cli.md) exist, but
+  they are manual-only, default to a dry run, and refuse the current
+  TypeScript-source package.
 
 ## Good next tasks
 
