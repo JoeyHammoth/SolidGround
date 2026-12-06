@@ -51,6 +51,11 @@ describe("CLI publish workflow", () => {
     expect(guard).toContain("@solid-ground/cli");
     expect(guard).toContain("pkg.private");
     expect(guard).toContain('endsWith(".js")');
+    expect(guard).toContain("runtime dependencies");
+  });
+
+  it("builds by directory, before #127 changes the package name", () => {
+    expect(step("Build the package").run).toBe("pnpm --dir packages/cli build");
   });
 
   it("uses provenance and reads the token only in the publish step", () => {

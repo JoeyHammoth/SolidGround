@@ -43,3 +43,8 @@ jobs:
         run: pnpm run site:build
       - name: Check accessibility of the built site
         run: pnpm run a11y
+      - name: Build, pack and dry-run the CLI
+        # Installs the tarball into an empty project and runs the linked bin, so
+        # a broken `files` list or a workspace-only import fails here rather
+        # than after #127 lets the publish workflow upload.
+        run: pnpm run check:cli-pack

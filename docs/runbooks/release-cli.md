@@ -13,15 +13,20 @@ fixed. Do not remove those guards as part of an unrelated change.
    - `"name": "@solid-ground/cli"` and `"private": false`;
    - `bin` points at built JavaScript (for example `./dist/index.js`), not
      `./src/index.ts`, and the file starts with `#!/usr/bin/env node`.
-3. Make the build emit that JavaScript. Today `build` is `tsc --noEmit`, which
-   is why the workflow's guard fails before packing.
+3. Confirm the build still produces `dist/index.js`. It bundles the private
+   workspace imports with esbuild and leaves `dependencies` empty, so the
+   tarball never installs a `workspace:*` specifier.
 4. Add an npm automation token as the repository secret `NPM_TOKEN`.
 5. Configure the `npm` environment with required reviewers. The workflow job
    waits for that approval before it sees the token.
 
 ## Dry run
 
-Run **Actions → Publish CLI → Run workflow** with `dry_run` checked. Confirm:
+Run `pnpm run check:cli-pack` first. It packs, installs into an empty project
+and runs the linked bin; CI does the same on every change.
+
+Then run **Actions → Publish CLI → Run workflow** with `dry_run` checked.
+Confirm:
 
 - the guard passes against the scoped, non-private package;
 - the build emits the `bin` target;
