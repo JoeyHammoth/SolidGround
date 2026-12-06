@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-24T16:47:41.644Z",
-  "lastSuccessfulCollect": "2026-11-24T16:47:41.644Z",
+  "generatedAt": "2026-12-05T11:59:09.746Z",
+  "lastSuccessfulCollect": "2026-12-05T11:59:09.746Z",
   "lastSuccessfulVerify": null,
   "solid": {
-    "stable2": "2.0.3",
+    "stable2": "2.0.4",
     "next": "2.0.0-rc.23",
-    "observedAt": "2026-11-24T16:47:41.641Z"
+    "observedAt": "2026-12-05T11:59:09.745Z"
   },
   "counts": {
-    "ready": 7,
-    "prerelease": 2,
+    "ready": 9,
+    "prerelease": 1,
     "in-progress": 0,
-    "blocked": 5,
+    "blocked": 4,
     "unmaintained": 0,
     "agnostic": 0,
     "unknown": 0,

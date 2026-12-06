@@ -37,8 +37,11 @@ what is planned.
   own `next` cell (advisory), and both the cell and `/health/` mark a result or
   channel older than 48 hours as stale, so a stopped Canary workflow no longer
   looks like a pass.
-- `/needs-help/` lists the five blocked packages by weekly downloads with the
-  reason, upstream work, attestation state and migration link. Attestation
+- `/needs-help/` lists the published edition's four blocked packages by weekly
+  downloads with the reason, upstream work, attestation state and migration
+  link. The committed fixture snapshot now matches that count: `@astrojs/solid-js`
+  and `@kobalte/core` were refreshed to their published `ready` records.
+  Attestation
   claims now require an allowlisted public evidence host, a namespaced handle
   and a real expiry date; CI probes the links, and a manual self-test runs the
   reusable workflow against a committed consumer fixture. M6 is waiting on
@@ -49,7 +52,8 @@ what is planned.
 ## Good next tasks
 
 - M6: the first three maintainer attestations or corrections, and outreach to
-  the maintainers of the five blocked packages.
+  the maintainers of the four blocked packages using the drafts in
+  [`docs/outreach/2026-12-blocked-packages.md`](outreach/2026-12-blocked-packages.md).
 - Canary: plan a real `next` batch once Solid publishes a prerelease ahead of
   stable; the channel and its package-page surface are ready.
 

@@ -6,8 +6,20 @@
   "repository": "https://github.com/withastro/astro",
   "lines": [
     {
-      "version": "7.1.6",
+      "version": "8.0.0",
       "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": true,
+      "publishedAt": "2026-12-01T18:51:21.984Z",
+      "deprecated": false
+    },
+    {
+      "version": "7.1.6",
+      "tag": null,
       "stability": "stable",
       "phase": "stable",
       "solidRange": "^1.9.13",
@@ -111,18 +123,6 @@
       "admitsSolid2": false,
       "clean": null,
       "publishedAt": "2026-07-02T19:27:35.720Z",
-      "deprecated": false
-    },
-    {
-      "version": "7.0.0",
-      "tag": null,
-      "stability": "stable",
-      "phase": "stable",
-      "solidRange": "^1.9.13",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-06-22T10:10:10.733Z",
       "deprecated": false
     },
     {
@@ -485,27 +485,32 @@
     "build": null,
     "types": null
   },
+  "smokeAt": null,
   "shipsTypes": false,
-  "checkedAt": "2026-11-24T16:47:41.644Z",
+  "checkedAt": "2026-12-05T11:59:09.746Z",
   "tested": {
-    "solid": "2.0.3",
+    "solid": "2.0.4",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 388653,
+  "downloadsWeekly": 398150,
   "links": {
     "npm": "https://www.npmjs.com/package/@astrojs/solid-js",
     "repository": "https://github.com/withastro/astro",
     "migration": "https://docs.solidjs.com/migration/from-solid-1"
   },
-  "status": "blocked",
-  "confidence": [],
+  "status": "ready",
+  "confidence": [
+    "D",
+    "S"
+  ],
   "verified": false,
   "reasons": [
-    "The newest stable release 7.1.6 declares `^1.9.13` and does not admit Solid 2."
+    "Stable release 8.0.0 admits Solid 2 (`^2.0.0`).",
+    "Static scan of the published code found no removed Solid 1 APIs."
   ],
-  "recommendedVersion": null,
-  "solid2Version": null,
-  "solid2Tag": null
+  "recommendedVersion": "8.0.0",
+  "solid2Version": "8.0.0",
+  "solid2Tag": "latest"
 }
