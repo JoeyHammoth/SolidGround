@@ -75,7 +75,9 @@ Properties:
 - **Dual-support ranges** (`^1.9 || ^2.0.0`) are fine.
 - **Attestations** can raise confidence, but a maintainer-asserted `ready` that
   contradicts a failing scan or smoke test is displayed as **disputed**. They
-  expire after 90 days.
+  expire after 90 days. Evidence must be a public `https://` link on GitHub or
+  npm, the claim must name a `github:` or `npm:` handle, and the expiry must be a
+  real date; the registry gate checks hosts and the CI check probes reachability.
 - **Overrides** are visible, need public evidence, a reason and an expiry of at
   most 90 days, and require a second maintainer's review.
 - **Determinism.** The engine is pure: same evidence, Solid state and policy

@@ -8,6 +8,19 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- `/needs-help/` lists the packages a contributor can help: blocked and
+  in-progress entries ordered by weekly downloads, each with its reason,
+  upstream work, attestation state and migration link. It is linked from the
+  main navigation and the home page's blocker section.
+- Attestation claims now pass rules the JSON schema cannot express: the
+  evidence link must be `https://` on GitHub or npm, name a specific run or
+  package, carry no credentials; `attestedBy` must be a `github:` or `npm:`
+  handle; and `expires` must be a real calendar date. `pnpm evidence:check`
+  probes the links in CI, failing on a missing link and warning when a host
+  refuses an anonymous probe.
+- A manual `Reusable workflow self-test` calls the Solid 2 workflow against
+  `fixtures/reusable-consumer` whenever the workflow, fixture or self-test
+  changes, so the push model is exercised end to end rather than only reviewed.
 - Package pages show their advisory `next`-channel cell, and a canary cell or
   channel older than 48 hours is marked stale on the package page and
   `/health/`. The canary keeps the previous result when a batch produces no
@@ -304,6 +317,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- `pnpm validate registry` now validates `registry/packages/*.yml` when handed
+  the registry directory. It previously looked for a nested `registry/registry`
+  and validated nothing, so attestation host and handle rules could not run in
+  the main gate.
 - `/api/v1/gate.json` publishes only the recorded fixture's status and run. The
   refresh outcome and blocker issue stay in `api-check.json`, so the gate
   payload matches `gate.schema.json`, which forbids extra properties.
