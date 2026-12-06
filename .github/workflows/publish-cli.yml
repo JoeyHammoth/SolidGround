@@ -4,9 +4,10 @@ name: Publish CLI
 # to a dry run: the publish decision is #127, and a push or a tag must never
 # upload a package before that decision is recorded.
 #
-# The guard step also fails while packages/cli still points its bin at
-# TypeScript source. That is deliberate: shipping the current package would
-# produce a tarball Node cannot execute. See docs/runbooks/release-cli.md.
+# The guard step runs packages/cli/scripts/check-publishable.ts, which also
+# fails while packages/cli still points its bin at TypeScript source. That is
+# deliberate: shipping the current package would produce a tarball Node cannot
+# execute. See docs/runbooks/release-cli.md.
 
 on:
   workflow_dispatch:
@@ -41,27 +42,7 @@ jobs:
           registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Check the package is publishable
-        run: |
-          node <<'NODE'
-          const pkg = require("./packages/cli/package.json");
-          const fail = (message) => {
-            console.error(`::error::${message}`);
-            process.exit(1);
-          };
-          if (pkg.name !== "@solid-ground/cli") {
-            fail(`packages/cli is named ${pkg.name}; #127 must settle the scope first`);
-          }
-          if (pkg.private !== false) {
-            fail("packages/cli is private; remove that only with #127 approved");
-          }
-          const bins = Object.values(pkg.bin ?? {});
-          if (bins.length === 0 || bins.some((file) => !String(file).endsWith(".js"))) {
-            fail("bin must point at built JavaScript, not TypeScript source");
-          }
-          if (Object.keys(pkg.dependencies ?? {}).length > 0) {
-            fail("runtime dependencies must stay empty; the build bundles workspace code");
-          }
-          NODE
+        run: node --import tsx packages/cli/scripts/check-publishable.ts packages/cli/package.json
       - name: Build the package
         run: pnpm --dir packages/cli build
       - name: Publish
