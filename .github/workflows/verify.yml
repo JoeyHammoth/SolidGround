@@ -1,9 +1,12 @@
 name: Verify
 
 # Phase 0 of the sandboxed matrix (issue #4): harness plus controls, three
-# hand-picked packages, Harden-Runner in audit mode. A scheduled run cannot
-# change a record: folding a batch into the dataset needs the manual `publish`
-# input, and only after the controls have run clean for two weeks.
+# hand-picked packages. Harden-Runner runs in block mode with the allowlist
+# `harden-egress-trial.yml` proves against a full import/build/types cell; an
+# endpoint missing there would discard a control day and break the publish
+# gate, so the trial is the gate for this file. A scheduled run cannot change a
+# record: folding a batch into the dataset needs the manual `publish` input,
+# and only after the controls have run clean for two weeks.
 
 on:
   workflow_dispatch:
@@ -106,11 +109,23 @@ jobs:
       matrix:
         cell: ${{ fromJSON(needs.plan.outputs.cells) }}
     steps:
-      # Audit first. Promote to `block` with only registry.npmjs.org and the
-      # GitHub hosts once two clean weeks of control runs are on record.
+      # The same allowlist as canary.yml and harden-egress-trial.yml: the npm
+      # registry, the GitHub hosts the checkout and artifact steps use, and
+      # Node's download host. A denial fails the cell rather than being
+      # recorded and ignored.
       - uses: step-security/harden-runner@v2
         with:
-          egress-policy: audit
+          egress-policy: block
+          allowed-endpoints: >
+            github.com:443
+            api.github.com:443
+            codeload.github.com:443
+            objects.githubusercontent.com:443
+            raw.githubusercontent.com:443
+            registry.npmjs.org:443
+            nodejs.org:443
+            *.actions.githubusercontent.com:443
+            *.blob.core.windows.net:443
       - uses: actions/checkout@v7
         with:
           persist-credentials: false

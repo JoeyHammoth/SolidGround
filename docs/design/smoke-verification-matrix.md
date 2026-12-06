@@ -99,9 +99,10 @@ These are restatements of ADR 0005 as things the code must enforce:
 - Fresh, lockfile-less install with `--ignore-scripts`.
 - `overrides` / `pnpm.overrides` pins exactly one `solid-js` copy per cell; a
   second copy is a harness bug, not a package failure.
-- StepSecurity Harden-Runner: start in `audit`, promote to `block` with only
-  `registry.npmjs.org:443` and the GitHub hosts once two clean weeks are on
-  record.
+- StepSecurity Harden-Runner: `block` mode with only `registry.npmjs.org:443`,
+  `nodejs.org:443` and the GitHub hosts the checkout and artifact steps use.
+  `harden-egress-trial.yml` proves the list against a full import/build/types
+  cell before a change reaches Verify or Canary.
 - One package per job, so a compromise sees one job token with read access and
   nothing else. The publish job never runs package code.
 - Every child process gets `HOME`, `TMPDIR` and a temp working directory inside

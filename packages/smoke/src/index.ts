@@ -1,9 +1,11 @@
 export {
   DEFAULT_MAX_CELLS,
   DEFAULT_STALE_AFTER_DAYS,
+  MAX_CELLS_PER_RUN,
   artifactId,
   cellId,
   planBatch,
+  shardOf,
   type CellSource,
   type PlanOptions,
   type SmokeCell,

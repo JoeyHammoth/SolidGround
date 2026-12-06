@@ -35,10 +35,36 @@ export interface PlanOptions {
   now?: Date;
   /** Hard cap per batch, so one run cannot grow without bound. */
   maxCells?: number;
+  /**
+   * Run only one slice of the plan. Packages are assigned by a stable hash of
+   * their name, so the same package lands in the same shard on every run and
+   * the shards together cover the plan exactly once.
+   */
+  shard?: { index: number; count: number };
 }
 
 export const DEFAULT_MAX_CELLS = 20;
 export const DEFAULT_STALE_AFTER_DAYS = 7;
+
+/** GitHub rejects a matrix with more than 256 jobs; a plan never exceeds it. */
+export const MAX_CELLS_PER_RUN = 256;
+
+/**
+ * FNV-1a over the package name. It is small, dependency-free and stable across
+ * runs, which is all a shard key needs: the point is that a package does not
+ * move between shards when an unrelated package is added or removed.
+ */
+export function shardOf(name: string, count: number): number {
+  if (!Number.isInteger(count) || count < 1) {
+    throw new Error("shard count must be a positive integer");
+  }
+  let hash = 0x811c9dc5;
+  for (let index = 0; index < name.length; index += 1) {
+    hash ^= name.charCodeAt(index);
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  return hash % count;
+}
 
 /**
  * A `next` tag is only a canary when it is ahead of the stable line. npm keeps
@@ -78,7 +104,21 @@ export function artifactId(cell: Pick<SmokeCell, "name" | "version" | "solid">):
 export function planBatch(options: PlanOptions): SmokeCell[] {
   const now = options.now ?? new Date();
   const staleAfterDays = options.staleAfterDays ?? DEFAULT_STALE_AFTER_DAYS;
-  const maxCells = options.maxCells ?? DEFAULT_MAX_CELLS;
+  const requested = Number.isFinite(options.maxCells)
+    ? Math.floor(options.maxCells as number)
+    : DEFAULT_MAX_CELLS;
+  const maxCells = Math.min(Math.max(0, requested), MAX_CELLS_PER_RUN);
+  const shard = options.shard;
+  if (
+    shard &&
+    (!Number.isInteger(shard.count) ||
+      shard.count < 1 ||
+      !Number.isInteger(shard.index) ||
+      shard.index < 0 ||
+      shard.index >= shard.count)
+  ) {
+    throw new Error("shard index must be an integer in [0, count)");
+  }
 
   const fresh = new Set<string>();
   if (!options.force) {
@@ -94,6 +134,7 @@ export function planBatch(options: PlanOptions): SmokeCell[] {
   for (const record of records) {
     const version = record.recommendedVersion;
     if (version === null) continue;
+    if (shard && shardOf(record.name, shard.count) !== shard.index) continue;
 
     let candidates: SmokeCell[] = [
       {
@@ -122,8 +163,8 @@ export function planBatch(options: PlanOptions): SmokeCell[] {
 
     for (const cell of candidates) {
       if (fresh.has(cellId(cell))) continue;
-      cells.push(cell);
       if (cells.length >= maxCells) return cells;
+      cells.push(cell);
     }
   }
   return cells;

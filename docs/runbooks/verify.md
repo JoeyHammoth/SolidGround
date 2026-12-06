@@ -4,6 +4,45 @@ The `Verify` workflow runs the sandboxed import/build/types matrix, records the
 control verdicts and — only on a manual dispatch with `publish: true` — folds a
 batch into the `data` branch. Schedule: nightly at 04:10 UTC, after `collect`.
 
+## Egress policy
+
+Harden-Runner runs in **block** mode in this workflow and in Canary. A blocked
+endpoint fails the cell and can discard a control day, so the allowlist is not
+the place to guess: `harden-egress-trial.yml` runs both a consumer install and a
+full `@solidjs/meta` cell — install, Vite build and type check — plus an
+artifact upload under the same list whenever that file or the fixture changes.
+A missing domain shows up there, not on a scheduled control run.
+
+The allowed domains are the npm registry (`registry.npmjs.org:443`), the GitHub
+hosts the checkout and artifact steps use (`github.com`, `api.github.com`,
+`codeload.github.com`, `objects.githubusercontent.com`,
+`raw.githubusercontent.com`, `*.actions.githubusercontent.com`,
+`*.blob.core.windows.net`) and `nodejs.org:443`. If a dependency starts
+fetching elsewhere, add it to the trial first, confirm the trial job is green,
+then copy the list to `verify.yml` and `canary.yml`. A denied endpoint is in the
+job log; it is never recorded as a package failure.
+
+## Fixture drift
+
+The site builds from `fixtures/dataset` in CI and from the `data` branch in
+production. A fixture that lags the published edition therefore makes CI green
+against an answer nobody serves, so the daily `Fixture drift` workflow compares
+the two and owns one issue:
+
+```bash
+git worktree add /tmp/solid-ground-data origin/data
+pnpm fixtures:drift --fixtures fixtures/dataset --data /tmp/solid-ground-data --check
+```
+
+The comparison covers the per-package status and `verified` flag, records that
+exist on only one side, and the `meta.counts` totals. `--check` exits non-zero
+on a difference; `--json` prints the whole comparison. The workflow checks out
+`data`, runs the command with `--issue`, and goes red only when the drift state
+is new to the issue (`created` or `commented`), so a known lag does not fail the
+night. The issue closes when the two editions agree again. Refreshing a record
+is the same procedure as the fixture refresh above: copy the published record,
+its index row, and `meta.json`/`solid.json` when the counts move.
+
 ## Before publishing
 
 The gate is fourteen consecutive clean control days. Read it with:
