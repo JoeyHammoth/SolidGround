@@ -142,7 +142,7 @@ choosing any of the four files never uploads it.
 > by an unrelated package, so `npx solid-ground` is **not** the install command.
 > A scoped release (`@solid-ground/cli`) is planned; until then, run the CLI
 > from a clone as shown above. Tracked in
-> [issue #9](https://github.com/JoeyHammoth/SolidGround/issues/9).
+> [issue #127](https://github.com/JoeyHammoth/SolidGround/issues/127).
 
 ## Smoke evidence
 
