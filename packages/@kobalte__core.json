@@ -6,7 +6,7 @@
   "repository": "https://github.com/kobaltedev/kobalte",
   "lines": [
     {
-      "version": "2.0.0",
+      "version": "2.1.0",
       "tag": "latest",
       "stability": "stable",
       "phase": "stable",
@@ -14,6 +14,18 @@
       "parsed": true,
       "admitsSolid2": true,
       "clean": true,
+      "publishedAt": "2026-12-05T17:11:24.572Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
       "publishedAt": "2026-11-28T22:02:42.094Z",
       "deprecated": false
     },
@@ -112,18 +124,6 @@
       "clean": null,
       "publishedAt": "2026-09-07T11:48:33.650Z",
       "deprecated": false
-    },
-    {
-      "version": "0.13.13",
-      "tag": null,
-      "stability": "stable",
-      "phase": "stable",
-      "solidRange": "^1.9.8",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-08-10T01:26:50.047Z",
-      "deprecated": false
     }
   ],
   "upstream": {
@@ -139,14 +139,14 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-05T11:59:09.746Z",
+  "checkedAt": "2026-12-06T11:56:27.462Z",
   "tested": {
-    "solid": "2.0.4",
+    "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 7450304,
+  "downloadsWeekly": 7544337,
   "links": {
     "npm": "https://www.npmjs.com/package/@kobalte/core",
     "repository": "https://github.com/kobaltedev/kobalte",
@@ -159,10 +159,10 @@
   ],
   "verified": false,
   "reasons": [
-    "Stable release 2.0.0 admits Solid 2 (`^2.0.0`).",
+    "Stable release 2.1.0 admits Solid 2 (`^2.0.0`).",
     "Static scan of the published code found no removed Solid 1 APIs."
   ],
-  "recommendedVersion": "2.0.0",
-  "solid2Version": "2.0.0",
+  "recommendedVersion": "2.1.0",
+  "solid2Version": "2.1.0",
   "solid2Tag": "latest"
 }
