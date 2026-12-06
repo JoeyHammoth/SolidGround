@@ -57,7 +57,9 @@ function run(openIssues: string, lastComment = ""): { output: string; outcome: s
   return { output, outcome: readFileSync(githubOutput, "utf8") };
 }
 
-describe("audit:issue --github-output", () => {
+// Each case spawns Node plus tsx plus the fake gh, so a parallel suite can push
+// a single case past the 5 s default even though it takes about 1 s alone.
+describe("audit:issue --github-output", { timeout: 20_000 }, () => {
   it("reports a created issue so the workflow can nudge", () => {
     const { output, outcome } = run("");
     expect(output).toContain("audit issue: created");

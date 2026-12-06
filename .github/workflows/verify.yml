@@ -436,15 +436,13 @@ jobs:
         # red every day. The warning below still puts the refresh in the log.
         run: |
           set -euo pipefail
+          # Seed both kinds so a check that dies before reporting cannot carry a
+          # value from another step; the CLI appends the real answer.
+          echo "schema=false" >> "$GITHUB_OUTPUT"
+          echo "recorder=false" >> "$GITHUB_OUTPUT"
           set +e
-          pnpm run check:live 2>&1 | tee "$RUNNER_TEMP/live.log"
-          status=${PIPESTATUS[0]}
+          pnpm run check:live --github-output 2>&1 | tee "$RUNNER_TEMP/live.log"
           set -e
-          if [ "$status" -ne 0 ]; then
-            echo "drift=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "drift=false" >> "$GITHUB_OUTPUT"
-          fi
           # One batch behind is the normal state between refreshes: every
           # nightly batch moves `lastRun`. Only a larger or inconsistent lag is
           # stale enough to warn about.
@@ -462,7 +460,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          case "${{ steps.live.outputs.drift }}" in
+          case "${{ steps.live.outputs.schema }}" in
             true)
               # Creates or comments, then fails the job: the issue is the durable
               # record, the red run is the nudge.
@@ -476,6 +474,27 @@ jobs:
               echo "::notice::Live API check did not report; no issue to sync."
               ;;
           esac
+      - name: Sync the recorder-staleness issue
+        id: recorder
+        # A stale recorder leaves every schema valid, so it must not reuse the
+        # drift issue's title. Its own lifecycle keeps both statements true.
+        if: always() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          case "${{ steps.live.outputs.recorder }}" in
+            true) pnpm run api:issue --recorder --stale --github-output ;;
+            false) pnpm run api:issue --recorder --clean ;;
+            *) echo "::notice::Live API check did not report a recorder state." ;;
+          esac
+      - name: Fail only when the recorder state is new to the issue
+        # Same rule as the blocked audit: the issue is the record, and the red
+        # run is the nudge the state had not already produced.
+        if: always() && github.ref == 'refs/heads/main' && (steps.recorder.outputs.outcome == 'created' || steps.recorder.outputs.outcome == 'commented')
+        run: |
+          echo "::error::The recorded deployed-API check is stale; see the issue named by the step above."
+          exit 1
       - name: Refresh the recorded API fixture
         id: refresh
         # `main` takes changes only through a pull request, so the refresh is
@@ -561,7 +580,7 @@ jobs:
             exit 0
           fi
           ok=false
-          if [ "${{ steps.live.outputs.drift }}" = "false" ]; then ok=true; fi
+          if [ "${{ steps.live.outputs.schema }}" = "false" ] && [ "${{ steps.live.outputs.recorder }}" = "false" ]; then ok=true; fi
           endpoints=$(grep -c '^ok ' "$RUNNER_TEMP/live.log" || true)
           : > "$RUNNER_TEMP/api-problems.txt"
           grep '^fail ' "$RUNNER_TEMP/live.log" | sed 's/^fail //' > "$RUNNER_TEMP/api-problems.txt" || true

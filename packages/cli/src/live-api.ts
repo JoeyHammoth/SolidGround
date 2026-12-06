@@ -1,3 +1,4 @@
+import { appendFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import {
@@ -106,10 +107,21 @@ export interface LiveReport {
   valid: string[];
   /** Schema or transport failures: the deployed API is wrong. */
   problems: string[];
+  /**
+   * The recorded check is too old: the recorder may have stopped. Kept apart
+   * from `problems` because the deployed documents are valid in this case, and
+   * an issue about it must not claim the schemas drifted.
+   */
+  recorder: string[];
   /** The recorded fixture lags the deployed answer; `routine` ones are nightly. */
   fixture: FixtureNote[];
   /** Bodies by endpoint path, for the checks that need the content. */
   bodies: Record<string, unknown>;
+}
+
+/** The two failure kinds the workflow routes to different issues. */
+export function failureKinds(report: LiveReport): { schema: boolean; recorder: boolean } {
+  return { schema: report.problems.length > 0, recorder: report.recorder.length > 0 };
 }
 
 /** `/api/v1/gate.json` is described by `gate.schema.json`. */
@@ -200,9 +212,11 @@ export function compareRecordedControls(
 
 /** What the process should report, and therefore what it exits on. */
 export function reportProblems(report: LiveReport, strict: boolean): string[] {
-  return strict
-    ? [...report.problems, ...report.fixture.map((note) => note.message)]
-    : report.problems;
+  return [
+    ...report.problems,
+    ...report.recorder,
+    ...(strict ? report.fixture.map((note) => note.message) : []),
+  ];
 }
 
 export async function checkLiveEndpoints(options: {
@@ -214,6 +228,7 @@ export async function checkLiveEndpoints(options: {
   const base = (options.base ?? DEFAULT_BASE).replace(/\/+$/, "");
   const valid: string[] = [];
   const problems: string[] = [];
+  const recorder: string[] = [];
   const bodies: Record<string, unknown> = {};
 
   for (const endpoint of ENDPOINTS) {
@@ -246,7 +261,7 @@ export async function checkLiveEndpoints(options: {
     if (endpoint.path === API_CHECK_PATH) {
       const stale = staleApiCheckProblem(value, options.now);
       if (stale !== null) {
-        problems.push(stale);
+        recorder.push(stale);
         continue;
       }
     }
@@ -266,7 +281,7 @@ export async function checkLiveEndpoints(options: {
           RECORDED_CONTROLS,
         );
 
-  return { valid, problems, fixture, bodies };
+  return { valid, problems, recorder, fixture, bodies };
 }
 
 async function readRecorded(file: string): Promise<unknown> {
@@ -296,6 +311,7 @@ async function main(argv: string[]): Promise<number> {
 
   for (const path of report.valid) console.log(`ok   ${path}`);
   for (const problem of report.problems) console.error(`fail ${problem}`);
+  for (const problem of report.recorder) console.error(`fail ${problem}`);
   for (const note of report.fixture) {
     // A fixture one batch behind is the normal state between merges; only a
     // larger or inconsistent lag is worth the `warn` the workflow watches for.
@@ -304,9 +320,18 @@ async function main(argv: string[]): Promise<number> {
     else console.log(`warn ${note.message}`);
   }
 
+  const kinds = failureKinds(report);
+  const output = process.env["GITHUB_OUTPUT"];
+  if (argv.includes("--github-output") && output) {
+    // The workflow routes the two kinds to separate issues: a stale recorder
+    // leaves every schema valid, so it must not be filed as schema drift.
+    appendFileSync(output, `schema=${kinds.schema}\nrecorder=${kinds.recorder}\n`);
+  }
+
   const reported = reportProblems(report, strict);
   console.log(
-    `${report.valid.length}/${ENDPOINTS.length} endpoint(s) valid, ${report.problems.length} problem(s), ` +
+    `${report.valid.length}/${ENDPOINTS.length} endpoint(s) valid, ` +
+      `${report.problems.length + report.recorder.length} problem(s), ` +
       `${report.fixture.length} fixture note(s) against ${base}` +
       (strict ? "" : "; pass --strict to fail on a stale fixture"),
   );

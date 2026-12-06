@@ -4,6 +4,7 @@ import {
   checkLiveEndpoints,
   checkTimestampProblems,
   compareRecordedControls,
+  failureKinds,
   reportProblems,
   schemaFileName,
   staleApiCheckProblem,
@@ -186,16 +187,28 @@ describe("reportProblems", () => {
   const report = {
     valid: [],
     problems: ["schema drift"],
+    recorder: ["recorder stale"],
     fixture: [{ message: "fixture behind", routine: true }],
     bodies: {},
   };
 
-  it("keeps fixture staleness out of the default failure set", () => {
-    expect(reportProblems(report, false)).toEqual(["schema drift"]);
+  it("fails both kinds without --strict", () => {
+    expect(reportProblems(report, false)).toEqual(["schema drift", "recorder stale"]);
   });
 
-  it("includes it under --strict", () => {
-    expect(reportProblems(report, true)).toEqual(["schema drift", "fixture behind"]);
+  it("includes the fixture under --strict", () => {
+    expect(reportProblems(report, true)).toEqual([
+      "schema drift",
+      "recorder stale",
+      "fixture behind",
+    ]);
+  });
+
+  it("names the two kinds separately for the workflow", () => {
+    expect(failureKinds(report)).toEqual({ schema: true, recorder: true });
+    expect(
+      failureKinds({ valid: [], problems: [], recorder: ["old"], fixture: [], bodies: {} }),
+    ).toEqual({ schema: false, recorder: true });
   });
 });
 
@@ -232,9 +245,13 @@ describe("checkLiveEndpoints", () => {
     });
 
     expect(report.valid).toEqual(["/api/v1/gate.json", "/api/v1/controls.json"]);
-    expect(report.problems).toContainEqual(
+    // The missing endpoints are transport failures; the age belongs to the
+    // recorder, not to the schema problems the drift issue describes.
+    expect(report.problems.some((problem) => problem.includes(API_CHECK_PATH))).toBe(false);
+    expect(report.recorder).toContainEqual(
       expect.stringContaining(`${API_CHECK_PATH}: recorded at 2026-11-28T01:06:11Z`),
     );
+    expect(failureKinds(report).recorder).toBe(true);
   });
 
   it("fails a response whose $schema names another document", async () => {
