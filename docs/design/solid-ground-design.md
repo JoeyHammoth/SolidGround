@@ -71,10 +71,10 @@ Why this name:
 | Item | Proposed value |
 |---|---|
 | Repository | `solid-ground` |
-| CLI | `npx solid-ground check` |
+| CLI | `@solid-ground/cli check` (planned; `pnpm check:app` until published) |
 | Badge | label `Solid 2`, message = status (alt text: "Solid Ground: Solid 2 readiness") |
 | Site URL | `<owner>.github.io/solid-ground` to start; custom domain optional |
-| npm names | `solid-ground` (CLI) or scoped `@solid-ground/cli`; availability to be confirmed in M0 |
+| npm names | `@solid-ground/cli` (planned). The unscoped `solid-ground` name is taken; publish decision in #127 |
 
 **Alternatives** if the name turns out to be taken: **Solid Radar** (emphasises monitoring), **Solid Atlas** (a map of the ecosystem), **Is It Solid Yet?** (playful, in the spirit of "are we X yet" trackers), **Firm Footing**.
 
@@ -203,7 +203,7 @@ As reported in public issues on 2026-11-20 (not independently verified by me, be
 1. Static site: overview, filterable table, package pages, methodology, changelog/feed.
 2. Public dataset: `index.json`, per-package JSON, `meta.json`, `events.json`.
 3. Badges: `badges/<pkg>.json` in the Shields endpoint format.
-4. Check-my-app: runs entirely in the browser (paste `package.json` or a lockfile; nothing uploaded) and as `npx solid-ground check`.
+4. Check-my-app: runs entirely in the browser (paste `package.json` or a lockfile; nothing uploaded) and as `@solid-ground/cli check` (planned; run `pnpm check:app` from a clone until published).
 5. Maintainer tooling: attestation file schema and, later, a reusable Action.
 
 Complementary to existing tools, not competing: the Solid migration assistant scans **your source**; this tracker scans **your dependencies**.
@@ -1457,7 +1457,7 @@ Estimates are rough, for one part-time maintainer.
 | **M2 — Site MVP + deploy** | Astro site with the pages catalogued in [section 12](#12-information-shown-in-the-tracker) (home, table, package page, methodology, health), `/api/v1`, Pages deploy | Live on GitHub Pages; links work; data-age banner works; Lighthouse/axe pass | ~1 week |
 | **M3 — Static scan + badges + sentinel** | Export-surface builder, tarball scanner, removed-API hints, Shields endpoints, Solid sentinel, rules-drift, watchdog | Scanner matches ground truth ≥ target on the hand-verified set; sentinel triggers a rerun on a Solid dist-tag change | 1–2 weeks |
 | **M4 — Smoke verification + canary** | Sandboxed matrix (import/build/types), canary vs `next`, evidence UI, stale downgrades | Isolation reviewed (no secrets, egress policy); `verified` flag live; canary channel published | 1–2 weeks |
-| **M5 — Check-my-app + CLI** | Lockfile parsers, web tool, `npx solid-ground check`, Markdown export | Parses npm/pnpm/yarn lockfiles; blockers list matches dataset; zero-upload verified | 1–2 weeks |
+| **M5 — Check-my-app + CLI** | Lockfile parsers, web tool, CLI (`pnpm check:app`; publish pending), Markdown export | Parses npm/pnpm/yarn lockfiles; blockers list matches dataset; zero-upload verified | 1–2 weeks |
 | **M6 — Community + push model** | Attestation flow, reusable Action, "needs help" view, outreach to Solid maintainers, Atom feed | At least 3 maintainers have claimed/corrected entries; docs for maintainers | ongoing |
 | **M7 — Sustain** | Quarterly rule review, dependency hygiene, handover/org move if invited | Second maintainer onboarded; runbook exercised | ongoing |
 

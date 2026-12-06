@@ -83,6 +83,12 @@ twelve months are compacted into one `summary` per calendar month.
 The dataset is normalised (sorted keys, stable formatting), so a git diff shows
 exactly which facts changed.
 
+Every external action in `.github/workflows/` is pinned to a full commit SHA
+with a version comment; Dependabot updates the pins weekly, `Workflow lint` runs
+actionlint on workflow changes, and `packages/cli/test/action-pins.test.ts`
+fails a tag pin. A tag is mutable, and these jobs run with repository
+credentials.
+
 ## Public outputs
 
 ```text
