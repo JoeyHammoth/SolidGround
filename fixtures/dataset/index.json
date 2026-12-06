@@ -1,27 +1,35 @@
 [
   {
     "name": "@astrojs/solid-js",
-    "status": "blocked",
-    "confidence": [],
+    "status": "ready",
+    "confidence": [
+      "D",
+      "S"
+    ],
     "verified": false,
-    "solid2Version": null,
+    "solid2Version": "8.0.0",
     "category": "meta-frameworks",
     "family": null,
-    "downloadsWeekly": 388653,
-    "checkedAt": "2026-11-24T16:47:41.644Z"
+    "downloadsWeekly": 398150,
+    "checkedAt": "2026-12-05T11:59:09.746Z",
+    "smokeTarget": null,
+    "smokeAt": null
   },
   {
     "name": "@kobalte/core",
-    "status": "prerelease",
+    "status": "ready",
     "confidence": [
-      "D"
+      "D",
+      "S"
     ],
     "verified": false,
-    "solid2Version": "2.0.0-alpha.5",
+    "solid2Version": "2.0.0",
     "category": "ui-components",
     "family": null,
-    "downloadsWeekly": 6680803,
-    "checkedAt": "2026-11-24T16:47:41.644Z"
+    "downloadsWeekly": 7450304,
+    "checkedAt": "2026-12-05T11:59:09.746Z",
+    "smokeTarget": null,
+    "smokeAt": null
   },
   {
     "name": "@solid-primitives/event-listener",

@@ -6,6 +6,18 @@
   "repository": "https://github.com/kobaltedev/kobalte",
   "lines": [
     {
+      "version": "2.0.0",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": true,
+      "publishedAt": "2026-11-28T22:02:42.094Z",
+      "deprecated": false
+    },
+    {
       "version": "2.0.0-alpha.5",
       "tag": "alpha",
       "stability": "prerelease",
@@ -78,8 +90,20 @@
       "deprecated": false
     },
     {
+      "version": "0.13.15",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.9.8",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-11-29T16:36:48.145Z",
+      "deprecated": false
+    },
+    {
       "version": "0.13.14",
-      "tag": "latest",
+      "tag": null,
       "stability": "stable",
       "phase": "stable",
       "solidRange": "^1.9.8",
@@ -100,30 +124,6 @@
       "clean": null,
       "publishedAt": "2026-08-10T01:26:50.047Z",
       "deprecated": false
-    },
-    {
-      "version": "0.13.12",
-      "tag": null,
-      "stability": "stable",
-      "phase": "stable",
-      "solidRange": "^1.8.15",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-06-30T23:43:36.528Z",
-      "deprecated": false
-    },
-    {
-      "version": "0.13.11",
-      "tag": null,
-      "stability": "stable",
-      "phase": "stable",
-      "solidRange": "^1.8.15",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2025-07-26T23:33:37.916Z",
-      "deprecated": false
     }
   ],
   "upstream": {
@@ -137,30 +137,32 @@
     "build": null,
     "types": null
   },
+  "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-11-24T16:47:41.644Z",
+  "checkedAt": "2026-12-05T11:59:09.746Z",
   "tested": {
-    "solid": "2.0.3",
+    "solid": "2.0.4",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 6680803,
+  "downloadsWeekly": 7450304,
   "links": {
     "npm": "https://www.npmjs.com/package/@kobalte/core",
     "repository": "https://github.com/kobaltedev/kobalte",
     "migration": "https://docs.solidjs.com/migration/from-solid-1"
   },
-  "status": "prerelease",
+  "status": "ready",
   "confidence": [
-    "D"
+    "D",
+    "S"
   ],
   "verified": false,
   "reasons": [
-    "Only a prerelease line admits Solid 2: 2.0.0-alpha.5 (dist-tag alpha).",
-    "The newest stable release is 0.13.14 with `^1.9.8`, which does not admit Solid 2."
+    "Stable release 2.0.0 admits Solid 2 (`^2.0.0`).",
+    "Static scan of the published code found no removed Solid 1 APIs."
   ],
-  "recommendedVersion": "2.0.0-alpha.5",
-  "solid2Version": "2.0.0-alpha.5",
-  "solid2Tag": "alpha"
+  "recommendedVersion": "2.0.0",
+  "solid2Version": "2.0.0",
+  "solid2Tag": "latest"
 }
