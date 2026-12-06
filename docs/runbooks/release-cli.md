@@ -27,7 +27,8 @@ exit `1` and a blocking report. CI does the same on every change.
 Then run **Actions → Publish CLI → Run workflow** with `dry_run` checked and
 approve the `npm` environment. Confirm:
 
-- the guard passes against the scoped, non-private package;
+- the guard (`packages/cli/scripts/check-publishable.ts`) passes against the
+  scoped, non-private package;
 - the build emits the `bin` target and the snapshot;
 - the packed tarball contains `dist/index.js`, `dist/index.json`, README and
   licence, and no tests or workspace source;

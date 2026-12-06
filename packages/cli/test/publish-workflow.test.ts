@@ -46,12 +46,12 @@ describe("CLI publish workflow", () => {
     expect(job?.permissions).toEqual({ contents: "read", "id-token": "write" });
   });
 
-  it("refuses to publish the current TypeScript-source package", () => {
-    const guard = step("Check the package is publishable").run ?? "";
-    expect(guard).toContain("@solid-ground/cli");
-    expect(guard).toContain("pkg.private");
-    expect(guard).toContain('endsWith(".js")');
-    expect(guard).toContain("runtime dependencies");
+  it("runs the publish guard against the real package", () => {
+    // The guard's own behaviour is covered by publish-guard.test.ts; this keeps
+    // the workflow pointed at it, on the package the build will publish.
+    expect(step("Check the package is publishable").run).toBe(
+      "node --import tsx packages/cli/scripts/check-publishable.ts packages/cli/package.json",
+    );
   });
 
   it("builds by directory, before #127 changes the package name", () => {
