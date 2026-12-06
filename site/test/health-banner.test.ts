@@ -18,6 +18,7 @@ describe("the site built from a stale-record dataset", () => {
   let health: string;
   let home: string;
   let page: string;
+  let needsHelp: string;
 
   beforeAll(() => {
     dir = mkdtempSync(path.join(tmpdir(), "sg-stale-health-"));
@@ -71,6 +72,7 @@ describe("the site built from a stale-record dataset", () => {
     health = readFileSync(path.join(out, "health", "index.html"), "utf8");
     home = readFileSync(path.join(out, "index.html"), "utf8");
     page = readFileSync(path.join(out, "packages", "vite-plugin-solid", "index.html"), "utf8");
+    needsHelp = readFileSync(path.join(out, "needs-help", "index.html"), "utf8");
   }, 180_000);
 
   afterAll(() => {
@@ -102,5 +104,12 @@ describe("the site built from a stale-record dataset", () => {
     expect(page).toContain("Next channel");
     expect(page).toContain("solid-js 2.1.0-next.1");
     expect(page).toContain("This canary cell is more than 48 hours old");
+  });
+
+  it("renders the needs-help view with the highest-download blocker first", () => {
+    expect(needsHelp).toContain("Where the ecosystem needs help");
+    expect(needsHelp).toContain("@tanstack/solid-virtual");
+    expect(needsHelp).toContain("No attested claim yet");
+    expect(needsHelp).toContain("Migration guide");
   });
 });

@@ -1,5 +1,14 @@
 export * from "./types.js";
 export {
+  EVIDENCE_HOSTS,
+  attestationEvidenceUrls,
+  checkEvidenceUrls,
+  isRealDate,
+  registryAttestationProblems,
+  type EvidenceCheck,
+  type EvidenceVerdict,
+} from "./attestations.js";
+export {
   validateApiCheck,
   validateCanary,
   validateChangeEvent,

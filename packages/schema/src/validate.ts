@@ -4,6 +4,7 @@ import path from "node:path";
 import Ajv2020, { type ErrorObject } from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import { parse as parseYaml } from "yaml";
+import { registryAttestationProblems } from "./attestations.js";
 
 const require = createRequire(import.meta.url);
 
@@ -50,8 +51,10 @@ export function formatValidationErrors(errors: ErrorObject[] | null | undefined)
 }
 
 export function validateRegistryEntry(value: unknown): string[] {
-  if (validators.registry(value)) return [];
-  return [formatValidationErrors(validators.registry.errors)];
+  if (!validators.registry(value)) return [formatValidationErrors(validators.registry.errors)];
+  // The schema proves the shape; these rules prove the evidence is somewhere a
+  // reviewer can read it, with a handle and an expiry that mean what they say.
+  return registryAttestationProblems(value);
 }
 
 export function validateDataset(value: unknown): string[] {
@@ -278,19 +281,17 @@ export async function validatePaths(paths: string[]): Promise<string[]> {
       continue;
     }
 
-    const registryDir = path.join(target, "registry");
-    const registryFiles = await collectDataFiles(registryDir);
-    const yamlFiles = (await readdir(registryDir).catch(() => [] as string[]))
+    // `registry/` also carries configuration YAML (`categories.yml`), so only
+    // package entries are validated as entries. Passing the registry directory
+    // itself must work as well as passing the repository root.
+    const registryRoot =
+      path.basename(target) === "registry" ? target : path.join(target, "registry");
+    const packageDir = path.join(registryRoot, "packages");
+    const packageFiles = (await readdir(packageDir).catch(() => [] as string[]))
       .filter((name) => name.endsWith(".yml") || name.endsWith(".yaml"))
-      .map((name) => path.join(registryDir, name));
-
-    for (const file of [...registryFiles, ...yamlFiles]) {
-      if (!file.endsWith(".yml") && !file.endsWith(".yaml")) continue;
-      const parsed = parseYaml(await readFile(file, "utf8"));
-      for (const error of validateRegistryEntry(parsed)) failures.push(`${file}: ${error}`);
-    }
-
-    for (const file of await collectDataFiles(path.join(target, "registry", "packages"))) {
+      .sort()
+      .map((name) => path.join(packageDir, name));
+    for (const file of packageFiles) {
       const parsed = parseYaml(await readFile(file, "utf8"));
       for (const error of validateRegistryEntry(parsed)) failures.push(`${file}: ${error}`);
     }

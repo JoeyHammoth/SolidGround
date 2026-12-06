@@ -1,0 +1,135 @@
+---
+import Base from "../layouts/Base.astro";
+import {
+  CATEGORY_LABELS,
+  formatDownloads,
+  records,
+  relativeAge,
+  statusIcon,
+} from "../lib/data";
+import { needsHelpRows } from "../lib/needs-help";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const rows = needsHelpRows(records);
+const withWork = rows.filter((record) => record.upstream.hasSolid2Work).length;
+const unattested = rows.filter((record) => record.attestations.length === 0).length;
+const maintainerGuide =
+  "https://github.com/JoeyHammoth/SolidGround/blob/main/docs/runbooks/maintainers.md";
+const correctionUrl =
+  "https://github.com/JoeyHammoth/SolidGround/issues/new?template=correct-status.yml&title=" +
+  encodeURIComponent("data: ");
+---
+
+<Base
+  title="Needs help"
+  description="High-impact Solid packages that do not support SolidJS 2 yet, with their reasons, upstream work and migration links."
+>
+  <h1>Where the ecosystem needs help</h1>
+  <p class="lede">
+    Packages that do not admit SolidJS 2 yet, ordered by weekly downloads. The
+    order is blast radius, not a quality ranking. Each row links to the evidence
+    behind its status and to the migration guide.
+  </p>
+
+  <div class="grid cols-3">
+    <div class="card">
+      <div class="stat">{rows.length}</div>
+      <div class="stat-label">Packages without Solid 2 support</div>
+    </div>
+    <div class="card">
+      <div class="stat">{withWork}</div>
+      <div class="stat-label">With visible upstream work</div>
+    </div>
+    <div class="card">
+      <div class="stat">{unattested}</div>
+      <div class="stat-label">Without an attested claim</div>
+    </div>
+  </div>
+
+  {rows.length === 0 ? (
+    <p>No tracked package is blocked or in progress. <a href={`${base}/packages/`}>See every package</a>.</p>
+  ) : (
+    <>
+      <h2>Start here</h2>
+      <p class="small muted">
+        The highest-download blockers first. A package with no upstream work is
+        the best place for an outside contribution: open an issue with the
+        migration guide and the failing API, rather than a rewrite.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <caption class="small muted" style="text-align:left;padding:10px 12px">
+            {rows.length} package(s) need help; downloads are context, never a quality ranking.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Package</th>
+              <th scope="col">Status</th>
+              <th scope="col">Why it is blocked</th>
+              <th scope="col">Upstream work</th>
+              <th scope="col">Attestation</th>
+              <th scope="col">Start here</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((record) => (
+              <tr>
+                <td>
+                  <a href={`${base}/packages/${record.name.replace(/\//g, "__")}/`}>{record.name}</a>
+                  <div class="small muted">
+                    {CATEGORY_LABELS[record.category] ?? record.category} ·{" "}
+                    {formatDownloads(record.downloadsWeekly)} weekly downloads
+                  </div>
+                </td>
+                <td>
+                  <span class={`status status-${record.status}`}>
+                    {statusIcon(record.status)} {record.status}
+                  </span>
+                </td>
+                <td class="small">
+                  {record.reasons[0] ?? "No reason recorded."}
+                  {record.reasons.length > 1 && (
+                    <details>
+                      <summary>All reasons</summary>
+                      <ul>
+                        {record.reasons.slice(1).map((reason) => <li>{reason}</li>)}
+                      </ul>
+                    </details>
+                  )}
+                </td>
+                <td class="small">
+                  {record.upstream.links.length > 0 ? (
+                    <a href={record.upstream.links[0]}>Open the upstream work</a>
+                  ) : (
+                    <span class="muted">None found in the last 180 days</span>
+                  )}
+                  {record.repository && (
+                    <div><a href={record.repository}>Repository</a></div>
+                  )}
+                </td>
+                <td class="small">
+                  {record.attestations.length > 0
+                    ? `${record.attestations.length} claim(s)`
+                    : <span class="muted">No attested claim yet</span>}
+                </td>
+                <td class="small">
+                  <a href={record.links.migration}>Migration guide</a>
+                  <div class="muted">checked {relativeAge(record.checkedAt)}</div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+
+  <h2>Maintain one of these?</h2>
+  <p>
+    A maintainer can record a dated, evidence-backed claim for their own entry,
+    or correct a status that is wrong. See the{" "}
+    <a href={maintainerGuide}>maintainer guide</a> for the attestation shape and
+    the reusable workflow that runs your tests against Solid 2, or{" "}
+    <a href={correctionUrl}>report a correction</a>.
+  </p>
+</Base>
