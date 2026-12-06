@@ -8,10 +8,10 @@ what is planned.
 |---|---|---|---|
 | **M0 Foundations** | Governance, licences, CI, security settings, spikes | CI green, security features on, ADRs recorded | ✅ done |
 | **M1 Collector + engine** | Registry schema, npm collector, provenance, pure engine, dataset | 14 curated packages with `D`/`S` verdicts, engine tests green | ✅ v0.1 |
-| **M2 Site MVP** | Astro dashboard, package pages, methodology, API JSON, Pages deploy | Live site, working links, data-age banner, accessible | 🟡 live; accessibility checks left (#8) |
-| **M3 Static scan + badges + sentinel** | Export-surface builder, tarball scanner, Shields endpoints, hourly sentinel | Scanner meets the hand-verified ground truth; sentinel triggers rerun | 🟡 shipped; rules-drift workflow left |
+| **M2 Site MVP** | Astro dashboard, package pages, methodology, API JSON, Pages deploy | Live site, working links, data-age banner, accessible | ✅ live; axe in CI (contrast excluded) |
+| **M3 Static scan + badges + sentinel** | Export-surface builder, tarball scanner, Shields endpoints, hourly sentinel | Scanner meets the hand-verified ground truth; sentinel triggers rerun | 🟡 scanner, badges, sentinel, rules drift live; ground-truth measurement open |
 | **M4 Smoke verification + canary** | Sandboxed import/build/types matrix, `next` canary, stale downgrades | Isolation reviewed; `verified` flag live | 🚧 matrix and gate live; `next` canary left |
-| **M5 Check my app + CLI** | Lockfile parsers, browser tool, `npx solid-ground check` | npm/pnpm/yarn lockfiles parse; blockers match the dataset | 🟡 CLI MVP; pnpm/yarn lockfiles left |
+| **M5 Check my app + CLI** | Lockfile parsers, browser tool, `npx solid-ground check` | npm/pnpm/yarn lockfiles parse; blockers match the dataset | ✅ CLI: npm, pnpm and Yarn lockfiles; browser tool still reads package.json |
 | **M6 Community + push model** | Attestation flow, reusable Action, needs-help view | 3 maintainers have attested or corrected entries | ⬜ |
 | **M7 Sustain** | Quarterly rules review, dependency hygiene, succession | Second maintainer onboarded; runbook exercised | ⬜ owner: #10 |
 
@@ -34,11 +34,10 @@ what is planned.
 
 - Canary workflow: run the smoke matrix against `solid-js@next` on its own
   channel.
-- Rules-drift workflow: compare the Solid 1 → 2 surface and the migration docs,
-  and open a review issue when they move.
-- CLI: parse `pnpm-lock.yaml` and `yarn.lock`, not only `package.json` and npm
-  lockfile v2/v3.
-- Accessibility: axe checks on the built site (#8).
+- Ground truth: publish scanner precision/recall against the hand-verified
+  blocked set, the remaining M3 exit criterion.
+- Browser tool: accept lockfiles in `/check/`, matching the CLI.
+- M6: attestation intake, the reusable Action, and the needs-help view.
 
 Issues labelled [`good first issue`](https://github.com/JoeyHammoth/SolidGround/labels/good%20first%20issue)
 are scoped for newcomers.

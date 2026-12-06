@@ -2,15 +2,9 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { IndexRow } from "@solid-ground/schema";
+import { parseDependencies, type PackageJson } from "./lockfiles.js";
 
 const BLOCKING = new Set(["blocked", "in-progress", "prerelease", "unknown"]);
-
-interface PackageJson {
-  name?: string;
-  dependencies?: Record<string, string>;
-  devDependencies?: Record<string, string>;
-  peerDependencies?: Record<string, string>;
-}
 
 function arg(name: string, fallback: string): string {
   const index = process.argv.indexOf(`--${name}`);
@@ -20,27 +14,6 @@ function arg(name: string, fallback: string): string {
 
 async function readJson<T>(file: string): Promise<T> {
   return JSON.parse(await readFile(file, "utf8")) as T;
-}
-
-function dependenciesOf(pkg: PackageJson): Map<string, string> {
-  const result = new Map<string, string>();
-  for (const group of [pkg.dependencies, pkg.devDependencies, pkg.peerDependencies]) {
-    for (const [name, range] of Object.entries(group ?? {})) result.set(name, range);
-  }
-  return result;
-}
-
-/** Flatten npm lockfile v2/v3 package paths into package names. */
-function fromNpmLock(lock: {
-  packages?: Record<string, { version?: string; dependencies?: Record<string, string> }>;
-}): Map<string, string> {
-  const result = new Map<string, string>();
-  for (const [key, value] of Object.entries(lock.packages ?? {})) {
-    if (!key.includes("node_modules/")) continue;
-    const name = key.slice(key.lastIndexOf("node_modules/") + "node_modules/".length);
-    if (value.version) result.set(name, value.version);
-  }
-  return result;
 }
 
 function statusLabel(row: IndexRow | undefined): string {
@@ -58,9 +31,13 @@ function markdownRow(name: string, range: string, row: IndexRow | undefined): st
 }
 
 async function main(): Promise<void> {
-  const [command, input] = process.argv.slice(2);
+  // `pnpm run check:app -- <file>` inserts a literal separator; ignore it so
+  // both invocation styles name the same input.
+  const [command, input] = process.argv.slice(2).filter((value) => value !== "--");
   if (command !== "check" || !input) {
-    console.log("usage: solid-ground check <package.json|package-lock.json> [--data <dir>]");
+    console.log(
+      "usage: solid-ground check <package.json|package-lock.json|pnpm-lock.yaml|yarn.lock> [--data <dir>]",
+    );
     process.exit(2);
   }
 
@@ -68,11 +45,12 @@ async function main(): Promise<void> {
   const index = await readJson<IndexRow[]>(path.join(dataDir, "index.json"));
   const byName = new Map(index.map((row) => [row.name, row]));
   const file = path.resolve(input);
-  const parsed = await readJson<PackageJson & { packages?: unknown; lockfileVersion?: number }>(file);
-  const deps = parsed.lockfileVersion ? fromNpmLock(parsed as never) : dependenciesOf(parsed);
+  const text = await readFile(file, "utf8");
+  const deps = parseDependencies(file, text);
+  const parsed =
+    path.basename(file) === "package.json" ? (JSON.parse(text) as PackageJson) : {};
 
   const tracked = [...deps.entries()].filter(([name]) => byName.has(name));
-  const blockers = tracked.filter(([, name]) => name);
 
   const blocking = tracked.filter(([name]) => {
     const row = byName.get(name);
@@ -124,7 +102,7 @@ async function main(): Promise<void> {
   }
 
   if (blocking.length > 0) process.exitCode = 1;
-  void blockers;
 }
 
-await main();
+const invoked = process.argv[1] ?? "";
+if (/index\.(?:ts|js|mts|mjs)$/.test(invoked)) await main();

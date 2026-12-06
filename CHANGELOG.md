@@ -8,6 +8,18 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- CI runs axe-core over every built page (`pnpm run a11y`) after the site
+  build, failing on WCAG A/AA violations. The check reads the static HTML in
+  jsdom rather than downloading a browser; colour contrast needs real layout and
+  stays out of scope until a browser check exists.
+- `solid-ground check` reads `pnpm-lock.yaml` and `yarn.lock` as well as
+  `package.json` and npm lockfile v2/v3, including Yarn classic and berry. It
+  only needs package names, so it parses the lockfile instead of installing it.
+- A daily `Rules drift` workflow rebuilds the Solid 2 export surface from the
+  published packages and compares it with `rules/solid2-surface.json`. When a
+  name or version moves it opens one `rules: …` issue naming the added and
+  removed exports; rules are never rewritten automatically, and the issue closes
+  when the committed surface matches again.
 - A recorded `/api/v1/api-check.json` that has gone stale now gets its own
   issue, `api: the recorded deployed-API check is stale`, instead of the
   schema-drift issue. Every published document still validates in that state,

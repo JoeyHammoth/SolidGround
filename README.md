@@ -124,12 +124,14 @@ published; the dataset is written to disk for inspection.
 ## Check your app
 
 ```bash
-pnpm check:app path/to/package.json
+pnpm check:app path/to/package.json      # or package-lock.json
+pnpm check:app path/to/pnpm-lock.yaml    # or yarn.lock
 ```
 
-It lists direct dependencies that block a Solid 2 upgrade, the first version
-that supports Solid 2, and an upgrade order. A non-zero exit code means
-blockers exist, so it can gate CI. The report's **Probed** column names the
+It reads a manifest or a lockfile — npm lockfile v2/v3, pnpm, and both Yarn
+classic and berry — without installing anything. It lists the dependencies that
+block a Solid 2 upgrade, the first version that supports Solid 2, and an upgrade
+order. A non-zero exit code means blockers exist, so it can gate CI. The report's **Probed** column names the
 subpath the sandbox actually imported, matching the site: `root` means the
 package root passed, and — means no sandboxed pass is published. A browser
 version that never uploads your lockfile is on the roadmap.

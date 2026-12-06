@@ -82,6 +82,12 @@ for (const target of TARGETS) {
 }
 
 if (Object.keys(surface.exports).length === 0) throw new Error("no surfaces built");
-const out = fileURLToPath(new URL("../../../rules/solid2-surface.json", import.meta.url));
+// `--out` lets a scheduled check build into a temporary path instead of
+// rewriting the committed rules; the drift job compares the two.
+const outFlag = process.argv.indexOf("--out");
+const out =
+  outFlag >= 0 && process.argv[outFlag + 1]
+    ? path.resolve(process.argv[outFlag + 1] as string)
+    : fileURLToPath(new URL("../../../rules/solid2-surface.json", import.meta.url));
 await writeFile(out, `${JSON.stringify(surface, null, 2)}\n`);
 console.log(`wrote ${out}`);
