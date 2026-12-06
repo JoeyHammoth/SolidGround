@@ -97,5 +97,5 @@ jobs:
         continue-on-error: true
         run: |
           set -euo pipefail
-          resolved=$(node -p "require('./node_modules/solid-js/package.json').version")
-          printf '| `solid-js` | `%s` |\n' "$resolved" >> "$GITHUB_STEP_SUMMARY"
+          resolved=$(node -p 'require("./node_modules/solid-js/package.json").version')
+          printf "| \`solid-js\` | \`%s\` |\n" "$resolved" >> "$GITHUB_STEP_SUMMARY"
