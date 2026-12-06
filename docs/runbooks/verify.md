@@ -4,6 +4,38 @@ The `Verify` workflow runs the sandboxed import/build/types matrix, records the
 control verdicts and — only on a manual dispatch with `publish: true` — folds a
 batch into the `data` branch. Schedule: nightly at 04:10 UTC, after `collect`.
 
+## Egress policy
+
+Harden-Runner runs in **audit** mode in this workflow. A blocked endpoint here
+would fail the cell, discard the batch and break the publish-gate streak, so the
+promotion waits until a real canary batch has run green under
+`egress-policy: block` (#121). The canary runs block mode today, and
+`harden-egress-trial.yml` exercises the same allowlist against the committed
+consumer fixture — checkout, pnpm, the npm registry and an artifact upload —
+whenever that file or the fixture changes. Read the trial job for the allowed
+domains before changing either workflow.
+
+## Fixture drift
+
+The site builds from `fixtures/dataset` in CI and from the `data` branch in
+production. A fixture that lags the published edition therefore makes CI green
+against an answer nobody serves, so the daily `Fixture drift` workflow compares
+the two and owns one issue:
+
+```bash
+git worktree add /tmp/solid-ground-data origin/data
+pnpm fixtures:drift --fixtures fixtures/dataset --data /tmp/solid-ground-data --check
+```
+
+The comparison covers the per-package status and `verified` flag, records that
+exist on only one side, and the `meta.counts` totals. `--check` exits non-zero
+on a difference; `--json` prints the whole comparison. The workflow checks out
+`data`, runs the command with `--issue`, and goes red only when the drift state
+is new to the issue (`created` or `commented`), so a known lag does not fail the
+night. The issue closes when the two editions agree again. Refreshing a record
+is the same procedure as the fixture refresh above: copy the published record,
+its index row, and `meta.json`/`solid.json` when the counts move.
+
 ## Before publishing
 
 The gate is fourteen consecutive clean control days. Read it with:

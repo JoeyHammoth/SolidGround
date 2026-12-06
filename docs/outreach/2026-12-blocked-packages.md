@@ -6,7 +6,9 @@ other repositories automatically and forbids unsolicited bulk outreach; nothing
 here should be posted by a workflow.
 
 Snapshot: the published edition of 2026-12-05, checked against Solid `2.0.4`.
-Weekly downloads are context, not a ranking.
+Weekly downloads are context, not a ranking. Record each send, reply and
+correction in [`TRACKING.md`](TRACKING.md); do not edit a draft in place after
+it has been sent.
 
 | Package | Weekly downloads | Newest stable | Declares | Repository |
 |---|---:|---|---|---|

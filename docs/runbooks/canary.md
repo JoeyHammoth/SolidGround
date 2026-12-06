@@ -13,7 +13,10 @@ a package status, a `verified` flag, or the publish gate.
    capped by `max-cells` (20 by default). Controls are skipped: the stable
    Verify workflow owns the audit.
 2. **smoke** runs one cell per job through the same sandboxed runner, with
-   Harden-Runner in audit mode and a read-only token.
+   Harden-Runner in **block** mode and a read-only token. The allowlist is the
+   one `harden-egress-trial.yml` exercises against a real install and artifact
+   upload; a denied endpoint fails the cell instead of being recorded and
+   ignored. Canary is advisory, so that failure cannot break a control day.
 3. **report** validates every artifact and writes `smoke/results.ndjson`. A
    corrupt artifact fails here, so it never reaches the channel.
 4. **publish** merges the batch into `data/smoke/canary.json` (newest result per

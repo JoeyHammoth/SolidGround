@@ -48,12 +48,26 @@ what is planned.
   maintainer attestations, not tooling.
 - The deployed API check now separates schema drift from a stale recorder, so an
   old recording is not filed as a contract change.
+- A daily `Fixture drift` workflow compares `fixtures/dataset` with the edition
+  on the `data` branch and keeps one issue open while statuses, `verified` flags
+  or counts disagree. The fixture is what CI builds the site from, so the check
+  catches a snapshot that makes tests green against an answer production does
+  not serve. `pnpm fixtures:drift --check` is the local form.
+- The smoke planner has a hard 256-cell ceiling and a stable
+  `--shard <index>/<count>` split by package-name hash, so a larger tracked set
+  cannot emit a matrix GitHub would reject. The canary's smoke jobs now run
+  Harden-Runner in `block` mode with the allowlist exercised by
+  `harden-egress-trial.yml`; Verify stays on `audit` until a real canary batch
+  has run green under block (#121), because a failed cell there would break the
+  publish gate.
 
 ## Good next tasks
 
 - M6: the first three maintainer attestations or corrections, and outreach to
   the maintainers of the four blocked packages using the drafts in
-  [`docs/outreach/2026-12-blocked-packages.md`](outreach/2026-12-blocked-packages.md).
+  [`docs/outreach/2026-12-blocked-packages.md`](outreach/2026-12-blocked-packages.md);
+  record each send and reply in
+  [`docs/outreach/TRACKING.md`](outreach/TRACKING.md).
 - Canary: plan a real `next` batch once Solid publishes a prerelease ahead of
   stable; the channel and its package-page surface are ready.
 
