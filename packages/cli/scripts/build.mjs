@@ -1,4 +1,4 @@
-import { chmod } from "node:fs/promises";
+import { chmod, copyFile } from "node:fs/promises";
 import { build } from "esbuild";
 
 // The CLI imports two private workspace packages. Bundling is what lets the
@@ -22,3 +22,7 @@ await build({
 });
 
 await chmod("dist/index.js", 0o755);
+
+// The installed CLI has no repository around it. Ship the current index so
+// `check` works offline; `--data` still points at a fresher edition.
+await copyFile("../../fixtures/dataset/index.json", "dist/index.json");

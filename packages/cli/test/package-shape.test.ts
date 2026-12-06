@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 interface PackageJson {
+  name?: string;
+  private?: boolean;
   bin?: Record<string, string>;
   files?: string[];
   scripts?: Record<string, string>;
@@ -14,8 +16,13 @@ const pkg = JSON.parse(
 ) as PackageJson;
 
 describe("CLI package shape", () => {
+  it("uses the scope decided in #127", () => {
+    expect(pkg.name).toBe("@solid-ground/cli");
+    expect(pkg.private).toBe(false);
+  });
+
   it("points bin at the bundled JavaScript", () => {
-    expect(pkg.bin?.["solid-ground"]).toBe("./dist/index.js");
+    expect(pkg.bin?.["solid-ground"]).toBe("dist/index.js");
   });
 
   it("ships only the built directory", () => {

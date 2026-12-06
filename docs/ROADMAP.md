@@ -72,12 +72,15 @@ what is planned.
   resolves a cited GitHub Actions run through the API, requires the run to
   belong to the repository in the link, and requires a successful conclusion.
   `pnpm evidence:check` remains the reachability probe in CI.
-- CLI install docs no longer point at the taken unscoped npm name. The publish
-  decision (scope owner, final name, first release) is tracked in #127; until it
-  is settled, `pnpm check:app` from a clone is the documented command. A draft
-  publish workflow and [`release-cli.md`](runbooks/release-cli.md) exist, but
-  they are manual-only, default to a dry run, and refuse the current
-  TypeScript-source package.
+- CLI install docs no longer point at the taken unscoped npm name. The release
+  decision is recorded in [ADR 0007](adr/0007-cli-package-scope.md):
+  `@solid-ground/cli`, owned by JoeyHammoth, first version `0.1.0`. The package
+  bundles to one file with no runtime dependencies and ships a dataset snapshot;
+  CI packs, installs and runs it. The publish workflow is manual-only, defaults
+  to a dry run, runs from `main` in the protected `npm` environment, and waits on
+  an npm organisation and `NPM_TOKEN`. Until the first publish, `pnpm check:app`
+  from a clone remains the documented command. See
+  [`release-cli.md`](runbooks/release-cli.md).
 
 ## Good next tasks
 

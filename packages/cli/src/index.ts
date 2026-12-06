@@ -1,6 +1,8 @@
 #!/usr/bin/env node
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import type { IndexRow } from "@solid-ground/schema";
 import { parseDependencies, type PackageJson } from "@solid-ground/lockfiles";
 
@@ -14,6 +16,12 @@ function arg(name: string, fallback: string): string {
 
 async function readJson<T>(file: string): Promise<T> {
   return JSON.parse(await readFile(file, "utf8")) as T;
+}
+
+/** The bundle ships the index; a source checkout falls back to fixtures. */
+function defaultDataDir(): string {
+  const bundled = fileURLToPath(new URL("./index.json", import.meta.url));
+  return existsSync(bundled) ? path.dirname(bundled) : "fixtures/dataset";
 }
 
 function statusLabel(row: IndexRow | undefined): string {
@@ -41,7 +49,7 @@ async function main(): Promise<void> {
     process.exit(2);
   }
 
-  const dataDir = path.resolve(arg("data", "fixtures/dataset"));
+  const dataDir = path.resolve(arg("data", defaultDataDir()));
   const index = await readJson<IndexRow[]>(path.join(dataDir, "index.json"));
   const byName = new Map(index.map((row) => [row.name, row]));
   const file = path.resolve(input);
