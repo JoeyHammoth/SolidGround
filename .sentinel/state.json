@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-11-25T11:36:34.689Z",
-  "stable2": "2.0.4",
+  "observedAt": "2026-12-06T13:16:59.625Z",
+  "stable2": "2.0.5",
   "next": "2.0.0-rc.23",
   "distTags": {
     "solid-js@beta": "1.10.0-beta.0",
     "solid-js@next": "2.0.0-rc.23",
-    "solid-js@latest": "2.0.4",
     "solid-js@v1-latest": "1.9.20",
+    "solid-js@latest": "2.0.5",
     "@solidjs/web@next": "2.0.0-rc.23",
-    "@solidjs/web@latest": "2.0.4",
+    "@solidjs/web@latest": "2.0.5",
     "@solidjs/signals@next": "2.0.0-rc.23",
-    "@solidjs/signals@latest": "2.0.4",
+    "@solidjs/signals@latest": "2.0.5",
     "@solidjs/vite-plugin@next": "3.0.0-next.35",
     "@solidjs/vite-plugin@latest": "3.0.1",
     "babel-preset-solid@beta": "1.10.0-beta.0",
     "babel-preset-solid@next": "2.0.0-rc.2",
     "babel-preset-solid@latest": "1.9.19"
   },
-  "release": "@solidjs/signals@2.0.4",
+  "release": "@solidjs/universal@2.0.5",
   "docsHash": "2c4da33eced597ec5b09b21023a55f7a75ecb8c3b3942c56757e62438617419c",
   "surfaceHash": null
 }
