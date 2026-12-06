@@ -1,0 +1,101 @@
+name: Solid 2 compatibility
+
+# The push model: a maintainer runs their own test suite with `solid-js` pinned
+# to the stable 2.x line and to `next`, then cites the run as attestation
+# evidence. Nothing here is trusted automatically — the tracker re-checks any
+# claim — and the workflow only reads the caller's repository. See
+# docs/runbooks/maintainers.md.
+
+on:
+  workflow_call:
+    inputs:
+      install-command:
+        description: Command that installs dependencies after solid-js is pinned. Use npm or pnpm.
+        type: string
+        default: pnpm install --no-frozen-lockfile
+      test-command:
+        description: Command that runs the package's own test suite.
+        type: string
+        default: pnpm test
+      solid-versions:
+        description: JSON array of solid-js versions or dist-tags to test.
+        type: string
+        default: '["latest","next"]'
+      node-version:
+        description: Node.js version.
+        type: string
+        default: "22"
+      working-directory:
+        description: Directory holding the package.json to test.
+        type: string
+        default: .
+    outputs:
+      tested:
+        description: The solid-js versions this run attempted, as the caller supplied them.
+        value: ${{ inputs.solid-versions }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: solid-js ${{ matrix.solid }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        solid: ${{ fromJSON(inputs.solid-versions) }}
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        if: contains(inputs.install-command, 'pnpm') || contains(inputs.test-command, 'pnpm')
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ inputs.node-version }}
+      # The lockfile-free install below picks the target up through both
+      # npm `overrides` and pnpm `pnpm.overrides`, and any direct declaration is
+      # rewritten so npm's EOVERRIDE check does not reject the run. The mutation
+      # is to the ephemeral checkout only.
+      - name: Pin solid-js in the dependency graph
+        env:
+          SOLID_VERSION: ${{ matrix.solid }}
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const fs = require("node:fs");
+          const file = "package.json";
+          const pkg = JSON.parse(fs.readFileSync(file, "utf8"));
+          const solid = process.env.SOLID_VERSION;
+          for (const field of ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"]) {
+            if (pkg[field] && pkg[field]["solid-js"]) pkg[field]["solid-js"] = solid;
+          }
+          pkg.overrides = { ...(pkg.overrides ?? {}), "solid-js": solid };
+          pkg.pnpm = {
+            ...(pkg.pnpm ?? {}),
+            overrides: { ...(pkg.pnpm?.overrides ?? {}), "solid-js": solid },
+          };
+          fs.writeFileSync(file, JSON.stringify(pkg, null, 2) + "\n");
+          NODE
+      - name: Install with the pinned version
+        run: ${{ inputs.install-command }}
+      - name: Run the test suite
+        env:
+          SOLID_VERSION: ${{ matrix.solid }}
+        run: ${{ inputs.test-command }}
+      - name: Record what was tested
+        if: always()
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          resolved=$(node -p "require('./node_modules/solid-js/package.json').version")
+          printf '| `solid-js` | `%s` |\n' "$resolved" >> "$GITHUB_STEP_SUMMARY"

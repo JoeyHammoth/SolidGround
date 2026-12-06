@@ -157,6 +157,15 @@ to go with `pnpm smoke:gate --file data/smoke/controls.jsonl`. Both accept
 `--json`; the status report includes failures grouped by control id. The Verify workflow opens one reminder issue when the gate is met and
 closes it after the first publish batch.
 
+The advisory canary runs the same matrix against `solid-js@next`. Each package
+page shows its own `next` cell, and a channel or cell older than 48 hours is
+marked stale so a stopped Canary workflow is visible instead of looking like a
+pass. It never changes a status.
+
+Maintainers can run their own suite against the stable and `next` lines with the
+[reusable Solid 2 workflow, then cite the run in an attestation](docs/runbooks/maintainers.md).
+Both are reviewed; an automated result is not trusted on its own.
+
 ## JSON API
 
 The site publishes static, versioned JSON. Nothing is generated per request:

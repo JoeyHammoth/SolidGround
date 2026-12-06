@@ -12,7 +12,7 @@ what is planned.
 | **M3 Static scan + badges + sentinel** | Export-surface builder, tarball scanner, Shields endpoints, hourly sentinel | Scanner meets the hand-verified ground truth; sentinel triggers rerun | ✅ 320/320 on the pinned corpus; rules drift live |
 | **M4 Smoke verification + canary** | Sandboxed import/build/types matrix, `next` canary, stale downgrades | Isolation reviewed; `verified` flag live | ✅ matrix and gate live; canary channel live, empty until `next` is newer than stable |
 | **M5 Check my app + CLI** | Lockfile parsers, browser tool, `npx solid-ground check` | npm/pnpm/yarn lockfiles parse; blockers match the dataset | ✅ CLI and `/check/`: npm, pnpm and Yarn lockfiles |
-| **M6 Community + push model** | Attestation flow, reusable Action, needs-help view | 3 maintainers have attested or corrected entries | ⬜ |
+| **M6 Community + push model** | Attestation flow, reusable Action, needs-help view | 3 maintainers have attested or corrected entries | 🚧 reusable workflow and attestation path documented; needs-help view and attestations outstanding |
 | **M7 Sustain** | Quarterly rules review, dependency hygiene, succession | Second maintainer onboarded; runbook exercised | ⬜ owner: #10 |
 
 ## Status snapshot (2026-12-06)
@@ -33,16 +33,21 @@ what is planned.
   dispatched run (2026-12-06) planned 0 cells: npm's `next` is `2.0.0-rc.23`,
   behind stable `2.0.4`, and the planner refuses a tag that is not newer than
   stable. The channel is valid and empty until a real canary is planned.
+- The canary is surfaced where a reader meets it: each package page shows its
+  own `next` cell (advisory), and both the cell and `/health/` mark a result or
+  channel older than 48 hours as stale, so a stopped Canary workflow no longer
+  looks like a pass. M6 has started with the reusable Solid 2 workflow and a
+  documented attestation path; the needs-help view and the first three
+  attestations remain.
 - The deployed API check now separates schema drift from a stale recorder, so an
   old recording is not filed as a contract change.
 
 ## Good next tasks
 
-- M6: attestation intake, the reusable Action, and the needs-help view.
-- Canary: surface the `next` channel on package pages once a prerelease has
-  produced results (the endpoint already exists).
-- Stale downgrade: make a canary cell visibly stale when its `generatedAt` is
-  older than two days.
+- M6: the needs-help view, evidence-host checks for attestation PRs, and the
+  first three maintainer attestations.
+- Canary: plan a real `next` batch once Solid publishes a prerelease ahead of
+  stable; the channel and its package-page surface are ready.
 
 Issues labelled [`good first issue`](https://github.com/JoeyHammoth/SolidGround/labels/good%20first%20issue)
 are scoped for newcomers.

@@ -8,6 +8,15 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Package pages show their advisory `next`-channel cell, and a canary cell or
+  channel older than 48 hours is marked stale on the package page and
+  `/health/`. The canary keeps the previous result when a batch produces no
+  artifact, so an old cell has to read as "nothing has run", not as a pass.
+- The M6 push model starts with a reusable `Solid 2 compatibility` workflow:
+  maintainers call it from their own CI to pin `solid-js` to the stable and
+  `next` lines and run their test suite, then cite the run as attestation
+  evidence. `docs/runbooks/maintainers.md` documents the registry shape, the
+  90-day expiry, the workflow inputs and what the project does not trust.
 - A daily `Canary` workflow runs the sandboxed matrix against `solid-js@next`
   only and writes `smoke/canary.json`, published at `/api/v1/canary.json`. It
   is advisory and never touches a package record, so a failing prerelease

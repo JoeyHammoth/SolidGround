@@ -1,27 +1,53 @@
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 /**
- * The stale-record banner only exists after Astro has rendered `/health/`, so
- * this is the one test that builds the site. A dataset whose recorded API check
- * is three days old must publish the warning, not just carry the helper that
- * decides it: a test over the helper alone would pass while the page silently
- * stopped rendering it.
+ * The stale-record banners only exist after Astro has rendered them, so this is
+ * the one test that builds the site. A dataset whose recorded API check is
+ * three days old must publish the warning, and a canary channel that old must
+ * mark itself stale on `/health/` and on the package page — not just carry the
+ * helpers that decide it. Two builds here would also race on the shared
+ * `site/.astro` cache, so every rendered assertion belongs in this build.
  */
 
-describe("the health page built from a stale-record dataset", () => {
+describe("the site built from a stale-record dataset", () => {
   let dir: string;
   let health: string;
   let home: string;
+  let page: string;
 
   beforeAll(() => {
     dir = mkdtempSync(path.join(tmpdir(), "sg-stale-health-"));
     const dataset = path.join(dir, "dataset");
     cpSync(path.resolve("fixtures/dataset"), dataset, { recursive: true });
     const checkedAt = new Date(Date.now() - 3 * 86_400_000).toISOString();
+    mkdirSync(path.join(dataset, "smoke"), { recursive: true });
+    writeFileSync(
+      path.join(dataset, "smoke", "canary.json"),
+      JSON.stringify({
+        schemaVersion: 1,
+        channel: "next",
+        generatedAt: checkedAt,
+        solid: "2.1.0-next.1",
+        results: [
+          {
+            schemaVersion: 1,
+            name: "vite-plugin-solid",
+            version: "2.11.6",
+            solid: "2.1.0-next.1",
+            channel: "next",
+            smoke: { import: true, build: true, types: true },
+            entry: "esm",
+            durationMs: 1200,
+            error: null,
+            at: checkedAt,
+          },
+        ],
+      }),
+    );
     writeFileSync(
       path.join(dataset, "api-check.json"),
       JSON.stringify({
@@ -44,6 +70,7 @@ describe("the health page built from a stale-record dataset", () => {
     });
     health = readFileSync(path.join(out, "health", "index.html"), "utf8");
     home = readFileSync(path.join(out, "index.html"), "utf8");
+    page = readFileSync(path.join(out, "packages", "vite-plugin-solid", "index.html"), "utf8");
   }, 180_000);
 
   afterAll(() => {
@@ -63,5 +90,17 @@ describe("the health page built from a stale-record dataset", () => {
     expect(title).toContain("API check passed");
     expect(title).toContain("(3 days ago)");
     expect(title).toContain("older than 26 hours");
+  });
+
+  it("warns on /health/ that the canary channel has stopped being rebuilt", () => {
+    expect(health).toContain("1 of 1 cell(s)");
+    expect(health).toContain("last rebuilt more than 48 hours ago");
+    expect(health).toContain("next-channel results are stale");
+  });
+
+  it("shows the package's next cell and marks it stale", () => {
+    expect(page).toContain("Next channel");
+    expect(page).toContain("solid-js 2.1.0-next.1");
+    expect(page).toContain("This canary cell is more than 48 hours old");
   });
 });

@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { records, relativeAge, statusIcon, formatDownloads } from "../../lib/data";
+import { canaryFor, records, relativeAge, statusIcon, formatDownloads } from "../../lib/data";
+import { CANARY_MAX_AGE_HOURS, canaryStale } from "@solid-ground/smoke/status";
 
 export function getStaticPaths() {
   return records.map((record) => ({
@@ -24,6 +25,7 @@ const ranSmoke =
   record.smoke.import !== null ||
   record.smoke.build !== null ||
   record.smoke.types !== null;
+const nextCell = canaryFor(record.name);
 ---
 
 <Base title={`${record.name} · Solid 2 readiness`} description={`${record.name}: ${record.status}. ${record.reasons[0] ?? ""}`}>
@@ -92,6 +94,35 @@ const ranSmoke =
       </ul>
     </div>
   </div>
+
+  {nextCell && (
+    <>
+      <h2>Next channel</h2>
+      <p class="small muted">
+        Advisory: this cell tests <code>{record.recommendedVersion ?? "the package"}</code> against
+        <code>solid-js {nextCell.solid}</code>
+        {nextCell.target ? <> through <code>{nextCell.target}</code></> : null}, finished
+        {relativeAge(nextCell.at)} (<code>{nextCell.at}</code>). It never changes the status above;
+        the stable channel does.
+      </p>
+      <ul class="small">
+        <li>Import: <strong>{smokeVerdict(nextCell.smoke.import)}</strong></li>
+        <li>Build: <strong>{smokeVerdict(nextCell.smoke.build)}</strong></li>
+        <li>Types: <strong>{smokeVerdict(nextCell.smoke.types)}</strong></li>
+      </ul>
+      {canaryStale(nextCell.at) && (
+        <div class="banner" role="status">
+          This canary cell is more than {CANARY_MAX_AGE_HOURS} hours old. The canary keeps the last
+          result when a run produces no artifact, so a stale cell does not mean the prerelease
+          still passes.
+        </div>
+      )}
+      <p class="small muted">
+        <a href={`${base}/api/v1/canary.json`}>Canary JSON</a> ·
+        <a href={`${base}/health/`}>control trail and channel age</a>
+      </p>
+    </>
+  )}
 
   {ranSmoke && (
     <>
