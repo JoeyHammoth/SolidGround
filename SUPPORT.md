@@ -2,15 +2,18 @@
 
 ## I want to know whether my app can upgrade
 
-Run the checker against your project:
+The CLI is not on npm yet: `npx solid-ground` installs an unrelated package.
+Until `@solid-ground/cli` ships ([#127](https://github.com/JoeyHammoth/SolidGround/issues/127)),
+run the checker from a clone:
 
 ```bash
-npx solid-ground check package.json
+git clone https://github.com/JoeyHammoth/SolidGround.git
+cd SolidGround && corepack enable && pnpm install --frozen-lockfile --ignore-scripts
+pnpm check:app package.json
 ```
 
-or use the [“Check my app” page](https://joeyhammoth.github.io/SolidGround/check/)
-once the site is live. Both read the published dataset and never upload your
-files.
+Or use the [“Check my app” page](https://joeyhammoth.github.io/SolidGround/check/).
+Both read the published dataset and never upload your files.
 
 ## A package's status looks wrong
 
