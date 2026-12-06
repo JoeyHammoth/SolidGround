@@ -58,8 +58,9 @@ describe("CLI publish workflow", () => {
     expect(step("Build the package").run).toBe("pnpm --dir packages/cli build");
   });
 
-  it("uses provenance and reads the token only in the publish step", () => {
+  it("uses npm provenance and reads the token only in the publish step", () => {
     const publish = step("Publish");
+    expect(publish.run).toContain("npm publish");
     expect(publish.run).toContain("--provenance");
     expect(publish.run).toContain("--dry-run");
     expect(publish.env?.["NODE_AUTH_TOKEN"]).toBe("${{ secrets.NPM_TOKEN }}");

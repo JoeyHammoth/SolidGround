@@ -70,8 +70,11 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           set -euo pipefail
-          args=(--access public --no-git-checks --provenance)
+          # npm, not pnpm: 9.15 forwards --no-git-checks as an npm config this
+          # npm rejects. The package has no workspace dependencies left to
+          # rewrite, so the npm CLI publishes the same tarball.
+          args=(--access public --provenance)
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             args+=(--dry-run)
           fi
-          pnpm publish "${args[@]}"
+          npm publish "${args[@]}"

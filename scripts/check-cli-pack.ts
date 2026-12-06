@@ -1,5 +1,13 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { x as extractTar } from "tar";
@@ -48,6 +56,9 @@ try {
   for (const required of ["README.md", "LICENSE"]) {
     if (!entries.includes(required)) throw new Error(`packed package has no ${required}`);
   }
+  if (!existsSync(path.join(packageDir, "dist", "index.json"))) {
+    throw new Error("packed package has no bundled dataset snapshot");
+  }
 
   const project = path.join(work, "project");
   mkdirSync(project);
@@ -57,11 +68,37 @@ try {
     stdio: "inherit",
   });
 
+  const dataset = JSON.parse(readFileSync("fixtures/dataset/index.json", "utf8")) as Array<{
+    name: string;
+    status: string;
+  }>;
+  const blocked = dataset.find((row) => row.status === "blocked");
+  if (!blocked) throw new Error("fixture dataset has no blocked package to check");
+
   const linked = path.join(project, "node_modules", ".bin", "solid-ground");
   const run = spawnSync(linked, [], { encoding: "utf8" });
   if (run.status !== 2 || !run.stdout.includes("usage: solid-ground check")) {
     throw new Error(
       `installed bin did not print usage: status=${run.status} stdout=${JSON.stringify(run.stdout)} stderr=${JSON.stringify(run.stderr)}`,
+    );
+  }
+
+  mkdirSync(path.join(project, "app"));
+  writeFileSync(
+    path.join(project, "app", "package.json"),
+    `${JSON.stringify({ name: "blocked-app", dependencies: { [blocked.name]: "^1.0.0" } }, null, 2)}\n`,
+  );
+  const blocking = spawnSync(linked, ["check", "app/package.json"], {
+    cwd: project,
+    encoding: "utf8",
+  });
+  if (
+    blocking.status !== 1 ||
+    !blocking.stdout.includes("Blocking the upgrade") ||
+    !blocking.stdout.includes(blocked.name)
+  ) {
+    throw new Error(
+      `installed bin did not report ${blocked.name} as blocking: status=${blocking.status} stdout=${JSON.stringify(blocking.stdout)} stderr=${JSON.stringify(blocking.stderr)}`,
     );
   }
 
