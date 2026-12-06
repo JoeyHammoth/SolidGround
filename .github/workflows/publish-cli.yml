@@ -1,0 +1,74 @@
+name: Publish CLI
+
+# Draft release path for @solid-ground/cli. It stays manual-only and defaults
+# to a dry run: the publish decision is #127, and a push or a tag must never
+# upload a package before that decision is recorded.
+#
+# The guard step also fails while packages/cli still points its bin at
+# TypeScript source. That is deliberate: shipping the current package would
+# produce a tarball Node cannot execute. See docs/runbooks/release-cli.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Build and pack without uploading
+        type: boolean
+        default: true
+
+permissions: {}
+
+jobs:
+  publish:
+    name: publish @solid-ground/cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Check the package is publishable
+        run: |
+          node <<'NODE'
+          const pkg = require("./packages/cli/package.json");
+          const fail = (message) => {
+            console.error(`::error::${message}`);
+            process.exit(1);
+          };
+          if (pkg.name !== "@solid-ground/cli") {
+            fail(`packages/cli is named ${pkg.name}; #127 must settle the scope first`);
+          }
+          if (pkg.private !== false) {
+            fail("packages/cli is private; remove that only with #127 approved");
+          }
+          const bins = Object.values(pkg.bin ?? {});
+          if (bins.length === 0 || bins.some((file) => !String(file).endsWith(".js"))) {
+            fail("bin must point at built JavaScript, not TypeScript source");
+          }
+          NODE
+      - name: Build the package
+        run: pnpm --filter @solid-ground/cli build
+      - name: Publish
+        working-directory: packages/cli
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          args=(--access public --no-git-checks --provenance)
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          pnpm publish "${args[@]}"
