@@ -9,7 +9,7 @@ what is planned.
 | **M0 Foundations** | Governance, licences, CI, security settings, spikes | CI green, security features on, ADRs recorded | ✅ done |
 | **M1 Collector + engine** | Registry schema, npm collector, provenance, pure engine, dataset | 14 curated packages with `D`/`S` verdicts, engine tests green | ✅ v0.1 |
 | **M2 Site MVP** | Astro dashboard, package pages, methodology, API JSON, Pages deploy | Live site, working links, data-age banner, accessible | ✅ live; axe in CI (contrast excluded) |
-| **M3 Static scan + badges + sentinel** | Export-surface builder, tarball scanner, Shields endpoints, hourly sentinel | Scanner meets the hand-verified ground truth; sentinel triggers rerun | 🟡 scanner, badges, sentinel, rules drift live; ground-truth measurement open |
+| **M3 Static scan + badges + sentinel** | Export-surface builder, tarball scanner, Shields endpoints, hourly sentinel | Scanner meets the hand-verified ground truth; sentinel triggers rerun | ✅ 320/320 on the pinned corpus; rules drift live |
 | **M4 Smoke verification + canary** | Sandboxed import/build/types matrix, `next` canary, stale downgrades | Isolation reviewed; `verified` flag live | 🚧 matrix and gate live; `next` canary left |
 | **M5 Check my app + CLI** | Lockfile parsers, browser tool, `npx solid-ground check` | npm/pnpm/yarn lockfiles parse; blockers match the dataset | ✅ CLI: npm, pnpm and Yarn lockfiles; browser tool still reads package.json |
 | **M6 Community + push model** | Attestation flow, reusable Action, needs-help view | 3 maintainers have attested or corrected entries | ⬜ |
@@ -34,8 +34,6 @@ what is planned.
 
 - Canary workflow: run the smoke matrix against `solid-js@next` on its own
   channel.
-- Ground truth: publish scanner precision/recall against the hand-verified
-  blocked set, the remaining M3 exit criterion.
 - Browser tool: accept lockfiles in `/check/`, matching the CLI.
 - M6: attestation intake, the reusable Action, and the needs-help view.
 
