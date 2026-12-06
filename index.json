@@ -11,7 +11,7 @@
     "category": "meta-frameworks",
     "family": null,
     "downloadsWeekly": 392804,
-    "checkedAt": "2026-12-06T11:56:27.462Z",
+    "checkedAt": "2026-12-06T13:17:21.442Z",
     "smokeTarget": null,
     "smokeAt": null
   },
@@ -27,7 +27,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": 7544337,
-    "checkedAt": "2026-12-06T11:56:27.462Z",
+    "checkedAt": "2026-12-06T13:17:21.442Z",
     "smokeTarget": null,
     "smokeAt": null
   },
@@ -43,7 +43,7 @@
     "category": "primitives",
     "family": "solid-primitives",
     "downloadsWeekly": 9955473,
-    "checkedAt": "2026-12-06T11:56:27.462Z",
+    "checkedAt": "2026-12-06T13:17:21.442Z",
     "smokeTarget": null,
     "smokeAt": null
   },
@@ -59,7 +59,7 @@
     "category": "primitives",
     "family": "solid-primitives",
     "downloadsWeekly": 6927614,
-    "checkedAt": "2026-12-06T11:56:27.462Z",
+    "checkedAt": "2026-12-06T13:17:21.442Z",
     "smokeTarget": null,
     "smokeAt": null
   },
@@ -75,7 +75,7 @@
     "category": "primitives",
     "family": "solid-primitives",
     "downloadsWeekly": 10449927,
-    "checkedAt": "2026-12-06T11:56:27.462Z",
+    "checkedAt": "2026-12-06T13:17:21.442Z",
     "smokeTarget": null,
     "smokeAt": null
   },
@@ -91,7 +91,7 @@
     "category": "other",
     "family": null,
     "downloadsWeekly": 867187,
-    "checkedAt": "2026-12-06T11:56:27.462Z",
+    "checkedAt": "2026-12-06T13:17:21.442Z",
     "smokeTarget": null,
     "smokeAt": null
   },
@@ -107,7 +107,7 @@
     "category": "routing",
     "family": null,
     "downloadsWeekly": 1211140,
-    "checkedAt": "2026-12-06T11:56:27.462Z",
+    "checkedAt": "2026-12-06T13:17:21.442Z",
     "smokeTarget": null,
     "smokeAt": null
   },
@@ -120,7 +120,7 @@
     "category": "meta-frameworks",
     "family": null,
     "downloadsWeekly": 310384,
-    "checkedAt": "2026-12-06T11:56:27.462Z",
+    "checkedAt": "2026-12-06T13:17:21.442Z",
     "smokeTarget": null,
     "smokeAt": null
   },
@@ -135,7 +135,7 @@
     "category": "testing",
     "family": null,
     "downloadsWeekly": 801518,
-    "checkedAt": "2026-12-06T11:56:27.462Z",
+    "checkedAt": "2026-12-06T13:17:21.442Z",
     "smokeTarget": null,
     "smokeAt": null
   },
@@ -151,7 +151,7 @@
     "category": "build-tools",
     "family": null,
     "downloadsWeekly": 503582,
-    "checkedAt": "2026-12-06T11:56:27.462Z",
+    "checkedAt": "2026-12-06T13:17:21.442Z",
     "smokeTarget": null,
     "smokeAt": null
   },
@@ -164,7 +164,7 @@
     "category": "ui-components",
     "family": "suid",
     "downloadsWeekly": 3468,
-    "checkedAt": "2026-12-06T11:56:27.462Z",
+    "checkedAt": "2026-12-06T13:17:21.442Z",
     "smokeTarget": null,
     "smokeAt": null
   },
@@ -179,7 +179,7 @@
     "category": "data-fetching",
     "family": "tanstack",
     "downloadsWeekly": 623185,
-    "checkedAt": "2026-12-06T11:56:27.462Z",
+    "checkedAt": "2026-12-06T13:17:21.442Z",
     "smokeTarget": null,
     "smokeAt": null
   },
@@ -192,7 +192,7 @@
     "category": "other",
     "family": "tanstack",
     "downloadsWeekly": 4378128,
-    "checkedAt": "2026-12-06T11:56:27.462Z",
+    "checkedAt": "2026-12-06T13:17:21.442Z",
     "smokeTarget": null,
     "smokeAt": null
   },
@@ -205,7 +205,7 @@
     "category": "build-tools",
     "family": null,
     "downloadsWeekly": 2216429,
-    "checkedAt": "2026-12-06T11:56:27.462Z",
+    "checkedAt": "2026-12-06T13:17:21.442Z",
     "smokeTarget": null,
     "smokeAt": null
   }
