@@ -1,3 +1,4 @@
+import { appendFileSync } from "node:fs";
 import { syncAuditIssue, type AuditIssueOutcome, type GhRunner } from "./audit-issue.js";
 
 /**
@@ -18,6 +19,21 @@ export const API_ISSUE_BODY = [
 export const API_CLOSE_COMMENT =
   "Every published endpoint matches its schema again. Closing.";
 
+/**
+ * A recorded check that has gone quiet is a different failure from a document
+ * that no longer validates: every schema passes in the first case. It gets its
+ * own issue so the title names what actually happened.
+ */
+export const RECORDER_ISSUE_TITLE = "api: the recorded deployed-API check is stale";
+
+export const RECORDER_ISSUE_BODY = [
+  "`pnpm check:live` found `/api/v1/api-check.json` older than the recorder window: the published documents still validate, but the `live API` job has not written a fresh check.",
+  "Read the `live API` job for the missing or failed run. A single late scheduled run can also trip this; the next successful run writes a fresh timestamp and closes the issue.",
+].join("\n\n");
+
+export const RECORDER_CLOSE_COMMENT =
+  "The recorded deployed-API check is fresh again. Closing.";
+
 export function syncApiIssue(options: { stale: boolean; run?: GhRunner }): AuditIssueOutcome {
   return syncAuditIssue({
     stale: options.stale,
@@ -28,14 +44,35 @@ export function syncApiIssue(options: { stale: boolean; run?: GhRunner }): Audit
   });
 }
 
+export function syncRecorderIssue(options: {
+  stale: boolean;
+  run?: GhRunner;
+}): AuditIssueOutcome {
+  return syncAuditIssue({
+    stale: options.stale,
+    ...(options.run ? { run: options.run } : {}),
+    title: RECORDER_ISSUE_TITLE,
+    body: RECORDER_ISSUE_BODY,
+    closeComment: RECORDER_CLOSE_COMMENT,
+  });
+}
+
 async function main(argv: string[]): Promise<number> {
   const stale = argv.includes("--stale");
   const clean = argv.includes("--clean");
+  const recorder = argv.includes("--recorder");
   if (stale === clean) {
-    console.error("usage: api-issue.ts <--stale|--clean>");
+    console.error("usage: api-issue.ts <--stale|--clean> [--recorder] [--github-output]");
     return 2;
   }
-  console.log(`api issue: ${syncApiIssue({ stale })}`);
+  const outcome = recorder
+    ? syncRecorderIssue({ stale })
+    : syncApiIssue({ stale });
+  const output = process.env["GITHUB_OUTPUT"];
+  if (argv.includes("--github-output") && output) {
+    appendFileSync(output, `outcome=${outcome}\n`);
+  }
+  console.log(`${recorder ? "recorder" : "api"} issue: ${outcome}`);
   return 0;
 }
 

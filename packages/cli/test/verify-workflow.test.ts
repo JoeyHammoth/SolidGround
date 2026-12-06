@@ -72,6 +72,32 @@ describe("verify workflow issue wiring", () => {
     );
   });
 
+  it("routes schema drift and a stale recorder to separate issues", () => {
+    expect(stepRun("api", "Validate the deployed JSON against its schemas")).toContain(
+      "pnpm run check:live --github-output",
+    );
+    const drift = stepRun("api", "Sync the API drift issue");
+    expect(drift).toContain('steps.live.outputs.schema');
+    expect(drift).not.toContain("steps.live.outputs.recorder");
+
+    const recorder = stepRun("api", "Sync the recorder-staleness issue");
+    expect(recorder).toContain("pnpm run api:issue --recorder --stale --github-output");
+    expect(recorder).toContain("pnpm run api:issue --recorder --clean");
+
+    const nudge = workflow.jobs["api"]?.steps?.find(
+      (candidate) => candidate.name === "Fail only when the recorder state is new to the issue",
+    );
+    expect(nudge?.if).toContain("steps.recorder.outputs.outcome");
+    expect(nudge?.if).toContain("'created'");
+    expect(nudge?.if).toContain("'commented'");
+  });
+
+  it("records the live check as passed only when both kinds are clean", () => {
+    const record = stepRun("api", "Record the result for /health/");
+    expect(record).toContain('steps.live.outputs.schema');
+    expect(record).toContain('steps.live.outputs.recorder');
+  });
+
   it("proposes the fixture refresh as a pull request instead of pushing main", () => {
     expect(workflow.jobs["api"]?.permissions?.["pull-requests"]).toBe("write");
     const run = stepRun("api", "Refresh the recorded API fixture");

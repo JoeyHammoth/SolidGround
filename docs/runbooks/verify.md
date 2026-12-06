@@ -32,8 +32,13 @@ record. The check also compares that timestamp with the one
 deploy that serves them out of step fails instead of letting the gate's verdict
 look newer than the check behind it.
 
-The scheduled `live API` job runs it, opens one issue while it fails
-(`api: issue …`), and closes it on the next passing run. It also writes
+The scheduled `live API` job runs it and keeps two issues, because a stale
+recorded check is not a schema problem: drift in a published document opens
+`api: the deployed JSON no longer matches its schemas`, while a record older
+than the window opens `api: the recorded deployed-API check is stale`. Each
+closes on the next run that clears its own condition, and the recorder issue
+goes red only when its state is new to the issue, so one late scheduled run
+does not fail the night. The job also writes
 `api-check.json` to the `data` branch and redeploys, which is what the
 "Deployed API" line on `/health/` reads; a failing check is recorded there too,
 so the page never hides a bad result behind the issue.

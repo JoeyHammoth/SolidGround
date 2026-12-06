@@ -8,6 +8,12 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- A recorded `/api/v1/api-check.json` that has gone stale now gets its own
+  issue, `api: the recorded deployed-API check is stale`, instead of the
+  schema-drift issue. Every published document still validates in that state,
+  so the old title made an operator look for a contract change that did not
+  exist. `pnpm check:live` reports the two kinds separately and the workflow
+  routes them; the recorder issue goes red only when its state is new to it.
 - The blocked-package audit job goes red only when the stale state is new to
   its issue — the issue was created or received a changed comment. A state the
   issue already records leaves the run green, so a scheduled run no longer
