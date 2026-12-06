@@ -1,7 +1,7 @@
 # Release the CLI (`@solid-ground/cli`)
 
-**Status: prepared; first publish waits on npm credentials.** The scope, name,
-owner and version are recorded in
+**Status: the dry run passes; the first publish waits on npm credentials.** The
+scope, name, owner and version are recorded in
 [ADR 0007](../adr/0007-cli-package-scope.md). The workflow is manual only,
 defaults to a dry run, and runs only from `main` after environment approval.
 
@@ -32,6 +32,13 @@ approve the `npm` environment. Confirm:
 - the packed tarball contains `dist/index.js`, `dist/index.json`, README and
   licence, and no tests or workspace source;
 - `npm publish --dry-run` reports `@solid-ground/cli@0.1.0`.
+
+**Checked 2026-12-06:** [run 47630083160](https://github.com/JoeyHammoth/SolidGround/actions/runs/47630083160)
+passed: 5 files, 56.6 kB, `+ @solid-ground/cli@0.1.0`. Its
+`npm warn publish This command requires you to be logged in ... (dry-run)` is
+expected — a dry run does not authenticate, so it proves the guard, the build
+and the tarball, not the token. Rerun it after `NPM_TOKEN` exists to check the
+credential too, or go straight to the publish with `dry_run` unchecked.
 
 ## Publish
 
