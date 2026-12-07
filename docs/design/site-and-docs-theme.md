@@ -107,13 +107,72 @@ renders its full content and final values.
    wiki already exists and is linked from the site; it is treated as the
    community notice-board, with every page naming its canonical document.
 
+## Automated checks
+
+| Check | Command | What it covers |
+|---|---|---|
+| Types and data | `pnpm typecheck`, `pnpm test`, `pnpm validate registry fixtures` | Source, Vitest suite, schema validation |
+| Scoped axe | `pnpm a11y` | WCAG A/AA on all 22 built pages, colour contrast excluded |
+| Browser checks | `pnpm test:e2e` | No-JS content, reduced motion, both colour schemes, prose contrast |
+| Budgets | `pnpm lighthouse` | Mobile Lighthouse, 8 pages × 2 runs |
+| Brand assets | `node scripts/make-brand-assets.mjs --check` | Generated images are current |
+
+`playwright.config.ts` serves `site/dist` with Astro's preview server and
+`channel: "chrome"`, so CI installs no browser download. The suite asserts
+rendered text and computed styles instead of committing image baselines:
+pixel snapshots depend on the host font rasteriser, and a readiness tracker
+should not fail on antialiasing.
+
+`lighthouserc.json` holds the budgets. They follow the guide's section 12.1
+mobile profile: landing performance ≥ 90, docs pages ≥ 95, accessibility ≥ 95
+everywhere, best practices and SEO ≥ 90, LCP ≤ 2.5 s, CLS ≤ 0.05 and 250 KB
+total bytes. The 2026-12-07 run against the fixtures scored 99–100 for
+performance, 100 for accessibility, 100 for best practices and SEO, LCP
+1.3–1.6 s, CLS ≤ 0.002 and 59–107 KiB, so every page passes with headroom.
+Two runs per page with optimistic aggregation keep a noisy runner from
+failing a budget that the page meets.
+
+Two real defects surfaced while wiring these checks and were fixed:
+
+1. The ambient aurora kept drifting for readers who ask for reduced motion.
+   `.fx-aurora .a` (two classes) outranked `.fx-aurora span`, so the
+   reduced-motion override never applied to the blobs; the override now names
+   `.a`, `.b` and `.c` explicitly.
+2. `/check/` went from `h1` straight to an `h3` result heading (accessibility
+   98 until fixed). Lighthouse's `heading-order` audit reports it, but it
+   carries the `best-practice` tag and so is outside the WCAG-tagged axe run.
+   The heading is now an `h2` with the in-card `card-title` scale.
+
+CI then caught a layout shift the local machine did not reproduce: on the
+runner's Linux fallback, `/changes/` reflowed when the brand face swapped in
+(CLS 0.12 against a 0.05 budget, always in the visible table). The two latin
+variable fonts are now preloaded, and the stacks name metric-matched fallback
+faces (`Inter Fallback`, `JetBrains Mono Fallback`) whose `size-adjust` and
+ascent/descent overrides follow the real fonts. A probe with the font requests
+blocked measures the fallback and brand layouts within 1 px of each other,
+which is what keeps the swap from moving the table.
+
+## Light-theme review
+
+Reviewed in headless Chrome (`--blink-settings=preferredColorScheme=1`) at
+1200 px on the landing page, packages, health, check, methodology and 404.
+Both themes are first-class: light prose is dark on `#f7f9ff`, the gate badge
+uses the light amber palette, and the status pills stay readable. One fix came
+out of the review: the 404 orbit rings used `--line`, which is nearly the page
+colour in light mode, so they are now tinted with the accents. Dark mode is
+otherwise unchanged.
+
 ## Verification
 
 - `pnpm site:build` — 22 pages
-- `pnpm a11y` — axe clean on every page (colour contrast excluded, as CI does)
+- `pnpm a11y` — axe clean on every page (colour contrast excluded; the theme
+  check covers prose contrast in both schemes)
+- `pnpm test:e2e` — 8 browser checks green (no JS, reduced motion, dark/light)
+- `pnpm lighthouse` — all budgets pass
 - `node scripts/make-brand-assets.mjs --check` — no stale generated assets
 - `pnpm test`, `pnpm typecheck`, `pnpm validate registry fixtures`
 - Landing scripts: 3.9 KB gzip (`motion/mini`), well inside the 150 KB budget
 - Rendered in headless Chrome and inspected at 1200px and 500px: home, health,
-  packages and 404. The 500px width is Chrome's headless minimum, so the
-  sub-500 layout was not visually reviewed; the CSS breakpoints are unchanged.
+  packages and 404, plus the light-theme pass above. The 500px width is
+  Chrome's headless minimum, so the sub-500 layout was not visually reviewed;
+  the CSS breakpoints are unchanged.

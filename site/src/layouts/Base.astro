@@ -9,6 +9,10 @@ import { apiCheck, controls, relativeAge } from "../lib/data";
 import { fixtureTooltip } from "../lib/fixture-status.js";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
+// Latin subsets preloaded so the brand face is painted first rather than
+// swapped in after the fallback has already laid the page out.
+import interLatinFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import monoLatinFont from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url";
 import "../styles/fx.css";
 
 interface Props {
@@ -62,6 +66,8 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
     <meta property="og:image" content={socialImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href={`${base}/assets/logo.svg`} />
+    <link rel="preload" href={interLatinFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={monoLatinFont} as="font" type="font/woff2" crossorigin />
     <link
       rel="alternate"
       type="application/atom+xml"
@@ -74,6 +80,28 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
          teal + indigo. Surfaces keep a navy tint so the site stays recognisably
          Solid Ground; every value below is a token, and the light theme is a
          first-class variant rather than an inversion. */
+      /* Metric-compatible stand-ins for the variable faces. Without these, a
+         swap from the platform fallback reflows the data tables and the
+         header; Lighthouse measured a 0.12 CLS on /changes/ in CI. The
+         overrides match Inter's ascent/descent and average width closely
+         enough that the swap moves text by less than a pixel. */
+      @font-face {
+        font-family: "Inter Fallback";
+        src: local("Liberation Sans"), local("Arial"), local("Helvetica Neue"), local("Helvetica");
+        size-adjust: 107.4%;
+        ascent-override: 90.49%;
+        descent-override: 22.56%;
+        line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: "JetBrains Mono Fallback";
+        src: local("Liberation Mono"), local("Courier New"), local("Menlo");
+        size-adjust: 100%;
+        ascent-override: 102%;
+        descent-override: 30%;
+        line-gap-override: 0%;
+      }
+
       :root {
         color-scheme: light dark;
         --bg: #070b16;
@@ -99,8 +127,8 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
         --red: #f87171;
         --grey: #94a3b8;
 
-        --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-        --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+        --font-sans: "Inter Variable", "Inter Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        --font-mono: "JetBrains Mono Variable", "JetBrains Mono Fallback", ui-monospace, SFMono-Regular, Menlo, monospace;
         --code-scale: 0.94em;
 
         --text-xs: clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem);
@@ -351,6 +379,9 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
         box-shadow: 0 18px 48px -22px var(--glow);
       }
       .card h3 { margin-top: 0; }
+      /* An in-card heading that stays an h2 in the outline without the
+         page-section scale or spacing. */
+      .card .card-title { font-size: var(--text-lg); margin: 0 0 8px; }
       .stat { font-size: clamp(1.9rem, 3.4vw, 2.4rem); font-weight: 750; letter-spacing: -0.03em; color: var(--text); }
       .stat-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
 

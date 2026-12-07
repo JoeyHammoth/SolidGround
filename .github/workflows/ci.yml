@@ -43,6 +43,13 @@ jobs:
         run: pnpm run site:build
       - name: Check accessibility of the built site
         run: pnpm run a11y
+      - name: Check reduced motion, no-JS and both themes
+        # Drives the built site in the runner's Chrome; no browser download.
+        run: pnpm run test:e2e
+      - name: Enforce Lighthouse budgets
+        # Mobile profile, two runs per page, against site/dist. Budgets live in
+        # lighthouserc.json and are recorded in docs/design/site-and-docs-theme.md.
+        run: pnpm run lighthouse
       - name: Build, pack and dry-run the CLI
         # Installs the tarball into an empty project and runs the linked bin, so
         # a broken `files` list or a workspace-only import fails here rather
