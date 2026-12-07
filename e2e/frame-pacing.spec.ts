@@ -1,26 +1,33 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * A frame-pacing budget for the landing page.
+ * A frame-pacing budget for the site's reading surfaces: the landing page, the
+ * packages index and a package detail page.
  *
  * The 2026-12-07 performance pass removed per-frame decoration (a blurred and
  * animated aurora, a sticky `backdrop-filter`, infinite SVG loops, an animated
  * `@property` gradient) after readers reported the site felt laggy. Every one
  * of those costs was a smoothness regression that Lighthouse and the payload
  * budget could not see, so this test watches the thing a reader feels: the
- * interval between animation frames while the page scrolls.
+ * interval between animation frames while the page scrolls. The two data pages
+ * were added afterwards because they are the densest reading surfaces on the
+ * site and share the same layout shell.
  *
- * Method: three passes over the display-sized landing page, sampling
+ * Method: three passes over each page at display size, sampling
  * `requestAnimationFrame` deltas while stepping the scroll in-page in
  * wheel-sized increments. Stepping it from script puts Chrome on its
  * main-thread scroll path, which repaints the document every frame and is
  * harsher than a composited wheel gesture, so the budget is loose on purpose.
  * The best pass is graded, because a shared CI runner occasionally loses a
- * frame to the scheduler and best-of-three measures whether this page can be
- * smooth rather than whether the runner was quiet. The budget is deliberately loose — it is
- * a gross-regression guard, not a benchmark. The pre-fix page scrolled at
- * ~13 fps with a 916 ms frame; a healthy page here stays at 60 fps and never
- * misses a frame.
+ * frame to the scheduler and best-of-three measures whether the page can be
+ * smooth rather than whether the runner was quiet.
+ *
+ * The budget is deliberately loose — it is a gross-regression guard, not a
+ * benchmark. The pre-fix landing page scrolled at ~13 fps with a 916 ms frame;
+ * a healthy page here stays at 60 fps and never misses a frame.
+ *
+ * `/packages/@astrojs__solid-js/` is the richest package record (the most
+ * evidence rows), matching the page the visual baselines capture.
  */
 const BUDGET = {
   /** 95th-percentile frame interval, in ms. 66 ms is ~15 fps at p95. */
@@ -28,6 +35,13 @@ const BUDGET = {
   /** Slowest single frame, in ms. The pre-fix page hit 916 ms. */
   max: 400,
 } as const;
+
+/** The pages the budget watches, in the order a reader meets them. */
+const PAGES = [
+  { name: "landing page", path: "/" },
+  { name: "packages index", path: "/packages/" },
+  { name: "package detail", path: "/packages/@astrojs__solid-js/" },
+] as const;
 
 type Pace = { frames: number; p50: number; p95: number; max: number; scrolled: number };
 
@@ -43,58 +57,65 @@ function pace(deltas: number[], scrolled: number): Pace {
   };
 }
 
-test("scrolls the landing page without long frames", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/");
-  // A programmatic scroll would otherwise ride the site's smooth-scroll
-  // setting and animate each step instead of landing on it.
-  await page.addStyleTag({ content: "html{scroll-behavior:auto!important}" });
-  // Let the fonts swap and the one-shot hero entrance finish.
-  await page.waitForTimeout(1200);
+for (const target of PAGES) {
+  test(`scrolls the ${target.name} without long frames`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(target.path);
+    // A programmatic scroll would otherwise ride the site's smooth-scroll
+    // setting and animate each step instead of landing on it.
+    await page.addStyleTag({ content: "html{scroll-behavior:auto!important}" });
+    // Let the fonts swap and any one-shot entrance finish.
+    await page.waitForTimeout(1200);
 
-  const passes: Pace[] = [];
-  for (let pass = 0; pass < 3; pass += 1) {
-    if (pass > 0) {
-      await page.evaluate(() => window.scrollTo(0, 0));
-      await page.waitForTimeout(250);
-    }
-    const sample = await page.evaluate(async () => {
-      const deltas: number[] = [];
-      let last = performance.now();
-      const start = last;
-      const from = window.scrollY;
-      await new Promise<void>((resolve) => {
-        let step = 0;
-        const tick = (now: number) => {
-          deltas.push(now - last);
-          last = now;
-          if (step % 2 === 0) window.scrollBy(0, 26);
-          step += 1;
-          if (now < start + 1600) requestAnimationFrame(tick);
-          else resolve();
-        };
-        requestAnimationFrame(tick);
+    const passes: Pace[] = [];
+    for (let pass = 0; pass < 3; pass += 1) {
+      if (pass > 0) {
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.waitForTimeout(250);
+      }
+      const sample = await page.evaluate(async () => {
+        const deltas: number[] = [];
+        let last = performance.now();
+        const start = last;
+        const from = window.scrollY;
+        await new Promise<void>((resolve) => {
+          let step = 0;
+          const tick = (now: number) => {
+            deltas.push(now - last);
+            last = now;
+            if (step % 2 === 0) window.scrollBy(0, 26);
+            step += 1;
+            if (now < start + 1600) requestAnimationFrame(tick);
+            else resolve();
+          };
+          requestAnimationFrame(tick);
+        });
+        deltas.shift();
+        return { deltas, scrolled: window.scrollY - from };
       });
-      deltas.shift();
-      return { deltas, scrolled: window.scrollY - from };
-    });
-    passes.push(pace(sample.deltas, sample.scrolled));
-  }
+      passes.push(pace(sample.deltas, sample.scrolled));
+    }
 
-  console.log(`frame pacing: ${passes.map((pass) => JSON.stringify(pass)).join("\n  ")}`);
+    console.log(
+      `frame pacing (${target.path}): ${passes.map((pass) => JSON.stringify(pass)).join("\n  ")}`,
+    );
 
-  // Best pass by p95, then by slowest frame.
-  const best = passes.reduce((a, b) => (b.p95 < a.p95 || (b.p95 === a.p95 && b.max < a.max) ? b : a));
+    // Best pass by p95, then by slowest frame.
+    const best = passes.reduce((a, b) => (b.p95 < a.p95 || (b.p95 === a.p95 && b.max < a.max) ? b : a));
 
-  // A page that did not move would always look smooth; refuse that pass.
-  expect(best.scrolled, "the landing page did not scroll, so the sample is meaningless").toBeGreaterThan(800);
-  expect(best.frames, "too few frames sampled to judge pacing").toBeGreaterThan(30);
-  expect(
-    best.p95,
-    `p95 frame interval ${best.p95} ms exceeds the ${BUDGET.p95} ms budget (${JSON.stringify(best)})`,
-  ).toBeLessThanOrEqual(BUDGET.p95);
-  expect(
-    best.max,
-    `slowest frame ${best.max} ms exceeds the ${BUDGET.max} ms budget (${JSON.stringify(best)})`,
-  ).toBeLessThanOrEqual(BUDGET.max);
-});
+    // A page that did not move would always look smooth; refuse that pass.
+    expect(
+      best.scrolled,
+      `the ${target.name} did not scroll, so the sample is meaningless`,
+    ).toBeGreaterThan(800);
+    expect(best.frames, "too few frames sampled to judge pacing").toBeGreaterThan(30);
+    expect(
+      best.p95,
+      `p95 frame interval ${best.p95} ms exceeds the ${BUDGET.p95} ms budget (${JSON.stringify(best)})`,
+    ).toBeLessThanOrEqual(BUDGET.p95);
+    expect(
+      best.max,
+      `slowest frame ${best.max} ms exceeds the ${BUDGET.max} ms budget (${JSON.stringify(best)})`,
+    ).toBeLessThanOrEqual(BUDGET.max);
+  });
+}
