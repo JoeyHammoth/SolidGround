@@ -115,16 +115,18 @@ renders its full content and final values.
 | Scoped axe | `pnpm a11y` | WCAG A/AA on all 22 built pages, colour contrast excluded |
 | Browser checks | `pnpm test:e2e` | No-JS content, reduced motion, both colour schemes, prose contrast |
 | Links | `pnpm links` | Internal files and in-page fragments across all 22 pages, base-aware |
+| Links (outbound) | `pnpm links:external` | GitHub, npm and docs URLs, nightly at 06:20 UTC |
+| Asset budget | `pnpm size` | Gzip bytes of the landing page's JS and CSS against 150 KB / 50 KB |
 | Budgets (build) | `pnpm lighthouse` | Mobile Lighthouse, 8 pages × 2 runs |
 | Budgets (live) | `pnpm lighthouse:live` | The deployed Pages URLs, nightly at 06:50 UTC |
-| Visuals | `pnpm test:visual` | Landing page at 375/768/1280 px in both schemes |
+| Visuals | `pnpm test:visual` | Landing at 375/768/1280 px, packages and health at 768/1280 px, both schemes |
 | Brand assets | `node scripts/make-brand-assets.mjs --check` | Generated images are current |
 
 `playwright.config.ts` serves `site/dist` with Astro's preview server and
-`channel: "chrome"`, so CI installs no browser download. The suite asserts
-rendered text and computed styles instead of committing image baselines:
-pixel snapshots depend on the host font rasteriser, and a readiness tracker
-should not fail on antialiasing.
+`channel: "chrome"`, so CI installs no browser download. The `checks` project
+asserts rendered text and computed styles; the separate `visual` project owns
+the committed screenshots, which are compared only on Linux because pixel
+snapshots depend on the host font rasteriser.
 
 `lighthouserc.json` holds the budgets. They follow the guide's section 12.1
 mobile profile: landing performance ≥ 90, docs pages ≥ 95, accessibility ≥ 95
@@ -166,6 +168,16 @@ file. It does not fetch external URLs — that is the nightly's job — so a slo
 network cannot make the gate flaky. Deliberately breaking one href and one
 anchor makes it exit non-zero for both, which is how the gate was verified.
 
+`scripts/links-external.ts` covers the other direction. It extracts every
+outbound `a[href]` from the built pages — including links the dataset renders,
+not only the ones written in templates — and fetches each one on a scheduled
+workflow (`links-external.yml`, 06:20 UTC). Requests are HEAD first and GET
+when a host refuses HEAD; timeouts and DNS failures get one retry. npm's website
+answers 403 to non-browser clients, so 403 and 429 are reported as unverified
+rather than broken, and the run fails only on a status that means the target is
+gone. The check is scheduled rather than attached to pull requests because a
+third party's outage should not fail an unrelated change.
+
 ## Live budgets
 
 `lighthouserc.live.json` points the same section 12.1 budgets at the eight
@@ -178,10 +190,13 @@ with LCP 0.8–1.6 s and CLS 0.
 
 ## Visual baselines
 
-`e2e/visual.spec.ts` captures the landing page at 375, 768 and 1280 px in dark
-and light, with reduced motion and animations disabled so only layout and
-palette are compared. Baselines live in `e2e/visual.spec.ts-snapshots/`, named
-with the project and platform (`…-visual-linux.png`).
+`e2e/visual.spec.ts` captures the landing page at 375, 768 and 1280 px, and
+the packages and health pages at 768 and 1280 px, in dark and light, with
+reduced motion and animations disabled so only layout and palette are compared.
+The two data pages are not captured at 375 px because their tables stack rather
+than change shape there and the landing baseline already covers the phone
+shell. Baselines live in `e2e/visual.spec.ts-snapshots/`, named with the
+project and platform (`…-visual-linux.png`).
 
 They are compared on the Linux CI runner with Playwright's bundled Chromium,
 because glyph rasterisation differs between platforms; `ignoreSnapshots` is set
@@ -191,6 +206,17 @@ baselines** workflow on the branch, download the `visual-baselines` artifact and
 commit its files (an artifact of `e2e/visual.spec.ts-snapshots/`). The
 comparison allows a 1% pixel ratio and a 0.2 per-pixel
 threshold, which absorbs antialiasing without hiding a real layout change.
+
+## Asset budgets
+
+`scripts/size.ts` reads the built `index.html` and gzips the script and
+stylesheet files the page itself references, which is what a visitor downloads
+(with the section 12.1 budget of 150 KB JS and 50 KB CSS). It counts
+`<link rel="modulepreload">` chunks as JS so a shared bundle cannot slip past
+the budget by being referenced indirectly. The landing page currently ships
+3.8 KB gzip of JS (the `motion/mini` module) and 8.9 KB gzip of CSS; the run
+prints each file's gzip and raw size, and `pnpm run size` is part of the local
+`ci` chain and the CI workflow.
 
 ## Light-theme review
 
@@ -209,9 +235,11 @@ otherwise unchanged.
   check covers prose contrast in both schemes)
 - `pnpm test:e2e` — 8 browser checks green (no JS, reduced motion, dark/light)
 - `pnpm links` — 388 internal links resolve across 22 pages
+- `pnpm links:external` — outbound links resolve (npm reported as unverified)
+- `pnpm size` — landing JS 3.8 KB gzip / 150 KB, CSS 8.9 KB gzip / 50 KB
 - `pnpm lighthouse` — all budgets pass
 - `pnpm lighthouse:live` — all budgets pass against the deployed site
-- `pnpm test:visual` — landing baselines compared on Linux
+- `pnpm test:visual` — 14 baselines (home × 6, packages and health × 4 each) compared on Linux
 - `node scripts/make-brand-assets.mjs --check` — no stale generated assets
 - `pnpm test`, `pnpm typecheck`, `pnpm validate registry fixtures`
 - Landing scripts: 3.9 KB gzip (`motion/mini`), well inside the 150 KB budget

@@ -45,6 +45,10 @@ jobs:
         run: pnpm run a11y
       - name: Check internal links and fragments
         run: pnpm run links
+      - name: Check the landing page asset budget
+        # Gzip sizes of the JS and CSS index.html actually references; the
+        # section 12.1 budget is 150 KB JS and 50 KB CSS.
+        run: pnpm run size
       - name: Check reduced motion, no-JS and both themes
         # Drives the built site in the runner's Chrome; no browser download.
         run: pnpm run test:e2e
