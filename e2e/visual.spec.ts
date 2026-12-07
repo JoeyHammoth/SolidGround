@@ -4,9 +4,15 @@ import { expect, test } from "@playwright/test";
  * Layout snapshots of the main reading surfaces across the guide's viewport
  * matrix (section 12.4) in both colour schemes. The landing page is captured at
  * all three widths; the two data pages are captured at tablet and desktop only,
- * where their tables and gate cards change shape. Reduced motion freezes the
- * aurora and the constellation so only layout and palette are compared, and
- * animations are disabled again by `toHaveScreenshot`.
+ * where their tables and gate cards change shape; a package detail page and the
+ * 404 are captured at phone width, where their layouts are most constrained.
+ * Reduced motion freezes the aurora and the constellation so only layout and
+ * palette are compared, and animations are disabled again by
+ * `toHaveScreenshot`.
+ *
+ * `/packages/@astrojs__solid-js/` is the richest package record (the most
+ * evidence rows), so it is the one most likely to catch a detail-page
+ * regression.
  *
  * Run with `pnpm run test:visual`; baselines live in
  * `e2e/visual.spec.ts-snapshots/` and are generated in the Playwright Linux
@@ -16,6 +22,8 @@ const targets = [
   { name: "home", path: "/", widths: [375, 768, 1280] },
   { name: "packages", path: "/packages/", widths: [768, 1280] },
   { name: "health", path: "/health/", widths: [768, 1280] },
+  { name: "package", path: "/packages/@astrojs__solid-js/", widths: [375] },
+  { name: "not-found", path: "/404.html", widths: [375] },
 ] as const;
 
 // Baselines are produced on the Linux CI runner (see the design note); another

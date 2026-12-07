@@ -115,11 +115,11 @@ renders its full content and final values.
 | Scoped axe | `pnpm a11y` | WCAG A/AA on all 22 built pages, colour contrast excluded |
 | Browser checks | `pnpm test:e2e` | No-JS content, reduced motion, both colour schemes, prose contrast |
 | Links | `pnpm links` | Internal files and in-page fragments across all 22 pages, base-aware |
-| Links (outbound) | `pnpm links:external` | GitHub, npm and docs URLs, nightly at 06:20 UTC |
-| Asset budget | `pnpm size` | Gzip bytes of the landing page's JS and CSS against 150 KB / 50 KB |
+| Links (outbound) | `pnpm links:external` | GitHub, npm and docs URLs, nightly at 06:20 UTC, tracked on one issue |
+| Asset budget | `pnpm size` | Gzip bytes of the landing page's JS and CSS and the JSON API payloads |
 | Budgets (build) | `pnpm lighthouse` | Mobile Lighthouse, 8 pages × 2 runs |
 | Budgets (live) | `pnpm lighthouse:live` | The deployed Pages URLs, nightly at 06:50 UTC |
-| Visuals | `pnpm test:visual` | Landing at 375/768/1280 px, packages and health at 768/1280 px, both schemes |
+| Visuals | `pnpm test:visual` | Landing at 375/768/1280 px, packages and health at 768/1280 px, a package detail and the 404 at 375 px, both schemes |
 | Brand assets | `node scripts/make-brand-assets.mjs --check` | Generated images are current |
 
 `playwright.config.ts` serves `site/dist` with Astro's preview server and
@@ -178,6 +178,16 @@ rather than broken, and the run fails only on a status that means the target is
 gone. The check is scheduled rather than attached to pull requests because a
 third party's outage should not fail an unrelated change.
 
+The scheduled run adds `--issue`, which gives a broken link a durable home. It
+creates one issue titled `links: the outbound link check is failing`, with a
+table of the URL, the result and the pages that link to it, or updates that
+issue when the failing set changes, and closes it on the first clean run. The
+body carries a signature of the failures, so a state the issue already records
+leaves the run green instead of turning the nightly red every day; a newly
+broken link (or a closed issue) is the only thing that fails the run. Running
+`pnpm links:external` by hand still exits non-zero on a broken link and never
+touches GitHub.
+
 ## Live budgets
 
 `lighthouserc.live.json` points the same section 12.1 budgets at the eight
@@ -190,13 +200,16 @@ with LCP 0.8–1.6 s and CLS 0.
 
 ## Visual baselines
 
-`e2e/visual.spec.ts` captures the landing page at 375, 768 and 1280 px, and
-the packages and health pages at 768 and 1280 px, in dark and light, with
-reduced motion and animations disabled so only layout and palette are compared.
-The two data pages are not captured at 375 px because their tables stack rather
-than change shape there and the landing baseline already covers the phone
-shell. Baselines live in `e2e/visual.spec.ts-snapshots/`, named with the
-project and platform (`…-visual-linux.png`).
+`e2e/visual.spec.ts` captures the landing page at 375, 768 and 1280 px, the
+packages and health pages at 768 and 1280 px, and a package detail page
+(`@astrojs/solid-js`, the record with the most evidence rows) plus the 404 at
+375 px, in dark and light. Reduced motion and disabled animations mean only
+layout and palette are compared. The data pages are not captured at 375 px
+because their tables stack rather than change shape there and the landing
+baseline already covers the phone shell; the package detail and 404 are, where
+the narrow layout is most likely to regress. Baselines live in
+`e2e/visual.spec.ts-snapshots/`, named with the project and platform
+(`…-visual-linux.png`) — 18 in total.
 
 They are compared on the Linux CI runner with Playwright's bundled Chromium,
 because glyph rasterisation differs between platforms; `ignoreSnapshots` is set
@@ -214,9 +227,15 @@ stylesheet files the page itself references, which is what a visitor downloads
 (with the section 12.1 budget of 150 KB JS and 50 KB CSS). It counts
 `<link rel="modulepreload">` chunks as JS so a shared bundle cannot slip past
 the budget by being referenced indirectly. The landing page currently ships
-3.8 KB gzip of JS (the `motion/mini` module) and 8.9 KB gzip of CSS; the run
+3.7 KB gzip of JS (the `motion/mini` module) and 8.9 KB gzip of CSS; the run
 prints each file's gzip and raw size, and `pnpm run size` is part of the local
 `ci` chain and the CI workflow.
+
+The same run measures every JSON endpoint under `api/v1`: 25 KB gzip per
+endpoint so one record cannot grow into an unusable response, and 150 KB gzip
+for the tree so the dataset cannot bloat without a visible decision. The 23
+endpoints currently total 15.7 KB gzip, the largest being a package record at
+1.7 KB, so both ceilings have wide headroom while still moving with the data.
 
 ## Light-theme review
 
@@ -235,11 +254,13 @@ otherwise unchanged.
   check covers prose contrast in both schemes)
 - `pnpm test:e2e` — 8 browser checks green (no JS, reduced motion, dark/light)
 - `pnpm links` — 388 internal links resolve across 22 pages
-- `pnpm links:external` — outbound links resolve (npm reported as unverified)
-- `pnpm size` — landing JS 3.8 KB gzip / 150 KB, CSS 8.9 KB gzip / 50 KB
+- `pnpm links:external` — outbound links resolve (npm reported as unverified);
+  `--issue` verified against a stubbed `gh` for create, update and close
+- `pnpm size` — landing JS 3.7 KB gzip / 150 KB, CSS 8.9 KB gzip / 50 KB;
+  23 JSON endpoints 15.7 KB gzip total, largest 1.7 KB (budgets 25 KB / 150 KB)
 - `pnpm lighthouse` — all budgets pass
 - `pnpm lighthouse:live` — all budgets pass against the deployed site
-- `pnpm test:visual` — 14 baselines (home × 6, packages and health × 4 each) compared on Linux
+- `pnpm test:visual` — 18 baselines (home × 6, packages and health × 4 each, package detail and 404 × 2 each) compared on Linux
 - `node scripts/make-brand-assets.mjs --check` — no stale generated assets
 - `pnpm test`, `pnpm typecheck`, `pnpm validate registry fixtures`
 - Landing scripts: 3.9 KB gzip (`motion/mini`), well inside the 150 KB budget

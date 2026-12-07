@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { appendFileSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { JSDOM } from "jsdom";
@@ -17,8 +20,16 @@ import { JSDOM } from "jsdom";
  * exists, and a false alarm is worse than a missing check. Everything else
  * that does not answer 2xx/3xx, including timeouts and DNS failures, fails the
  * run.
+ *
+ * Without arguments a broken link exits non-zero, which is what a maintainer
+ * running it by hand wants. The scheduled workflow adds `--issue`: the run then
+ * records the failure on one tracking issue (creating it, or updating it when
+ * the failing set changes) and closes that issue on the first clean run. The
+ * issue is the durable record, so a state it already carries does not turn the
+ * nightly red again.
  */
 const DIST = path.resolve("site/dist");
+const ISSUE_TITLE = "links: the outbound link check is failing";
 const SITE_ORIGIN = "https://joeyhammoth.github.io";
 const USER_AGENT =
   "Mozilla/5.0 (compatible; SolidGround link checker; +https://github.com/JoeyHammoth/SolidGround)";
@@ -148,7 +159,99 @@ async function check(link: Link): Promise<Result> {
   return { link, outcome: "broken", detail: lastError };
 }
 
+type IssueOutcome = "created" | "commented" | "unchanged" | "closed" | "none";
+
+function signature(broken: readonly Result[]): string {
+  return createHash("sha256")
+    .update(broken.map((result) => `${result.link.url} ${result.detail}`).sort().join("\n"))
+    .digest("hex");
+}
+
+function issueBody(broken: readonly Result[], checked: number, blocked: number): string {
+  const rows = broken.map((result) => {
+    const sources = [...result.link.sources].map((source) => `\`${source}\``).join(", ");
+    return `| \`${result.link.url}\` | ${result.detail} | ${sources} |`;
+  });
+  return [
+    "<!-- solid-ground:external-links -->",
+    `<!-- signature:${signature(broken)} -->`,
+    "",
+    "The scheduled outbound link check could not reach these URLs.",
+    "",
+    "| URL | Result | Linked from |",
+    "| --- | --- | --- |",
+    ...rows,
+    "",
+    `Checked ${checked} link(s); ${blocked} were blocked by bot protection and not verified.`,
+    "",
+    "Fix the link, or remove it if the target is gone. This issue closes on the next run that finds every outbound link reachable.",
+  ].join("\n");
+}
+
+function gh(args: string[]): string {
+  return execFileSync("gh", args, { encoding: "utf8", env: process.env });
+}
+
+function findIssue(): { number: number; body: string } | null {
+  const raw = gh([
+    "issue",
+    "list",
+    "--state",
+    "open",
+    "--limit",
+    "100",
+    "--json",
+    "number,title,body",
+  ]);
+  const issues = JSON.parse(raw) as { number: number; title: string; body: string }[];
+  const match = issues.find((issue) => issue.title === ISSUE_TITLE);
+  return match ? { number: match.number, body: match.body } : null;
+}
+
+/** Create, update or close the tracking issue; return what changed. */
+function syncIssue(
+  broken: readonly Result[],
+  checked: number,
+  blocked: number,
+): IssueOutcome {
+  const existing = findIssue();
+  if (broken.length === 0) {
+    if (!existing) return "none";
+    gh([
+      "issue",
+      "close",
+      String(existing.number),
+      "--comment",
+      "Every outbound link resolves again. Closing.",
+    ]);
+    return "closed";
+  }
+
+  const body = issueBody(broken, checked, blocked);
+  if (!existing) {
+    gh(["issue", "create", "--title", ISSUE_TITLE, "--body", body, "--label", "ci"]);
+    return "created";
+  }
+  if (existing.body.includes(`<!-- signature:${signature(broken)} -->`)) return "unchanged";
+  gh(["issue", "edit", String(existing.number), "--body", body]);
+  gh([
+    "issue",
+    "comment",
+    String(existing.number),
+    "--body",
+    "The failing set changed; the table above is current.",
+  ]);
+  return "commented";
+}
+
+function writeOutcome(outcome: IssueOutcome): void {
+  console.log(`links: issue ${outcome}`);
+  const output = process.env["GITHUB_OUTPUT"];
+  if (output) appendFileSync(output, `outcome=${outcome}\n`);
+}
+
 async function main(): Promise<void> {
+  const issueMode = process.argv.includes("--issue");
   let links: Map<string, Link>;
   try {
     links = await collect();
@@ -186,6 +289,15 @@ async function main(): Promise<void> {
     console.error(
       `\n${broken.length} broken outbound link(s) of ${results.length} checked.`,
     );
+    if (issueMode) {
+      try {
+        writeOutcome(syncIssue(broken, results.length, blocked.length));
+      } catch (error) {
+        console.error(`could not sync the tracking issue: ${error instanceof Error ? error.message : String(error)}`);
+        process.exitCode = 1;
+      }
+      return;
+    }
     process.exitCode = 1;
     return;
   }
@@ -193,6 +305,14 @@ async function main(): Promise<void> {
     `links: ${results.length - blocked.length} outbound link(s) resolve` +
       `${blocked.length > 0 ? `, ${blocked.length} blocked by bot protection` : ""}.`,
   );
+  if (issueMode) {
+    try {
+      writeOutcome(syncIssue([], results.length, blocked.length));
+    } catch (error) {
+      console.error(`could not close the tracking issue: ${error instanceof Error ? error.message : String(error)}`);
+      process.exitCode = 1;
+    }
+  }
 }
 
 await main();
