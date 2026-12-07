@@ -472,6 +472,20 @@ main td a:hover {
   background: var(--indigo);
   box-shadow: 0 0 14px var(--indigo);
 }
+/* In light mode --line is nearly the page colour, so the rings would vanish.
+   Tint them with the accents instead; the 404 should still read as an orbit. */
+@media (prefers-color-scheme: light) {
+  .lost-orbit .ring {
+    border-color: color-mix(in oklab, var(--teal) 30%, var(--line));
+  }
+  .lost-orbit .ring:nth-child(2) {
+    border-color: color-mix(in oklab, var(--indigo) 28%, var(--line));
+  }
+  .lost-orbit .ring:nth-child(3) {
+    border-color: color-mix(in oklab, var(--teal) 55%, var(--line));
+  }
+}
+
 .lost-orbit .core {
   position: absolute;
   inset: 46%;
@@ -509,7 +523,11 @@ main td a:hover {
 /* ---------- Reduced motion and data ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .fx-aurora span,
+  /* Name the blobs individually: `.fx-aurora .a` outranks `.fx-aurora span`,
+     so a descendant selector here would leave the ambient drift running. */
+  .fx-aurora .a,
+  .fx-aurora .b,
+  .fx-aurora .c,
   .stage-float,
   .stage-orbit,
   .stage-halo,

@@ -351,6 +351,9 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
         box-shadow: 0 18px 48px -22px var(--glow);
       }
       .card h3 { margin-top: 0; }
+      /* An in-card heading that stays an h2 in the outline without the
+         page-section scale or spacing. */
+      .card .card-title { font-size: var(--text-lg); margin: 0 0 8px; }
       .stat { font-size: clamp(1.9rem, 3.4vw, 2.4rem); font-weight: 750; letter-spacing: -0.03em; color: var(--text); }
       .stat-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
 

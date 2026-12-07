@@ -22,6 +22,12 @@ site/dist/
 coverage/
 *.tsbuildinfo
 
+# Browser and performance check output
+.lighthouseci/
+test-results/
+playwright-report/
+blob-report/
+
 # Ephemeral pipeline output
 .tmp/
 tmp/

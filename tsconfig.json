@@ -14,6 +14,13 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["packages/**/*.ts", "site/src/**/*.ts", "scripts/**/*.ts"],
+  "include": [
+    "packages/**/*.ts",
+    "site/src/**/*.ts",
+    "scripts/**/*.ts",
+    "e2e/**/*.ts",
+    "playwright.config.ts",
+    "vitest.config.ts"
+  ],
   "exclude": ["**/node_modules", "**/dist", "site/dist", "packages/smoke/fixtures/**"]
 }
