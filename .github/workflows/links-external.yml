@@ -27,6 +27,8 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
+      # The tracker issue is the durable record of a broken link.
+      issues: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -44,4 +46,15 @@ jobs:
         # from the dataset, not only the ones written in templates.
         run: pnpm run site:build
       - name: Check outbound links
-        run: pnpm run links:external
+        id: links
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # --issue creates or updates one tracking issue and closes it on the
+        # first clean run. The step itself stays green when the failing set is
+        # already on record.
+        run: pnpm run links:external -- --issue
+      - name: Fail only when the failure is new
+        if: steps.links.outputs.outcome == 'created' || steps.links.outputs.outcome == 'commented'
+        run: |
+          echo "::error::Outbound links are broken; the tracking issue named above records them."
+          exit 1
