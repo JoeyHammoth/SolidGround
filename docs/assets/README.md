@@ -1,27 +1,40 @@
 # Brand and media assets
 
+Every structural image here is generated from [`site/src/theme.json`](../site/src/theme.json)
+by one script, so the banner, the constellation and the social preview cannot
+drift from the palette or the tagline:
+
+```bash
+node scripts/make-brand-assets.mjs           # regenerate
+node scripts/make-brand-assets.mjs --check   # fail if a committed file is stale
+```
+
 | File | Source | Notes |
 |---|---|---|
 | `logo.svg` | Original, drawn for this project | MIT; safe to reuse with attribution |
-| `social-preview.svg` / `.png` | Original composition using the logo | MIT; upload the PNG (1280×640) in repository settings |
-| `hero-blocks.png` | [Icons8 Ouch](https://icons8.com/illustrations) — “Glass cube block structure” | Free Icons8 licence, free distribution |
-| `community-blocks.png` | [Icons8 Ouch](https://icons8.com/illustrations) — “Building blocks house” | Free Icons8 licence, free distribution |
+| `hero-constellation.svg` (light/dark) | Generated — `scripts/make-brand-assets.mjs` | Aurora stage graphic: a decorative dependency constellation. Carries no status data, so it cannot go stale |
+| `social-preview.svg` / `.png` | Generated from the same script | 1280×640 PNG, under 1 MB; upload it in repository settings |
+| `../.github/assets/banner-*.svg` | Generated from the same script | 1280×320 README banner, light and dark pair |
 
-Icons8 illustrations are used under the
-[Icons8 free licence](https://icons8.com/license). They are commercial-free with
-attribution; the README and site footer credit Icons8.
+The site copies of the constellation and social preview are written to
+`site/public/assets/` by the same script. Edit the generator, not the SVGs.
 
-**Do not** add the SolidJS logo or imply endorsement by the Solid team. See
-Solid's [Media & Brand](https://www.solidjs.com/media) guidance.
+## Regenerating the social preview PNG
 
-## Regenerating the social preview
+The SVG is the source; the PNG is rasterised with the local Chrome so no new
+dependency is needed:
 
 ```bash
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
-  --headless --disable-gpu --screenshot=docs/assets/social-preview.png \
+  --headless --disable-gpu --force-device-scale-factor=1 \
+  --screenshot=docs/assets/social-preview.png \
   --window-size=1280,640 --hide-scrollbars \
   "file://$PWD/docs/assets/social-preview.svg"
+cp docs/assets/social-preview.png site/public/assets/social-preview.png
 ```
 
-The PNG is 1280×640 and is uploaded manually under Settings → General → Social
-preview. There is no supported API for that upload.
+GitHub has no API for the social preview. Upload `docs/assets/social-preview.png`
+manually under Settings → General → Social preview.
+
+**Do not** add the SolidJS logo or imply endorsement by the Solid team. See
+Solid's [Media & Brand](https://www.solidjs.com/media) guidance.
