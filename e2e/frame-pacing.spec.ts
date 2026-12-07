@@ -1,0 +1,97 @@
+import { expect, test } from "@playwright/test";
+
+/**
+ * A frame-pacing budget for the landing page.
+ *
+ * The 2026-12-07 performance pass removed per-frame decoration (a blurred and
+ * animated aurora, a sticky `backdrop-filter`, infinite SVG loops, an animated
+ * `@property` gradient) after readers reported the site felt laggy. Every one
+ * of those costs was a smoothness regression that Lighthouse and the payload
+ * budget could not see, so this test watches the thing a reader feels: the
+ * interval between animation frames while the page scrolls.
+ *
+ * Method: three passes over the display-sized landing page, sampling
+ * `requestAnimationFrame` deltas while stepping the scroll in-page. The best
+ * pass is graded, because a shared CI runner occasionally loses a frame to the
+ * scheduler and best-of-three measures whether this page can be smooth rather
+ * than whether the runner was quiet. The budget is deliberately loose — it is
+ * a gross-regression guard, not a benchmark. The pre-fix page scrolled at
+ * ~13 fps with a 916 ms frame; a healthy page here stays at 60 fps and never
+ * misses a frame.
+ */
+const BUDGET = {
+  /** 95th-percentile frame interval, in ms. 66 ms is ~15 fps at p95. */
+  p95: 66,
+  /** Slowest single frame, in ms. The pre-fix page hit 916 ms. */
+  max: 400,
+} as const;
+
+type Pace = { frames: number; p50: number; p95: number; max: number; scrolled: number };
+
+function pace(deltas: number[], scrolled: number): Pace {
+  const sorted = [...deltas].sort((a, b) => a - b);
+  const at = (q: number) => sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * q))] ?? 0;
+  return {
+    frames: deltas.length,
+    p50: Number(at(0.5).toFixed(1)),
+    p95: Number(at(0.95).toFixed(1)),
+    max: Number(Math.max(...deltas).toFixed(1)),
+    scrolled,
+  };
+}
+
+test("scrolls the landing page without long frames", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+  // A programmatic scroll would otherwise ride the site's smooth-scroll
+  // setting; this measures the frames a wheel gesture produces.
+  await page.addStyleTag({ content: "html{scroll-behavior:auto!important}" });
+  // Let the fonts swap and the one-shot hero entrance finish.
+  await page.waitForTimeout(1200);
+
+  const passes: Pace[] = [];
+  for (let pass = 0; pass < 3; pass += 1) {
+    if (pass > 0) {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(250);
+    }
+    const sample = await page.evaluate(async () => {
+      const deltas: number[] = [];
+      let last = performance.now();
+      const start = last;
+      const from = window.scrollY;
+      await new Promise<void>((resolve) => {
+        let step = 0;
+        const tick = (now: number) => {
+          deltas.push(now - last);
+          last = now;
+          if (step % 2 === 0) window.scrollBy(0, 26);
+          step += 1;
+          if (now < start + 1600) requestAnimationFrame(tick);
+          else resolve();
+        };
+        requestAnimationFrame(tick);
+      });
+      deltas.shift();
+      return { deltas, scrolled: window.scrollY - from };
+    });
+    passes.push(pace(sample.deltas, sample.scrolled));
+  }
+
+  console.log(`frame pacing: ${passes.map((pass) => JSON.stringify(pass)).join("\n  ")}`);
+
+  // Best pass by p95, then by slowest frame.
+  const best = passes.reduce((a, b) => (b.p95 < a.p95 || (b.p95 === a.p95 && b.max < a.max) ? b : a));
+
+  // A page that did not move would always look smooth; refuse that pass.
+  expect(best.scrolled, "the landing page did not scroll, so the sample is meaningless").toBeGreaterThan(800);
+  expect(best.frames, "too few frames sampled to judge pacing").toBeGreaterThan(30);
+  expect(
+    best.p95,
+    `p95 frame interval ${best.p95} ms exceeds the ${BUDGET.p95} ms budget (${JSON.stringify(best)})`,
+  ).toBeLessThanOrEqual(BUDGET.p95);
+  expect(
+    best.max,
+    `slowest frame ${best.max} ms exceeds the ${BUDGET.max} ms budget (${JSON.stringify(best)})`,
+  ).toBeLessThanOrEqual(BUDGET.max);
+});

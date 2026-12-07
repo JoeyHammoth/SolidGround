@@ -11,6 +11,10 @@ import { defineConfig } from "@playwright/test";
  * compared on the Linux CI runner, because pixel output depends on the host's
  * font rasteriser; other platforms skip the comparison rather than report
  * failures. See docs/design/site-and-docs-theme.md.
+ *
+ * The `pace` project is a frame-pacing budget. It gets its own project so the
+ * browser checks never run beside it: measuring frame intervals while other
+ * tests compete for the runner's CPU would grade the machine, not the page.
  */
 const port = Number(process.env.PLAYWRIGHT_PORT ?? 4321);
 const baseURL = `http://127.0.0.1:${port}`;
@@ -28,7 +32,12 @@ export default defineConfig({
   projects: [
     {
       name: "checks",
-      testIgnore: /visual\.spec\.ts/,
+      testIgnore: [/visual\.spec\.ts/, /frame-pacing\.spec\.ts/],
+      use: { channel: "chrome" },
+    },
+    {
+      name: "pace",
+      testMatch: /frame-pacing\.spec\.ts/,
       use: { channel: "chrome" },
     },
     {

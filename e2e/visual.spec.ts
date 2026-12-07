@@ -4,8 +4,9 @@ import { expect, test } from "@playwright/test";
  * Layout snapshots of the main reading surfaces across the guide's viewport
  * matrix (section 12.4) in both colour schemes. The landing page is captured at
  * all three widths; the two data pages are captured at tablet and desktop only,
- * where their tables and gate cards change shape; a package detail page and the
- * 404 are captured at phone width, where their layouts are most constrained.
+ * where their tables and gate cards change shape; a package detail page is
+ * captured at all three widths, because its evidence grid is the densest
+ * reading surface on the site; the 404 is captured at phone width.
  * Reduced motion freezes the aurora and the constellation so only layout and
  * palette are compared, and animations are disabled again by
  * `toHaveScreenshot`.
@@ -22,7 +23,7 @@ const targets = [
   { name: "home", path: "/", widths: [375, 768, 1280] },
   { name: "packages", path: "/packages/", widths: [768, 1280] },
   { name: "health", path: "/health/", widths: [768, 1280] },
-  { name: "package", path: "/packages/@astrojs__solid-js/", widths: [375] },
+  { name: "package", path: "/packages/@astrojs__solid-js/", widths: [375, 768, 1280] },
   { name: "not-found", path: "/404.html", widths: [375] },
 ] as const;
 

@@ -52,6 +52,10 @@ jobs:
       - name: Check reduced motion, no-JS and both themes
         # Drives the built site in the runner's Chrome; no browser download.
         run: pnpm run test:e2e
+      - name: Check frame pacing while scrolling
+        # The budget lives in e2e/frame-pacing.spec.ts. Runs in its own project
+        # with one worker so the sample grades the page, not a busy runner.
+        run: pnpm run test:pace
       - name: Enforce Lighthouse budgets
         # Mobile profile, two runs per page, against site/dist. Budgets live in
         # lighthouserc.json and are recorded in docs/design/site-and-docs-theme.md.
