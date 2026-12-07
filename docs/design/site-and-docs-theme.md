@@ -192,6 +192,14 @@ asserts rendered text and computed styles; the separate `visual` project owns
 the committed screenshots, which are compared only on Linux because pixel
 snapshots depend on the host font rasteriser.
 
+Regenerating those baselines takes `--update-snapshots=all`, not the plain
+flag. The visual test tolerates a 1% pixel diff, so a change that moves a few
+chips passes against the old image and Playwright never writes a new capture;
+that is what happened on the 2026-12-07 status-chip change, where the
+dispatched workflow uploaded baselines that were byte-identical to the previous
+ones. `visual-baselines.yml` now passes `=all`, which always writes the actual
+screenshot.
+
 `lighthouserc.json` holds the budgets. They follow the guide's section 12.1
 mobile profile: landing performance ≥ 90, docs pages ≥ 95, accessibility ≥ 95
 everywhere, best practices and SEO ≥ 90, LCP ≤ 2.5 s, CLS ≤ 0.05 and 250 KB
