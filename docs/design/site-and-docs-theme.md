@@ -143,6 +143,15 @@ Two real defects surfaced while wiring these checks and were fixed:
    carries the `best-practice` tag and so is outside the WCAG-tagged axe run.
    The heading is now an `h2` with the in-card `card-title` scale.
 
+CI then caught a layout shift the local machine did not reproduce: on the
+runner's Linux fallback, `/changes/` reflowed when the brand face swapped in
+(CLS 0.12 against a 0.05 budget, always in the visible table). The two latin
+variable fonts are now preloaded, and the stacks name metric-matched fallback
+faces (`Inter Fallback`, `JetBrains Mono Fallback`) whose `size-adjust` and
+ascent/descent overrides follow the real fonts. A probe with the font requests
+blocked measures the fallback and brand layouts within 1 px of each other,
+which is what keeps the swap from moving the table.
+
 ## Light-theme review
 
 Reviewed in headless Chrome (`--blink-settings=preferredColorScheme=1`) at

@@ -51,6 +51,11 @@
     "eval:scanner": "tsx packages/scanner/eval/run.ts",
     "ci": "pnpm run lint && pnpm run test && pnpm run validate registry fixtures && pnpm run site:build && pnpm run a11y && pnpm run test:e2e && pnpm run lighthouse && pnpm run check:cli-pack"
   },
+  "pnpm": {
+    "overrides": {
+      "basic-ftp": "^6.2.1"
+    }
+  },
   "devDependencies": {
     "@lhci/cli": "0.15.1",
     "@playwright/test": "1.56.1",
