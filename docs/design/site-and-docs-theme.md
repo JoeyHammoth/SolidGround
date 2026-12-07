@@ -188,8 +188,26 @@ The one cost that survived every method was the hero glow filter, which is item
 8 above: removing it cut traced GPU task time from ~280 ms to ~166 ms per 1.5 s
 and the best sample's total task time from ~1.9 s to ~1.6 s. Nothing else was
 changed for phones; the layout already reflows to one column at 820 px and the
-tables stack. `prefers-reduced-motion` and `prefers-reduced-data` behave as
-they do on desktop.
+tables stack. `prefers-reduced-motion` and `prefers-reduced-data` behave as they
+do on desktop.
+
+The same probe on the packages index found nothing to fix. Four interleaved
+rounds at 60 fps and p95 16.7 ms, 0.53–0.86 s of main-thread task per 2.2 s of
+scrolling, and one 83 ms frame across all four rounds, on 14 cards. The landing
+page in the same run spent 2.1–2.7 s of task over the same window and lost a
+50–150 ms frame in every round, which is its hero raster on the main-thread
+scroll path rather than anything about the densest list. So the throttled cost
+lives on the landing page and is what the composited path addresses; the data
+pages have no phone budget to fix.
+
+`pnpm run pace:throttled` reproduces the profile for any page. It takes a base
+URL and any number of paths (`pnpm run pace:throttled http://127.0.0.1:4321
+/packages/`), measures each path once per round in a fresh context, and reports
+per-round frame and main-thread numbers, the best sample per path, and the
+first/last-round drift, so a host that slows down mid-run is visible instead of
+being read as page cost. It reports rather than grades, for the same reason the
+budget does not throttle: on a throttled run the runner is the variable. Like
+the headed run it serves nothing itself.
 
 ### What a scroll repaints
 
@@ -263,10 +281,24 @@ real compositor path and not a software fallback.
 Three things are worth recording. That table is the pre-promotion run;
 rerunning with `pnpm run pace:headed` after the hero moved to its own layer
 measured warm p95 at 18.3–20.8 ms on desktop and 17.9–22 ms on phone, a slowest
-warm frame of 32.6 ms, and a first pass of 21.3–25.7 ms on every page. The phone
-pages drift upward late in a six-minute run (p95 17.6 → 21 ms) while the desktop
-pages do not, which looks like the integrated GPU rather than page work, since a
-page does not get more expensive the longer it is scrolled. And the paint
+warm frame of 32.6 ms, and a first pass of 21.3–25.7 ms on every page.
+
+That table also looked like a late-run phone slowdown: its last phone rows read
+p95 17.6 → 21 ms while desktop held steady, which was credited to the
+integrated GPU. It does not reproduce. Five minutes of headed Chrome
+alternating a cheap prose page and the packages index at phone size, with the
+packages index at desktop size as a control, stayed flat: phone p95 was 19–21 ms
+in the first cycle and in the last, desktop 18–20 ms, the cheap page cost the
+same as the packages index, and 75 s of idle changed nothing. The earlier split
+was pass-to-pass variance, not a trend — a phone pass alternates between holding
+60 fps and sitting just under it, and the 17.6 ms samples were the minority, not
+the early ones. Phone rows do run about 1.5 ms slower at p95 than desktop on
+every page, but that is the pass, not the device: the 375 px one-column layout is
+3.7–3.8k px tall against 2.5–2.8k px at desktop, so a 30-notch (3600 px) pass
+scrolls nearly all of it on a phone and runs out of page about halfway through
+on desktop. An interleaved probe ruled out raster pixels as the cause — 1280 px
+at DPR 2 measured the same as DPR 1 — and a cheap prose page shows the same gap.
+And the paint
 recorded while the wheel turns belongs to the first pass only: after it the
 landing page paints nothing (see [The first wheel pass](#the-first-wheel-pass)),
 so the composited path leaves a warm page untouched.
@@ -275,6 +307,8 @@ so the composited path leaves a warm page untouched.
 the site and start `astro preview` first; it prints the GPU it found so a
 software fallback is visible, prints the first pass separately from the warm
 rounds, and needs a headed Chrome because the input path is the whole point.
+`pnpm run pace:throttled` is its throttled counterpart; see
+[Throttled phone profile](#throttled-phone-profile).
 
 ## Deviations from the guide
 
