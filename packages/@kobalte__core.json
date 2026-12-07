@@ -139,14 +139,14 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-06T13:17:21.442Z",
+  "checkedAt": "2026-12-07T13:29:46.280Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 7544337,
+  "downloadsWeekly": 7628883,
   "links": {
     "npm": "https://www.npmjs.com/package/@kobalte/core",
     "repository": "https://github.com/kobaltedev/kobalte",
