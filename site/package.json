@@ -9,6 +9,8 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@solid-ground/lockfiles": "workspace:*",
     "@solid-ground/schema": "workspace:*",
     "@solid-ground/smoke": "workspace:*",
