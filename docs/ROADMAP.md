@@ -20,7 +20,7 @@ what is planned.
 - Published edition: 14 tracked packages — 9 `ready`, 1 `prerelease`, 4
   `blocked` — checked against Solid `2.0.5`; `@astrojs/solid-js` 8.0.0 moved to
   `ready` in the 2026-12-05 edition.
-- Publish gate: 9 of 14 clean control days after the 2026-12-06 run, so five
+- Publish gate: 10 of 14 clean control days after the 2026-12-07 run, so four
   remain. `publish` stays off until 14; the design's `--skip-audit` bootstrap
   exists but CI never passes it. The recording lag that made the nightly API
   check red is cleared: the fixture is current, and the check now runs in its
@@ -29,7 +29,8 @@ what is planned.
   `2.0.4`, so the rules stay at `2026.11.1` and only the recorded versions
   moved. The edition, controls and blocked-package note were regenerated
   against it; the 2026-12-06 scheduled run failed only because that note was
-  still stamped `2.0.4`, not because a control misbehaved.
+  still stamped `2.0.4`, not because a control misbehaved, and the 2026-12-07
+  run is green end to end.
 - Owner-only blockers: the automatic fixture refresh still cannot open its pull
   request until the Actions PR permission is on or `FIXTURE_REFRESH_TOKEN` is
   set; the state-based #105 closed when the fixture became current and reopens
