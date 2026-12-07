@@ -178,8 +178,9 @@ and `content-visibility: auto` on the stage all traced within noise of the
 baseline, and `contain: paint` would clip the parallax lean. The reason is the
 method: stepping the scroll with `window.scrollBy` puts Chrome on its
 main-thread scroll path, which repaints the document every frame regardless of
-layering. A wheel or touch gesture is composited instead, so the SVG is painted
-once and scrolled as a layer. A wheel-driven trace in mobile emulation was not
+layering. A wheel gesture takes a composited path instead; what that actually
+saves, and what it does not, is measured in headed Chrome below. A wheel-driven
+trace in mobile emulation was not
 usable — the emulated touch context dropped most wheel events, and the passes
 moved 157–480 px — so no claim is made from it beyond that.
 
@@ -204,12 +205,45 @@ than a cost of the detail page. Hiding the two fixed decorative layers, the
 aurora and the grain, changed neither the paint count nor the paint time, so
 neither is re-rasterised per scroll frame.
 
-One continuous paint does remain, on the landing page only: the live pill's
-`box-shadow` pulse in `fx.css`. It adds about 90 paint events per 1.5 s of idle
-time (270 against 180 with the pulse disabled), but total paint time stayed
-within noise at roughly 40 ms either way, so its cost is below anything the
-budget can see. It is a deliberate live-data indicator rather than decoration,
-`prefers-reduced-motion` cancels it, and it stays.
+One continuous paint did remain, on the landing page only: the live pill's
+`box-shadow` pulse in `fx.css`. It added about 90 paint events per 1.5 s of idle
+time (270 against 180 with the pulse disabled), at roughly 40 ms of paint either
+way. That pulse now animates `opacity` and `scale` on the dot instead, both of
+which the compositor owns, and an idle trace records the same 180 paint events
+as with the pulse disabled. It is a deliberate live-data indicator rather than
+decoration, `prefers-reduced-motion` still cancels it, and the idle pass of the
+pace budget now watches for the regression.
+
+### Headed Chrome with a real GPU
+
+Scripted scrolling puts Chrome on its main-thread path, so the budget says
+nothing about what a wheel gesture costs a reader. The same pages were measured
+in headed Chrome on this workstation, driven by 30 wheel notches of 120 px at a
+53 ms cadence for 1.6 s, with one warm-up pass discarded and three rounds of
+three passes per page and size. CDP `SystemInfo.getInfo` reported hardware
+compositing through ANGLE's Metal backend on an Intel HD 630, so this is the
+real compositor path and not a software fallback.
+
+| Page | Size | Warm frame interval | Frames over 20 ms |
+|---|---|---|---|
+| `/` | desktop | p95 17.4–17.8 ms, max 17.5–19.3 ms | none, one round dipped to p95 33.6 ms |
+| `/packages/` | desktop | p95 17.7–18.8 ms, max 21–37 ms | 2–3 per pass |
+| package detail | desktop | p95 17.7–18.6 ms, max 20.6–22.8 ms | 1–3 per pass |
+| `/` | phone | p95 17.6–17.8 ms, max 17.7–17.9 ms | none once warm; earlier passes lost one 116–170 ms frame |
+| `/packages/` | phone | p95 17.5–17.7 ms early, 20.3–21.7 ms late | 0 early, 6–8 late |
+| package detail | phone | p95 19.5–21.2 ms, max 21–24 ms | 3–8 per pass |
+
+Three things are worth recording. The first pass after load is the expensive
+one on every page — up to 199 ms on the phone landing page and 99 ms at desktop
+size — because that is when the page is rasterised for the first time; the
+budget's best-of-three already discards it. The phone pages drift upward late
+in the six-minute run (p95 17.6 → 21 ms) while the desktop pages do not, which
+looks like the integrated GPU rather than page work, since a page does not get
+more expensive the longer it is scrolled. And a warm trace of the landing page still
+records paint events while the wheel turns, about 320 over 30 notches for 40 ms
+in total, where the package detail page records two; that paint never reaches
+the frame intervals, which stay at a 17.5 ms p95, so the composited path saves
+the reader the stalls even where it does not save the paint.
 
 ## Deviations from the guide
 
@@ -238,7 +272,7 @@ budget can see. It is a deliberate live-data indicator rather than decoration,
 | Types and data | `pnpm typecheck`, `pnpm test`, `pnpm validate registry fixtures` | Source, Vitest suite, schema validation |
 | Scoped axe | `pnpm a11y` | WCAG A/AA on all 22 built pages, colour contrast excluded |
 | Browser checks | `pnpm test:e2e` | No-JS content, reduced motion, both colour schemes, prose contrast |
-| Frame pacing | `pnpm test:pace` | Frame samples while scrolling the landing page, the packages index and a package detail page at 1280 × 900 and 375 × 812 (DPR 2), three passes each, graded on the best |
+| Frame pacing | `pnpm test:pace` | Frame samples while scrolling and while idle on the landing page, the packages index and a package detail page at 1280 × 900 and 375 × 812 (DPR 2), three passes each, graded on the best |
 | Links | `pnpm links` | Internal files and in-page fragments across all 22 pages, base-aware |
 | Links (outbound) | `pnpm links:external` | GitHub, npm and docs URLs, nightly at 06:20 UTC, tracked on one issue |
 | Asset budget | `pnpm size` | Gzip bytes of the landing page's JS and CSS and the JSON API payloads |
@@ -272,11 +306,15 @@ for 1.6 s each. The best pass per page and size is graded on the
 test also refuses a pass that scrolled less than 800 px or sampled fewer than
 30 frames, so a page that never moved cannot look smooth. The phone pass is a
 width check, not the throttled hardware profile above: CPU throttling in the
-budget would grade the runner instead of the page. The budget is a
-gross-regression guard, not a benchmark: a healthy page measures 60 fps with a
-16.8 ms p95 and no missed frame, while the pre-fix decoration scrolled at
-13 fps with a 916 ms frame. Best-of-three absorbs the occasional frame a shared
-runner loses to its scheduler.
+budget would grade the runner instead of the page. Each page is sampled a second
+time with no input at all, because decoration that burns the main thread while
+nobody touches the page is invisible to a scroll-only budget; the idle pass
+grades the same p95 and slowest-frame budgets and refuses a sample where
+`requestAnimationFrame` stopped ticking. The budget is a gross-regression guard,
+not a benchmark: a healthy page measures 60 fps with a 16.8 ms p95 and no missed
+frame, while the pre-fix decoration scrolled at 13 fps with a 916 ms frame.
+Best-of-three absorbs the occasional frame a shared runner loses to its
+scheduler.
 
 `lighthouserc.json` holds the budgets. They follow the guide's section 12.1
 mobile profile: landing performance ≥ 90, docs pages ≥ 95, accessibility ≥ 95
