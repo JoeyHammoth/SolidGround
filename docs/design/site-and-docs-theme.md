@@ -145,11 +145,50 @@ What was removed and why:
    fade; one CSS keyframe does it and the landing page ships no script.
 7. **Mono preload.** The style guide asks for the primary font only; the mono
    face is used for code fragments, so it no longer competes for first bytes.
+8. **Hero glow blur.** `.hero-art::before` still carried `filter: blur(6px)`
+   around a radial gradient that is already soft. It was the last filter in the
+   theme, and a filtered layer costs a separate raster pass; removing it
+   changed nothing visually. See the throttled profile below.
 
 Numbers are a single headless run per state on this host, so treat the
 absolute frame rates as indicative and the before/after gap as the result.
 `prefers-reduced-motion` still cancels what remains and `prefers-reduced-data`
 hides the aurora entirely.
+
+### Throttled phone profile
+
+The pass above measures a fast desktop. The same page was then profiled at
+375 × 812 with DPR 2 and Chrome's CPU throttled 4×, the closest stand-in for a
+mid-range phone this workstation offers, with three fresh-context scroll passes
+and a CDP trace of one of them.
+
+| Measure (best of three passes) | Result |
+|---|---|
+| Frame rate | 60 fps, p50 16.7 ms, p95 16.8 ms, no frame over 50 ms |
+| Frames below 20 fps | none |
+| Main-thread task time | 1.6 s per 2.2 s of continuous scrolling |
+| Traced GPU task time | 166 ms per 1.5 s of scrolling (was 246–282 ms) |
+| Traced paint time | 164 ms per 1.5 s, always the full viewport |
+
+The trace is worth reading for what it rules out. Hiding the constellation SVG
+cut traced main-thread task time from ~1.1 s to ~0.37 s and paint from ~170 ms
+to ~37 ms, which makes the hero the most expensive thing on the page. But
+nothing about containment fixed it: `contain: paint`, `will-change: transform`
+and `content-visibility: auto` on the stage all traced within noise of the
+baseline, and `contain: paint` would clip the parallax lean. The reason is the
+method: stepping the scroll with `window.scrollBy` puts Chrome on its
+main-thread scroll path, which repaints the document every frame regardless of
+layering. A wheel or touch gesture is composited instead, so the SVG is painted
+once and scrolled as a layer. A wheel-driven trace in mobile emulation was not
+usable — the emulated touch context dropped most wheel events, and the passes
+moved 157–480 px — so no claim is made from it beyond that.
+
+The one cost that survived every method was the hero glow filter, which is item
+8 above: removing it cut traced GPU task time from ~280 ms to ~166 ms per 1.5 s
+and the best sample's total task time from ~1.9 s to ~1.6 s. Nothing else was
+changed for phones; the layout already reflows to one column at 820 px and the
+tables stack. `prefers-reduced-motion` and `prefers-reduced-data` behave as
+they do on desktop.
 
 ## Deviations from the guide
 
@@ -178,12 +217,13 @@ hides the aurora entirely.
 | Types and data | `pnpm typecheck`, `pnpm test`, `pnpm validate registry fixtures` | Source, Vitest suite, schema validation |
 | Scoped axe | `pnpm a11y` | WCAG A/AA on all 22 built pages, colour contrast excluded |
 | Browser checks | `pnpm test:e2e` | No-JS content, reduced motion, both colour schemes, prose contrast |
+| Frame pacing | `pnpm test:pace` | Wheel-sized scroll steps on the landing page at 1280 × 900, three passes, graded on the best |
 | Links | `pnpm links` | Internal files and in-page fragments across all 22 pages, base-aware |
 | Links (outbound) | `pnpm links:external` | GitHub, npm and docs URLs, nightly at 06:20 UTC, tracked on one issue |
 | Asset budget | `pnpm size` | Gzip bytes of the landing page's JS and CSS and the JSON API payloads |
 | Budgets (build) | `pnpm lighthouse` | Mobile Lighthouse, 8 pages × 2 runs |
 | Budgets (live) | `pnpm lighthouse:live` | The deployed Pages URLs, nightly at 06:50 UTC |
-| Visuals | `pnpm test:visual` | Landing at 375/768/1280 px, packages and health at 768/1280 px, a package detail and the 404 at 375 px, both schemes |
+| Visuals | `pnpm test:visual` | Landing and package detail at 375/768/1280 px, packages and health at 768/1280 px, the 404 at 375 px, both schemes |
 | Brand assets | `node scripts/make-brand-assets.mjs --check` | Generated images are current |
 
 `playwright.config.ts` serves `site/dist` with Astro's preview server and
@@ -199,6 +239,19 @@ that is what happened on the 2026-12-07 status-chip change, where the
 dispatched workflow uploaded baselines that were byte-identical to the previous
 ones. `visual-baselines.yml` now passes `=all`, which always writes the actual
 screenshot.
+
+`e2e/frame-pacing.spec.ts` is the budget for the thing Lighthouse cannot see:
+the interval between animation frames while the page scrolls. It runs in its
+own Playwright project (`pace`) with one worker, because sampling frames beside
+other tests grades the runner rather than the page. Three passes step the
+landing page at 1280 × 900 for 1.6 s each and the best pass is graded on the
+95th-percentile frame interval (≤ 66 ms) and the slowest frame (≤ 400 ms); the
+test also refuses a pass that scrolled less than 800 px or sampled fewer than
+30 frames, so a page that never moved cannot look smooth. The budget is a
+gross-regression guard, not a benchmark: a healthy page measures 60 fps with a
+16.8 ms p95 and no missed frame, while the pre-fix decoration scrolled at
+13 fps with a 916 ms frame. Best-of-three absorbs the occasional frame a shared
+runner loses to its scheduler.
 
 `lighthouserc.json` holds the budgets. They follow the guide's section 12.1
 mobile profile: landing performance ≥ 90, docs pages ≥ 95, accessibility ≥ 95
@@ -273,16 +326,17 @@ with LCP 0.8–1.6 s and CLS 0.
 
 ## Visual baselines
 
-`e2e/visual.spec.ts` captures the landing page at 375, 768 and 1280 px, the
-packages and health pages at 768 and 1280 px, and a package detail page
-(`@astrojs/solid-js`, the record with the most evidence rows) plus the 404 at
+`e2e/visual.spec.ts` captures the landing page and a package detail page
+(`@astrojs/solid-js`, the record with the most evidence rows) at 375, 768 and
+1280 px, the packages and health pages at 768 and 1280 px, and the 404 at
 375 px, in dark and light. Reduced motion and disabled animations mean only
-layout and palette are compared. The data pages are not captured at 375 px
+layout and palette are compared. The two data pages are not captured at 375 px
 because their tables stack rather than change shape there and the landing
-baseline already covers the phone shell; the package detail and 404 are, where
-the narrow layout is most likely to regress. Baselines live in
-`e2e/visual.spec.ts-snapshots/`, named with the project and platform
-(`…-visual-linux.png`) — 18 in total.
+baseline already covers the phone shell. The package detail page is captured at
+all three widths: its evidence grid is the densest reading surface on the site,
+and the tablet range is where its two-column cards are most likely to squeeze.
+Baselines live in `e2e/visual.spec.ts-snapshots/`, named with the project and
+platform (`…-visual-linux.png`) — 22 in total.
 
 They are compared on the Linux CI runner with Playwright's bundled Chromium,
 because glyph rasterisation differs between platforms; `ignoreSnapshots` is set
@@ -326,6 +380,8 @@ otherwise unchanged.
 - `pnpm a11y` — axe clean on every page (colour contrast excluded; the theme
   check covers prose contrast in both schemes)
 - `pnpm test:e2e` — 8 browser checks green (no JS, reduced motion, dark/light)
+- `pnpm test:pace` — landing page 60 fps while scrolling, p95 16.7 ms, slowest
+  frame 16.8 ms (budgets 66 ms and 400 ms)
 - `pnpm links` — 365 internal links resolve across 22 pages
 - `pnpm links:external` — outbound links resolve (npm reported as unverified);
   `--issue` verified against a stubbed `gh` for create, update and close
@@ -333,7 +389,7 @@ otherwise unchanged.
   23 JSON endpoints 15.7 KB gzip total, largest 1.7 KB (budgets 25 KB / 150 KB)
 - `pnpm lighthouse` — all budgets pass
 - `pnpm lighthouse:live` — all budgets pass against the deployed site
-- `pnpm test:visual` — 18 baselines (home × 6, packages and health × 4 each, package detail and 404 × 2 each) compared on Linux
+- `pnpm test:visual` — 22 baselines (home and package detail × 6 each, packages and health × 4 each, 404 × 2) compared on Linux
 - `node scripts/make-brand-assets.mjs --check` — no stale generated assets
 - `pnpm test`, `pnpm typecheck`, `pnpm validate registry fixtures`
 - Landing scripts: none (0.0 KiB); the two inline modules are the spotlight and the filters
