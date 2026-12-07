@@ -1,6 +1,6 @@
 # Why the blocked packages are blocked
 
-Generated from the published edition for Solid stable `2.0.4`, rules `2026.11.1`. Regenerate with `pnpm audit:blocked --data data`; `--check` fails when this file is stale.
+Generated from the published edition for Solid stable `2.0.5`, rules `2026.11.1`. Regenerate with `pnpm audit:blocked --data data`; `--check` fails when this file is stale.
 
 4 of 14 tracked packages are `blocked`: none has a published stable release that admits Solid 2.
 
