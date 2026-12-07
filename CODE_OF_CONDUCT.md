@@ -62,7 +62,7 @@ When an incident does occur, it is important to report it promptly. Please
 report possible violations **privately** by contacting the maintainer
 [@JoeyHammoth](https://github.com/JoeyHammoth) directly on GitHub. A dedicated,
 two-person monitored alias is a launch requirement tracked in
-[this issue](https://github.com/JoeyHammoth/SolidGround/issues).
+[#10](https://github.com/JoeyHammoth/SolidGround/issues/10).
 
 Community moderators take reports of violations seriously and will make every
 effort to respond in a timely manner. They will investigate all reports,
