@@ -166,7 +166,7 @@ and a CDP trace of one of them.
 |---|---|
 | Frame rate | 60 fps, p50 16.7 ms, p95 16.8 ms, no frame over 50 ms |
 | Frames below 20 fps | none |
-| Main-thread task time | 1.6 s per 2.2 s of continuous scrolling |
+| Main-thread task time | ~0.3 s per 2.2 s of continuous scrolling (scroll window only) |
 | Traced GPU task time | 166 ms per 1.5 s of scrolling (was 246–282 ms) |
 | Traced paint time | 164 ms per 1.5 s, always the full viewport |
 
@@ -186,28 +186,41 @@ moved 157–480 px — so no claim is made from it beyond that.
 
 The one cost that survived every method was the hero glow filter, which is item
 8 above: removing it cut traced GPU task time from ~280 ms to ~166 ms per 1.5 s
-and the best sample's total task time from ~1.9 s to ~1.6 s. Nothing else was
+and the best sample's total task time (load, settle and scroll) from ~1.9 s to
+~1.6 s. Nothing else was
 changed for phones; the layout already reflows to one column at 820 px and the
 tables stack. `prefers-reduced-motion` and `prefers-reduced-data` behave as they
 do on desktop.
 
-The same probe on the packages index found nothing to fix. Four interleaved
-rounds at 60 fps and p95 16.7 ms, 0.53–0.86 s of main-thread task per 2.2 s of
-scrolling, and one 83 ms frame across all four rounds, on 14 cards. The landing
-page in the same run spent 2.1–2.7 s of task over the same window and lost a
-50–150 ms frame in every round, which is its hero raster on the main-thread
-scroll path rather than anything about the densest list. So the throttled cost
-lives on the landing page and is what the composited path addresses; the data
-pages have no phone budget to fix.
+The same probe on the data pages found nothing to fix. With the viewport
+actually pinned at 375 px (see below) and the staged hero draw waited out, the
+packages index, a package detail page, health, changes, check, methodology and
+needs-help all hold 60 fps in their best round with p95 16.7–16.8 ms and a
+slowest frame of 16.8 ms, spending 0.15–0.28 s of main-thread task per 2.2 s of
+scrolling. The landing page is the outlier in continuous work, at 0.31 s, and
+its 133 style recalcs in that window — every other page records zero — are the
+live pill's infinite pulse, which Blink runs on the main thread one style
+recalc per frame even though its keyframes only name `opacity` and `scale`.
+Disabling the pulse in a test run drops the count to zero, but the occasional
+33–166 ms frame remained, on a different page in different rounds; on this host
+that is the runner, not a page. So the landing page has one small, continuous
+cost while it scrolls, not the 50–150 ms frame in every round an earlier run
+reported. That earlier figure came from this probe before its viewport was
+pinned: Playwright ignores unknown context keys, so `{ width, height }` fell
+back to 1280 × 720 and the run measured the desktop layout while printing phone
+dimensions. The script now passes `viewport`, asserts the measured width and
+prints it on every row.
 
 `pnpm run pace:throttled` reproduces the profile for any page. It takes a base
 URL and any number of paths (`pnpm run pace:throttled http://127.0.0.1:4321
 /packages/`), measures each path once per round in a fresh context, and reports
-per-round frame and main-thread numbers, the best sample per path, and the
-first/last-round drift, so a host that slows down mid-run is visible instead of
-being read as page cost. It reports rather than grades, for the same reason the
-budget does not throttle: on a throttled run the runner is the variable. Like
-the headed run it serves nothing itself.
+the measured width, the frame and main-thread numbers for the scroll window
+alone, the best sample per path, and the first/last-round drift, so a host that
+slows down mid-run is visible instead of being read as page cost. It waits
+`SETTLE` ms (3.8 s by default) for the staged hero draw before sampling, and
+refuses a run whose measured width is not the requested one. It reports rather
+than grades, for the same reason the budget does not throttle: on a throttled
+run the runner is the variable. Like the headed run it serves nothing itself.
 
 ### What a scroll repaints
 
@@ -359,7 +372,10 @@ property outside `opacity`, `translate`, `rotate`, `scale`, `transform` and
 draw does — but an infinite one that paints burns the main thread for as long
 as the page is open. The live dot's old `box-shadow` pulse is exactly the
 regression that guard catches, and it is asserted through the computed style of
-`.pill.live::before` so a rename cannot make the check vacuous.
+`.pill.live::before` so a rename cannot make the check vacuous. The guard
+checks which properties the keyframes name, not whether Blink actually
+composited the animation: the current pulse passes it and still traces as one
+style recalculation per frame while the page scrolls.
 
 Regenerating those baselines takes `--update-snapshots=all`, not the plain
 flag. The visual test tolerates a 1% pixel diff, so a change that moves a few

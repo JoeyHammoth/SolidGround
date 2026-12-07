@@ -3,8 +3,11 @@ import { expect, test } from "@playwright/test";
 /**
  * An infinite animation must only animate properties the compositor owns.
  *
- * `opacity`, `translate`, `rotate`, `scale`, `transform` and `filter` are
- * composited, so a never-ending one costs the main thread nothing. Animating
+ * `opacity`, `translate`, `rotate`, `scale`, `transform` and `filter` can be
+ * composited, so a never-ending one should cost the main thread nothing. That
+ * is a property of the animation, not a guarantee the browser composites it:
+ * the live dot's pulse passes this guard and still traces one style
+ * recalculation per frame. Animating
  * anything else forever — a `box-shadow` spread, a background position — makes
  * the browser repaint that element on every frame, which is exactly what the
  * live dot's pulse used to do: ~90 extra paint events per 1.5 s at rest on the

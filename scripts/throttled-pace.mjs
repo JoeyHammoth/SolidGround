@@ -15,6 +15,11 @@
 // prints the best sample per path (best-of-N is the honest estimator for "can
 // this machine hit this frame rate at all") and the first/last round drift.
 //
+// The viewport must be nested under `viewport`: Playwright ignores unknown
+// context keys, so `{ width, height }` silently falls back to 1280 x 720. That
+// is not visible in a frame rate, only in the page height, so the measured
+// width is checked against the requested one and every row prints it.
+//
 // Serve the built site before running it, for example:
 //   pnpm run site:build
 //   pnpm exec astro preview --root site --port 4321 --host 127.0.0.1
@@ -29,6 +34,9 @@ const THROTTLE = Number(process.env.THROTTLE ?? 4);
 
 const VIEW = { width: 375, height: 812, deviceScaleFactor: 2 };
 const SAMPLE_MS = 2200;
+// The hero's staged draw starts its last edge at ~3.6 s, so a shorter settle
+// measures an entrance, not steady-state scrolling.
+const SETTLE_MS = Number(process.env.SETTLE ?? 3800);
 
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 
@@ -46,18 +54,29 @@ const stat = (deltas) => {
 };
 
 const measure = async (path) => {
-  const context = await browser.newContext({ ...VIEW, isMobile: true, hasTouch: true });
+  const context = await browser.newContext({
+    viewport: { width: VIEW.width, height: VIEW.height },
+    deviceScaleFactor: VIEW.deviceScaleFactor,
+    isMobile: true,
+    hasTouch: true,
+  });
   const page = await context.newPage();
   const cdp = await context.newCDPSession(page);
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: THROTTLE });
   await cdp.send("Performance.enable");
-  const before = await cdp.send("Performance.getMetrics");
   await page.goto(base + path, { waitUntil: "load" });
   // Programmatic scrolling would otherwise ride the site's smooth-scroll
   // setting, which is not what a swipe or wheel gesture does.
   await page.addStyleTag({ content: "html{scroll-behavior:auto!important}" });
-  // Let the fonts swap and any one-shot entrance finish.
-  await page.waitForTimeout(900);
+  const width = await page.evaluate(() => document.documentElement.clientWidth);
+  if (width !== VIEW.width) {
+    throw new Error(`viewport is ${width} px, not the requested ${VIEW.width} px; refusing to label this run a phone profile`);
+  }
+  // Let the fonts swap and the staged hero draw finish.
+  await page.waitForTimeout(SETTLE_MS);
+  // Read metrics only for the scroll window: taken before navigation, task
+  // time would include the load and the settle.
+  const before = await cdp.send("Performance.getMetrics");
 
   // Scroll ~17 px per frame for SAMPLE_MS, driven in-page.
   const sample = await page.evaluate(async (duration) => {
@@ -92,6 +111,7 @@ const measure = async (path) => {
 
   const result = {
     ...stat(sample.deltas),
+    width,
     task: Number(delta("TaskDuration").toFixed(2)),
     style: delta("RecalcStyleCount"),
     layout: delta("LayoutCount"),
@@ -105,7 +125,7 @@ const measure = async (path) => {
 try {
   console.log(
     `throttled phone profile: ${VIEW.width}x${VIEW.height} DPR ${VIEW.deviceScaleFactor}, ` +
-      `CPU ${THROTTLE}x, ${ROUNDS} round(s), ${SAMPLE_MS} ms per sample`,
+      `CPU ${THROTTLE}x, ${ROUNDS} round(s), ${SAMPLE_MS} ms per sample, ${SETTLE_MS} ms settle`,
   );
   console.log(`serving ${base}; this is a report, not a budget\n`);
 
@@ -116,7 +136,7 @@ try {
       const result = await measure(path);
       samples.push({ path, ...result });
       console.log(
-        `round ${round + 1} ${path.padEnd(30)} fps ${String(result.fps).padStart(5)} ` +
+        `round ${round + 1} ${path.padEnd(30)} w ${result.width} fps ${String(result.fps).padStart(5)} ` +
           `p95 ${String(result.p95).padStart(6)} max ${String(result.max).padStart(6)} ` +
           `over50 ${String(result.over50).padStart(2)} | task ${result.task}s ` +
           `style ${result.style} layout ${result.layout} scrolled ${result.scrolled}/${result.height}`,
