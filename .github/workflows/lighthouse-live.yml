@@ -1,0 +1,49 @@
+name: Lighthouse (live)
+
+# The local Lighthouse job measures `site/dist`. What readers get is the
+# deployed Pages site, with its project base, the `data` branch dataset and
+# GitHub's CDN. This run holds that copy to the same section 12.1 budgets, so
+# a base-path, caching or dataset regression is caught outside the PR loop.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # After the 04:10 Verify, 05:10 live API and 05:40 Canary runs, so the
+    # measurement follows the day's deploy rather than racing it.
+    - cron: "50 6 * * *"
+
+permissions: {}
+
+concurrency:
+  group: lighthouse-live
+  cancel-in-progress: false
+
+jobs:
+  budgets:
+    name: deployed budgets
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Measure the deployed pages against the budgets
+        # lighthouserc.live.json targets the public URL of every page type.
+        run: pnpm run lighthouse:live
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse-live
+          path: .lighthouseci/live
+          if-no-files-found: ignore

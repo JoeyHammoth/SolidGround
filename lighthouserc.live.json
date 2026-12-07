@@ -1,0 +1,44 @@
+{
+  "ci": {
+    "collect": {
+      "numberOfRuns": 1,
+      "url": [
+        "https://joeyhammoth.github.io/SolidGround/",
+        "https://joeyhammoth.github.io/SolidGround/packages/",
+        "https://joeyhammoth.github.io/SolidGround/needs-help/",
+        "https://joeyhammoth.github.io/SolidGround/check/",
+        "https://joeyhammoth.github.io/SolidGround/health/",
+        "https://joeyhammoth.github.io/SolidGround/changes/",
+        "https://joeyhammoth.github.io/SolidGround/methodology/",
+        "https://joeyhammoth.github.io/SolidGround/404.html"
+      ]
+    },
+    "assert": {
+      "assertMatrix": [
+        {
+          "matchingUrlPattern": "/(packages|needs-help|check|health|changes|methodology)/$",
+          "assertions": {
+            "categories:performance": ["error", { "minScore": 0.95 }],
+            "categories:accessibility": ["error", { "minScore": 0.95 }]
+          }
+        },
+        {
+          "matchingUrlPattern": ".*",
+          "assertions": {
+            "categories:performance": ["error", { "minScore": 0.9 }],
+            "categories:accessibility": ["error", { "minScore": 0.95 }],
+            "categories:best-practices": ["error", { "minScore": 0.9 }],
+            "categories:seo": ["error", { "minScore": 0.9 }],
+            "largest-contentful-paint": ["error", { "maxNumericValue": 2500 }],
+            "cumulative-layout-shift": ["error", { "maxNumericValue": 0.05 }],
+            "total-byte-weight": ["error", { "maxNumericValue": 250000 }]
+          }
+        }
+      ]
+    },
+    "upload": {
+      "target": "filesystem",
+      "outputDir": "./.lighthouseci/live"
+    }
+  }
+}

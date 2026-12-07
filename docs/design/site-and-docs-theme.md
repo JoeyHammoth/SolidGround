@@ -114,7 +114,10 @@ renders its full content and final values.
 | Types and data | `pnpm typecheck`, `pnpm test`, `pnpm validate registry fixtures` | Source, Vitest suite, schema validation |
 | Scoped axe | `pnpm a11y` | WCAG A/AA on all 22 built pages, colour contrast excluded |
 | Browser checks | `pnpm test:e2e` | No-JS content, reduced motion, both colour schemes, prose contrast |
-| Budgets | `pnpm lighthouse` | Mobile Lighthouse, 8 pages × 2 runs |
+| Links | `pnpm links` | Internal files and in-page fragments across all 22 pages, base-aware |
+| Budgets (build) | `pnpm lighthouse` | Mobile Lighthouse, 8 pages × 2 runs |
+| Budgets (live) | `pnpm lighthouse:live` | The deployed Pages URLs, nightly at 06:50 UTC |
+| Visuals | `pnpm test:visual` | Landing page at 375/768/1280 px in both schemes |
 | Brand assets | `node scripts/make-brand-assets.mjs --check` | Generated images are current |
 
 `playwright.config.ts` serves `site/dist` with Astro's preview server and
@@ -152,6 +155,41 @@ ascent/descent overrides follow the real fonts. A probe with the font requests
 blocked measures the fallback and brand layouts within 1 px of each other,
 which is what keeps the swap from moving the table.
 
+## Link checking
+
+`scripts/links.ts` reads every built page with jsdom and resolves each
+`a`/`link`/`script`/`img`/`source` target against `site/dist`. Root-relative
+URLs have `SITE_BASE` stripped first, so the same check passes for the local
+`/` build and the `/SolidGround` deploy; query strings and fragments are
+handled, and an in-page `id` that no longer exists fails as loudly as a missing
+file. It does not fetch external URLs — that is the nightly's job — so a slow
+network cannot make the gate flaky. Deliberately breaking one href and one
+anchor makes it exit non-zero for both, which is how the gate was verified.
+
+## Live budgets
+
+`lighthouserc.live.json` points the same section 12.1 budgets at the eight
+deployed URLs, one run each. A scheduled workflow (`lighthouse-live.yml`, 06:50
+UTC, after Verify, live API and Canary) measures what readers actually get —
+the project base, the `data`-branch dataset and GitHub's CDN — and keeps the
+HTML reports as a workflow artifact. The first run against the live site scored
+100 for performance, accessibility, best practices and SEO on all eight pages,
+with LCP 0.8–1.6 s and CLS 0.
+
+## Visual baselines
+
+`e2e/visual.spec.ts` captures the landing page at 375, 768 and 1280 px in dark
+and light, with reduced motion and animations disabled so only layout and
+palette are compared. Baselines live in `e2e/__screenshots__/`.
+
+They are compared on the Linux CI runner with Playwright's bundled Chromium,
+because glyph rasterisation differs between platforms; `ignoreSnapshots` is set
+when the host is not Linux, so a macOS run does not fail on a baseline that was
+never generated there. After a deliberate UI change, dispatch the **Visual
+baselines** workflow on the branch, download the `visual-baselines` artifact and
+commit its files. The comparison allows a 1% pixel ratio and a 0.2 per-pixel
+threshold, which absorbs antialiasing without hiding a real layout change.
+
 ## Light-theme review
 
 Reviewed in headless Chrome (`--blink-settings=preferredColorScheme=1`) at
@@ -168,7 +206,10 @@ otherwise unchanged.
 - `pnpm a11y` — axe clean on every page (colour contrast excluded; the theme
   check covers prose contrast in both schemes)
 - `pnpm test:e2e` — 8 browser checks green (no JS, reduced motion, dark/light)
+- `pnpm links` — 388 internal links resolve across 22 pages
 - `pnpm lighthouse` — all budgets pass
+- `pnpm lighthouse:live` — all budgets pass against the deployed site
+- `pnpm test:visual` — landing baselines compared on Linux
 - `node scripts/make-brand-assets.mjs --check` — no stale generated assets
 - `pnpm test`, `pnpm typecheck`, `pnpm validate registry fixtures`
 - Landing scripts: 3.9 KB gzip (`motion/mini`), well inside the 150 KB budget
