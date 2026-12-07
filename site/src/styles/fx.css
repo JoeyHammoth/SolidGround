@@ -1,0 +1,541 @@
+/* Motion and effects layer for the Solid Ground site.
+   SITE_STYLE_GUIDE.md §8: CSS first, `motion` second, no scroll hijacking.
+   Every rule here is decorative, respects prefers-reduced-motion, and never
+   hides content when a feature is unsupported. Loaded from Base.astro after
+   the token block, so it may rely on --teal, --indigo, --line and friends. */
+
+@property --fx-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* ---------- Ambient aurora (motif: soft-glow) ---------- */
+
+.fx-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* Page content paints above the ambient layer; the aurora never tints text. */
+body > header.site,
+body > main,
+body > footer.site {
+  position: relative;
+  z-index: 1;
+}
+.fx-aurora span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.5;
+  will-change: transform;
+}
+.fx-aurora .a {
+  width: 58vmax;
+  height: 58vmax;
+  left: -18vmax;
+  top: -26vmax;
+  background: radial-gradient(circle at 50% 50%, var(--glow-b), transparent 62%);
+  animation: fx-drift-a 34s ease-in-out infinite alternate;
+}
+.fx-aurora .b {
+  width: 52vmax;
+  height: 52vmax;
+  right: -20vmax;
+  top: -14vmax;
+  background: radial-gradient(circle at 50% 50%, var(--glow-a), transparent 64%);
+  animation: fx-drift-b 42s ease-in-out infinite alternate;
+}
+.fx-aurora .c {
+  width: 46vmax;
+  height: 46vmax;
+  left: 28vmax;
+  bottom: -30vmax;
+  opacity: 0.28;
+  background: radial-gradient(circle at 50% 50%, var(--glow), transparent 68%);
+  animation: fx-drift-c 38s ease-in-out infinite alternate;
+}
+@keyframes fx-drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(9vmax, 7vmax, 0) scale(1.14); }
+}
+@keyframes fx-drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1.08); }
+  to { transform: translate3d(-8vmax, 10vmax, 0) scale(0.94); }
+}
+@keyframes fx-drift-c {
+  from { transform: translate3d(-6vmax, 0, 0) scale(0.96); }
+  to { transform: translate3d(8vmax, -10vmax, 0) scale(1.12); }
+}
+
+/* The ambient layer drifts a little with the page, adding depth without
+   touching content. Transform-only, so it stays off the main thread. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fx-aurora {
+      animation: fx-aurora-scroll 1ms linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes fx-aurora-scroll {
+  to { translate: 0 -7vh; }
+}
+
+/* ---------- Reading progress (CSS scroll timeline, no JS) ---------- */
+
+.fx-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: 2px;
+  opacity: 0;
+  pointer-events: none;
+}
+.fx-progress span {
+  display: block;
+  height: 100%;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--teal), var(--indigo));
+  box-shadow: 0 0 12px var(--glow);
+}
+@supports (animation-timeline: scroll()) {
+  .fx-progress { opacity: 1; }
+  .fx-progress span {
+    animation: fx-grow 1ms linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/* ---------- Scroll-driven reveals ----------
+   `translate` (not `transform`) is animated on purpose: animations outrank
+   normal declarations in the cascade, so animating `transform` here would
+   cancel the cards' hover lift in Base.astro. */
+
+@keyframes fx-rise {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes fx-reveal {
+  from { opacity: 0; translate: 0 24px; filter: blur(5px); }
+  to { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+@keyframes fx-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main .card,
+    .reveal,
+    .table-wrap,
+    .gate-day {
+      animation: fx-rise 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 38%;
+    }
+    .reveal {
+      animation-name: fx-reveal;
+      animation-range: entry 0% entry 34%;
+    }
+    main .grid > .card:nth-child(2) { animation-range: entry 6% entry 44%; }
+    main .grid > .card:nth-child(3) { animation-range: entry 12% entry 50%; }
+    main .grid > .card:nth-child(n + 4) { animation-range: entry 16% entry 54%; }
+    .gate-day { animation-range: entry calc(var(--i, 0) * 2%) entry calc(30% + var(--i, 0) * 2%); }
+
+    main h2::after {
+      animation: fx-grow 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 8% entry 44%;
+    }
+  }
+}
+
+/* ---------- Headings and prose accents ---------- */
+
+main h2 {
+  position: relative;
+}
+main h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 2px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--teal), var(--indigo));
+  opacity: 0.8;
+  transform-origin: 0 50%;
+}
+
+.fx-gradient {
+  background-image: conic-gradient(from var(--fx-angle), var(--teal), var(--indigo), var(--teal));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fx-spin 12s linear infinite;
+}
+@keyframes fx-spin {
+  to { --fx-angle: 360deg; }
+}
+@media (forced-colors: active) {
+  .fx-gradient {
+    color: inherit;
+    background: none;
+  }
+}
+
+/* ---------- Card spotlight (pointer-follow glow, §16.3) ---------- */
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--teal) 15%, transparent),
+    transparent 62%
+  );
+  transition: opacity var(--dur-base) var(--ease-standard);
+}
+.card:hover::before,
+.card:focus-within::before {
+  opacity: 1;
+}
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Tables ---------- */
+
+.table-wrap {
+  transition:
+    border-color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-base) var(--ease-standard);
+}
+.table-wrap:hover {
+  border-color: color-mix(in oklab, var(--teal) 40%, var(--line));
+  box-shadow: 0 24px 70px -48px var(--glow);
+}
+tbody td {
+  transition:
+    box-shadow var(--dur-fast) var(--ease-standard),
+    background var(--dur-fast) var(--ease-standard);
+}
+tbody tr:hover td:first-child {
+  box-shadow: inset 2px 0 0 var(--teal);
+}
+
+/* ---------- Prose link sweep ---------- */
+
+main p a:not(.btn),
+main li a:not(.btn),
+main td a {
+  background-image: linear-gradient(90deg, var(--teal), var(--indigo));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size var(--dur-base) var(--ease-emphasized);
+}
+main p a:not(.btn):hover,
+main li a:not(.btn):hover,
+main td a:hover {
+  background-size: 100% 1px;
+  text-decoration: none;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: -60% -40%;
+  z-index: -1;
+  pointer-events: none;
+  translate: -140% 0;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    color-mix(in srgb, #ffffff 26%, transparent) 50%,
+    transparent 62%
+  );
+  transition: translate var(--dur-slow) var(--ease-emphasized);
+}
+.btn:hover::after,
+.btn:focus-visible::after {
+  translate: 140% 0;
+}
+.btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.brand img {
+  transition: rotate var(--dur-base) var(--ease-emphasized);
+}
+.brand:hover img {
+  rotate: 8deg;
+}
+
+/* ---------- Hero entrance and stage ---------- */
+
+@keyframes fx-hero-in {
+  from { opacity: 0; translate: 0 22px; scale: 0.96; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+.hero-copy > * {
+  animation: fx-hero-in var(--dur-slow) var(--ease-emphasized) both;
+}
+.hero-copy > *:nth-child(2) { animation-delay: 70ms; }
+.hero-copy > *:nth-child(3) { animation-delay: 140ms; }
+.hero-copy > *:nth-child(4) { animation-delay: 210ms; }
+.hero-copy > *:nth-child(5) { animation-delay: 280ms; }
+.hero-copy > *:nth-child(n + 6) { animation-delay: 340ms; }
+
+.hero-art {
+  animation: fx-hero-in 900ms 120ms var(--ease-emphasized) both;
+}
+
+.pill.live::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 55%, transparent);
+  animation: fx-live 2.6s ease-out infinite;
+}
+@keyframes fx-live {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 50%, transparent); }
+  70% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--green) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 0%, transparent); }
+}
+
+.stage {
+  display: block;
+  width: 100%;
+}
+.stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.stage-layer {
+  translate: calc(var(--px, 0) * var(--depth, 1) * 1px)
+    calc(var(--py, 0) * var(--depth, 1) * 1px);
+}
+.stage-float {
+  animation: fx-float 9s ease-in-out infinite;
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+@keyframes fx-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -9px; }
+}
+
+.stage-orbit {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: fx-orbit 72s linear infinite;
+}
+.stage-orbit.reverse {
+  animation-direction: reverse;
+  animation-duration: 48s;
+}
+@keyframes fx-orbit {
+  to { rotate: 360deg; }
+}
+
+.stage-edge {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.75;
+  animation: fx-draw 1.8s var(--ease-emphasized) forwards;
+  animation-delay: calc(0.3s + var(--i, 0) * 55ms);
+}
+@keyframes fx-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.stage-node {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: fx-node-in 760ms var(--ease-emphasized) forwards;
+  animation-delay: calc(0.45s + var(--i, 0) * 48ms);
+}
+@keyframes fx-node-in {
+  from { opacity: 0; transform: scale(0.2); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.stage-halo {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: fx-halo 5s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.9s);
+}
+@keyframes fx-halo {
+  0%, 100% { opacity: 0.22; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+
+.stage-ping {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: fx-ping 3.6s var(--ease-standard) infinite;
+  animation-delay: calc(1.1s + var(--i, 0) * 0.7s);
+}
+@keyframes fx-ping {
+  0% { opacity: 0.55; transform: scale(1); }
+  75%, 100% { opacity: 0; transform: scale(2.6); }
+}
+
+/* Counts stay steady and aligned at every width. */
+.stat {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Details disclose (progressive) ---------- */
+
+@supports (interpolate-size: allow-keywords) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size var(--dur-base) var(--ease-emphasized),
+      content-visibility var(--dur-base) allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* ---------- 404 orbit ---------- */
+
+.lost-orbit {
+  position: relative;
+  width: min(240px, 70vw);
+  aspect-ratio: 1;
+  margin: 28px 0 10px;
+}
+.lost-orbit .ring {
+  position: absolute;
+  inset: 8%;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  animation: fx-orbit 34s linear infinite;
+}
+.lost-orbit .ring:nth-child(2) {
+  inset: 24%;
+  border-style: dashed;
+  animation-direction: reverse;
+  animation-duration: 22s;
+}
+.lost-orbit .ring:nth-child(3) {
+  inset: 38%;
+  border-color: color-mix(in oklab, var(--teal) 45%, var(--line));
+  animation-duration: 14s;
+}
+.lost-orbit .ring::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 14px var(--teal);
+}
+.lost-orbit .ring:nth-child(2)::before {
+  background: var(--indigo);
+  box-shadow: 0 0 14px var(--indigo);
+}
+.lost-orbit .core {
+  position: absolute;
+  inset: 46%;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 30px 6px var(--glow);
+}
+
+/* ---------- Check-my-app result ---------- */
+
+@keyframes fx-pop {
+  from { opacity: 0; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}
+.fx-pop {
+  animation: fx-pop var(--dur-base) var(--ease-emphasized);
+}
+
+/* ---------- Page transitions ---------- */
+
+.brand img {
+  view-transition-name: brand-mark;
+}
+.pill.gate {
+  view-transition-name: gate-pill;
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(brand-mark),
+  ::view-transition-group(gate-pill) {
+    animation-duration: var(--dur-slow);
+    animation-timing-function: var(--ease-emphasized);
+  }
+}
+
+/* ---------- Reduced motion and data ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-aurora span,
+  .stage-float,
+  .stage-orbit,
+  .stage-halo,
+  .stage-ping,
+  .lost-orbit .ring,
+  .fx-gradient,
+  .pill.live::before {
+    animation: none;
+  }
+  .hero-copy > *,
+  .hero-art {
+    animation: none;
+  }
+  .stage-edge {
+    stroke-dashoffset: 0;
+  }
+  .stage-node {
+    opacity: 1;
+    transform: none;
+  }
+  .fx-progress {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-data: reduce) {
+  .fx-aurora {
+    display: none;
+  }
+}

@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Constellation from "../components/Constellation.astro";
 import { AUDIT_DAYS } from "@solid-ground/smoke/status";
 import {
   CATEGORY_LABELS,
@@ -26,8 +27,8 @@ const remaining = Math.max(0, AUDIT_DAYS - controls.streak);
 <Base title="SolidJS 2 ecosystem readiness">
   <section class="hero">
     <div class="hero-copy">
-      <span class="pill">Tracking {meta.counts.total} packages · Solid {meta.solid.stable2}</span>
-      <h1>{readyTop} of the top {Math.min(100, top100.length)} libraries are on solid ground.</h1>
+      <span class="pill live">Tracking {meta.counts.total} packages · Solid {meta.solid.stable2}</span>
+      <h1>{readyTop} of the top {Math.min(100, top100.length)} libraries are on <span class="fx-gradient">solid ground</span>.</h1>
       <p class="lede">
         Which Solid packages work with <strong>SolidJS 2</strong>, on which version, and how do we know?
         Every status shows its evidence, the exact Solid version tested and when it was last checked.
@@ -40,22 +41,12 @@ const remaining = Math.max(0, AUDIT_DAYS - controls.streak);
       <p class="small muted" style="margin-top:14px">
         Sandbox evidence: {controls.auditMet
           ? "the two-week control gate is met."
-          : `${remaining} more clean control day(s) before new passes publish.`}
+          : `${remaining} more clean control day(s) before new passes publish.`}{" "}
         <a href={`${base}/health/`}>Control log</a>
       </p>
     </div>
     <div class="hero-art">
-      <picture>
-        <source media="(prefers-color-scheme: light)" srcset={`${base}/assets/hero-constellation-light.svg`} />
-        <img
-          src={`${base}/assets/hero-constellation-dark.svg`}
-          width="720"
-          height="540"
-          alt="A constellation of connected nodes representing the tracked packages and the dependencies between them"
-          loading="eager"
-          fetchpriority="high"
-        />
-      </picture>
+      <Constellation />
     </div>
   </section>
 
@@ -208,6 +199,9 @@ const remaining = Math.max(0, AUDIT_DAYS - controls.streak);
   </p>
 
   <script>
+    import { animate } from "motion/mini";
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const search = document.querySelector<HTMLInputElement>("#search");
     const status = document.querySelector<HTMLSelectElement>("#status");
     const category = document.querySelector<HTMLSelectElement>("#category");
@@ -216,19 +210,65 @@ const remaining = Math.max(0, AUDIT_DAYS - controls.streak);
 
     function apply() {
       const term = (search?.value ?? "").trim().toLowerCase();
-      let visible = 0;
+      const shown: HTMLTableRowElement[] = [];
       for (const row of rows) {
         const matchesText = !term || (row.dataset.name ?? "").includes(term) || (row.textContent ?? "").toLowerCase().includes(term);
         const matchesStatus = !status?.value || row.dataset.status === status.value;
         const matchesCategory = !category?.value || row.dataset.category === category.value;
         const show = matchesText && matchesStatus && matchesCategory;
         row.hidden = !show;
-        if (show) visible += 1;
+        if (show) shown.push(row);
       }
-      if (count) count.textContent = `${visible} of ${rows.length} packages`;
+      if (count) count.textContent = `${shown.length} of ${rows.length} packages`;
+      // Filtering already moves the table; a short fade explains the new set
+      // without delaying the reader. Capped so a broad search stays cheap.
+      if (!reduceMotion.matches) {
+        shown.slice(0, 30).forEach((row, index) => {
+          animate(row, { opacity: [0.35, 1] }, { duration: 0.22, delay: index * 0.012 });
+        });
+      }
     }
     search?.addEventListener("input", apply);
     status?.addEventListener("change", apply);
     category?.addEventListener("change", apply);
+
+    // Stats are deliberately not counted up: a throttled frame can freeze an
+    // animation at 0, and a readiness tracker must never render a false number.
+    // The motion belongs to the table's state changes instead.
+
+    // The constellation leans toward the pointer. Damped here rather than via
+    // the library: one rAF loop, numbers written to CSS variables, so the SVG
+    // itself is never re-rendered.
+    const stage = document.querySelector<HTMLElement>("[data-stage]");
+    const hero = stage?.closest<HTMLElement>(".hero");
+    if (stage && hero && window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reduceMotion.matches) {
+      let targetX = 0;
+      let targetY = 0;
+      let x = 0;
+      let y = 0;
+      let frame = 0;
+      const tick = () => {
+        x += (targetX - x) * 0.09;
+        y += (targetY - y) * 0.09;
+        stage.style.setProperty("--px", x.toFixed(2));
+        stage.style.setProperty("--py", y.toFixed(2));
+        frame = Math.abs(targetX - x) > 0.15 || Math.abs(targetY - y) > 0.15 ? requestAnimationFrame(tick) : 0;
+      };
+      hero.addEventListener(
+        "pointermove",
+        (event) => {
+          const rect = hero.getBoundingClientRect();
+          targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 24;
+          targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 18;
+          if (!frame) frame = requestAnimationFrame(tick);
+        },
+        { passive: true },
+      );
+      hero.addEventListener("pointerleave", () => {
+        targetX = 0;
+        targetY = 0;
+        if (!frame) frame = requestAnimationFrame(tick);
+      });
+    }
   </script>
 </Base>

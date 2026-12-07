@@ -9,6 +9,7 @@ import { apiCheck, controls, relativeAge } from "../lib/data";
 import { fixtureTooltip } from "../lib/fixture-status.js";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
+import "../styles/fx.css";
 
 interface Props {
   title: string;
@@ -441,21 +442,6 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
       footer.site a { color: var(--muted); }
       footer.site a:hover { color: var(--text); }
 
-      /* Scroll reveals: CSS-only, opacity so hover transforms keep working. */
-      @keyframes reveal-fade {
-        from { opacity: 0; }
-        to { opacity: 1; }
-      }
-      @supports (animation-timeline: view()) {
-        @media (prefers-reduced-motion: no-preference) {
-          main .card {
-            animation: reveal-fade 1ms linear both;
-            animation-timeline: view();
-            animation-range: entry 0% entry 35%;
-          }
-        }
-      }
-
       /* Cross-document transitions where supported; a plain navigation elsewhere. */
       @view-transition { navigation: auto; }
       @media (prefers-reduced-motion: no-preference) {
@@ -482,6 +468,8 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
     </style>
   </head>
   <body>
+    <div class="fx-aurora" aria-hidden="true"><span class="a"></span><span class="b"></span><span class="c"></span></div>
+    <div class="fx-progress" aria-hidden="true"><span></span></div>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site">
       <div class="wrap">
@@ -523,5 +511,37 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
         </span>
       </div>
     </footer>
+    <script>
+      // Pointer spotlight on cards. One delegated listener; the position is
+      // written as CSS custom properties and the glow itself is pure CSS, so
+      // touch and reduced-motion readers never pay for it.
+      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (finePointer.matches && !calm.matches) {
+        let frame = 0;
+        let card: HTMLElement | null = null;
+        let x = 0;
+        let y = 0;
+        const paint = () => {
+          frame = 0;
+          if (!card) return;
+          card.style.setProperty("--mx", `${x}px`);
+          card.style.setProperty("--my", `${y}px`);
+        };
+        document.addEventListener(
+          "pointermove",
+          (event) => {
+            const target = (event.target as Element | null)?.closest<HTMLElement>(".card") ?? null;
+            card = target;
+            if (!target) return;
+            const rect = target.getBoundingClientRect();
+            x = event.clientX - rect.left;
+            y = event.clientY - rect.top;
+            if (!frame) frame = requestAnimationFrame(paint);
+          },
+          { passive: true },
+        );
+      }
+    </script>
   </body>
 </html>
