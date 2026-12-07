@@ -180,14 +180,16 @@ with LCP 0.8–1.6 s and CLS 0.
 
 `e2e/visual.spec.ts` captures the landing page at 375, 768 and 1280 px in dark
 and light, with reduced motion and animations disabled so only layout and
-palette are compared. Baselines live in `e2e/__screenshots__/`.
+palette are compared. Baselines live in `e2e/visual.spec.ts-snapshots/`, named
+with the project and platform (`…-visual-linux.png`).
 
 They are compared on the Linux CI runner with Playwright's bundled Chromium,
 because glyph rasterisation differs between platforms; `ignoreSnapshots` is set
 when the host is not Linux, so a macOS run does not fail on a baseline that was
 never generated there. After a deliberate UI change, dispatch the **Visual
 baselines** workflow on the branch, download the `visual-baselines` artifact and
-commit its files. The comparison allows a 1% pixel ratio and a 0.2 per-pixel
+commit its files (an artifact of `e2e/visual.spec.ts-snapshots/`). The
+comparison allows a 1% pixel ratio and a 0.2 per-pixel
 threshold, which absorbs antialiasing without hiding a real layout change.
 
 ## Light-theme review
