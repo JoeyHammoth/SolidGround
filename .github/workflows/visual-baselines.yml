@@ -17,6 +17,11 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
+    # Same image as the CI visual job: it carries the browsers, and the
+    # baselines have to be drawn by the same fonts and rasteriser that compare
+    # them. The hosted runner is already past the distro Playwright 1.56 knows.
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -29,7 +34,6 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile --ignore-scripts
-      - run: pnpm exec playwright install --with-deps chromium
       - name: Build the static site
         run: pnpm run site:build
       - name: Rewrite the landing-page snapshots
