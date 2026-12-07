@@ -1,0 +1,41 @@
+name: Visual baselines
+
+# Screenshot baselines are compared on the runner, so they have to be produced
+# there too: pixel output depends on the host's font rasteriser. Dispatch this
+# workflow on a branch after a deliberate UI change, download the artifact, and
+# commit its contents to `e2e/visual.spec.ts-snapshots/`.
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  update:
+    name: regenerate baselines
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Build the static site
+        run: pnpm run site:build
+      - name: Rewrite the landing-page snapshots
+        run: pnpm exec playwright test --project=visual --update-snapshots
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: visual-baselines
+          path: e2e/visual.spec.ts-snapshots
+          if-no-files-found: error

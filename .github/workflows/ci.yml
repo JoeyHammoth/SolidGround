@@ -43,6 +43,8 @@ jobs:
         run: pnpm run site:build
       - name: Check accessibility of the built site
         run: pnpm run a11y
+      - name: Check internal links and fragments
+        run: pnpm run links
       - name: Check reduced motion, no-JS and both themes
         # Drives the built site in the runner's Chrome; no browser download.
         run: pnpm run test:e2e
@@ -55,3 +57,29 @@ jobs:
         # a broken `files` list or a workspace-only import fails here rather
         # than after #127 lets the publish workflow upload.
         run: pnpm run check:cli-pack
+
+  visual:
+    name: visual baselines
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Pixel output depends on the host's fonts and rasteriser, so baselines are
+    # generated and compared inside this image. Regenerate them with the same
+    # image (see the design note).
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Build the static site
+        run: pnpm run site:build
+      - name: Compare the landing page against the committed baselines
+        run: pnpm run test:visual
