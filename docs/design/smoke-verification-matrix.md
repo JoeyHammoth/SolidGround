@@ -340,8 +340,9 @@ and drops `next` to weekly once the canary channel is stable.
 2. Does a failed `build` with a passing `import` downgrade the status, or only
    withhold `verified`? *Decided: withhold only.* `foldSmoke` never changes
    `status`; a pass only adds `B`/`T` evidence and `verified`.
-3. Who reviews the first month of control runs? Needs a named maintainer before
-   phase 0 ends.
+3. Who reviews the first month of control runs? *Decided: JoeyHammoth, the
+   repository owner, until [#10](https://github.com/JoeyHammoth/SolidGround/issues/10)
+   adds a second maintainer and the review can be shared.*
 4. Should the import probe follow a package's first `exports` subpath when it
    declares no `"."` entry? *Decided: yes.* The runner prefers the root; when it
    is not exported it takes the first explicit subpath, or expands a

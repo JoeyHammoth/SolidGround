@@ -11,20 +11,25 @@ what is planned.
 | **M2 Site MVP** | Astro dashboard, package pages, methodology, API JSON, Pages deploy | Live site, working links, data-age banner, accessible | ✅ live; axe in CI (contrast excluded) |
 | **M3 Static scan + badges + sentinel** | Export-surface builder, tarball scanner, Shields endpoints, hourly sentinel | Scanner meets the hand-verified ground truth; sentinel triggers rerun | ✅ 320/320 on the pinned corpus; rules drift live |
 | **M4 Smoke verification + canary** | Sandboxed import/build/types matrix, `next` canary, stale downgrades | Isolation reviewed; `verified` flag live | ✅ matrix and gate live; canary channel live, empty until `next` is newer than stable |
-| **M5 Check my app + CLI** | Lockfile parsers, browser tool, CLI (`pnpm check:app`; publish pending in #127) | npm/pnpm/yarn lockfiles parse; blockers match the dataset | ✅ CLI and `/check/`: npm, pnpm and Yarn lockfiles |
+| **M5 Check my app + CLI** | Lockfile parsers, browser tool, CLI (`pnpm check:app`; publish waits on npm org + token in #127) | npm/pnpm/yarn lockfiles parse; blockers match the dataset | ✅ CLI and `/check/`: npm, pnpm and Yarn lockfiles |
 | **M6 Community + push model** | Attestation flow, reusable Action, needs-help view | 3 maintainers have attested or corrected entries | 🚧 needs-help live; reusable workflow self-tested; evidence hosts and reachability checked; 3 attestations outstanding |
 | **M7 Sustain** | Quarterly rules review, dependency hygiene, succession | Second maintainer onboarded; runbook exercised | ⬜ owner: #10 |
 
-## Status snapshot (2026-12-06)
+## Status snapshot (2026-12-07)
 
 - Published edition: 14 tracked packages — 9 `ready`, 1 `prerelease`, 4
-  `blocked` — checked against Solid `2.0.4`; `@astrojs/solid-js` 8.0.0 moved to
+  `blocked` — checked against Solid `2.0.5`; `@astrojs/solid-js` 8.0.0 moved to
   `ready` in the 2026-12-05 edition.
 - Publish gate: 9 of 14 clean control days after the 2026-12-06 run, so five
   remain. `publish` stays off until 14; the design's `--skip-audit` bootstrap
   exists but CI never passes it. The recording lag that made the nightly API
   check red is cleared: the fixture is current, and the check now runs in its
   own `Live API` workflow rather than inside Verify.
+- Solid `2.0.5` landed on 2026-12-06 with an export surface identical to
+  `2.0.4`, so the rules stay at `2026.11.1` and only the recorded versions
+  moved. The edition, controls and blocked-package note were regenerated
+  against it; the 2026-12-06 scheduled run failed only because that note was
+  still stamped `2.0.4`, not because a control misbehaved.
 - Owner-only blockers: the automatic fixture refresh still cannot open its pull
   request until the Actions PR permission is on or `FIXTURE_REFRESH_TOKEN` is
   set; the state-based #105 closed when the fixture became current and reopens
