@@ -27,6 +27,8 @@
     "assets:check": "node scripts/make-brand-assets.mjs --check",
     "a11y": "tsx scripts/a11y.ts",
     "links": "tsx scripts/links.ts",
+    "links:external": "tsx scripts/links-external.ts",
+    "size": "tsx scripts/size.ts",
     "test:e2e": "playwright test --project=checks",
     "test:visual": "playwright test --project=visual",
     "lighthouse": "lhci autorun",
@@ -52,7 +54,7 @@
     "fixtures:drift": "tsx packages/cli/src/fixture-drift.ts",
     "scan": "tsx packages/scanner/src/cli.ts",
     "eval:scanner": "tsx packages/scanner/eval/run.ts",
-    "ci": "pnpm run lint && pnpm run test && pnpm run validate registry fixtures && pnpm run site:build && pnpm run a11y && pnpm run links && pnpm run test:e2e && pnpm run lighthouse && pnpm run check:cli-pack"
+    "ci": "pnpm run lint && pnpm run test && pnpm run validate registry fixtures && pnpm run site:build && pnpm run a11y && pnpm run links && pnpm run size && pnpm run test:e2e && pnpm run lighthouse && pnpm run check:cli-pack"
   },
   "devDependencies": {
     "@lhci/cli": "0.16.1",

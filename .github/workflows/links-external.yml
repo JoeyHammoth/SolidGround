@@ -1,0 +1,47 @@
+name: Links (external)
+
+# The internal link gate runs on every pull request against site/dist. This one
+# fetches the outbound URLs the site sends readers to (GitHub, npm and the
+# Solid docs), which are outside the build's control. It is scheduled instead
+# of per-PR so somebody else's outage or rate limit cannot fail an unrelated
+# change; a failure here means a link needs updating, not that the commit is
+# wrong.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Before the 06:50 live Lighthouse run, so both daily checks report back
+    # before the day's maintainer review.
+    - cron: "20 6 * * *"
+
+permissions: {}
+
+concurrency:
+  group: links-external
+  cancel-in-progress: false
+
+jobs:
+  outbound:
+    name: outbound links
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Build the static site
+        # The built HTML is the source of truth: it includes links rendered
+        # from the dataset, not only the ones written in templates.
+        run: pnpm run site:build
+      - name: Check outbound links
+        run: pnpm run links:external
