@@ -35,6 +35,13 @@ import { expect, test } from "@playwright/test";
  * phone pass is a width check, not the throttled hardware profile documented
  * in docs/design/site-and-docs-theme.md: CPU throttling would make this guard
  * depend on the runner rather than the page.
+ *
+ * Each page is also sampled at rest, because decoration that burns the main
+ * thread while nobody touches the page is invisible to a scroll-only budget.
+ * The live pill's `box-shadow` pulse, for example, repainted the landing page
+ * about 90 times per 1.5 s of idle time. The idle pass samples the same frame
+ * intervals with no input and no scrolling, reusing the same budget so there
+ * is one set of thresholds to reason about.
  */
 const BUDGET = {
   /** 95th-percentile frame interval, in ms. 66 ms is ~15 fps at p95. */
@@ -56,9 +63,9 @@ const VIEWPORTS = [
   { label: "phone", width: 375, height: 812, deviceScaleFactor: 2 },
 ] as const;
 
-type Pace = { frames: number; p50: number; p95: number; max: number; scrolled: number };
+type Pace = { frames: number; p50: number; p95: number; max: number };
 
-function pace(deltas: number[], scrolled: number): Pace {
+function pace(deltas: number[]): Pace {
   const sorted = [...deltas].sort((a, b) => a - b);
   const at = (q: number) => sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * q))] ?? 0;
   return {
@@ -66,7 +73,6 @@ function pace(deltas: number[], scrolled: number): Pace {
     p50: Number(at(0.5).toFixed(1)),
     p95: Number(at(0.95).toFixed(1)),
     max: Number(Math.max(...deltas).toFixed(1)),
-    scrolled,
   };
 }
 
@@ -86,7 +92,7 @@ for (const view of VIEWPORTS) {
         // Let the fonts swap and any one-shot entrance finish.
         await page.waitForTimeout(1200);
 
-        const passes: Pace[] = [];
+        const passes: (Pace & { scrolled: number })[] = [];
         for (let pass = 0; pass < 3; pass += 1) {
           if (pass > 0) {
             await page.evaluate(() => window.scrollTo(0, 0));
@@ -112,7 +118,7 @@ for (const view of VIEWPORTS) {
             deltas.shift();
             return { deltas, scrolled: window.scrollY - from };
           });
-          passes.push(pace(sample.deltas, sample.scrolled));
+          passes.push({ ...pace(sample.deltas), scrolled: sample.scrolled });
         }
 
         console.log(
@@ -137,6 +143,57 @@ for (const view of VIEWPORTS) {
         expect(
           best.max,
           `slowest frame ${best.max} ms exceeds the ${BUDGET.max} ms budget at ${view.label} size (${JSON.stringify(best)})`,
+        ).toBeLessThanOrEqual(BUDGET.max);
+      });
+    }
+
+    for (const target of PAGES) {
+      test(`stays smooth on the ${target.name} while idle`, async ({ page }) => {
+        await page.goto(target.path);
+        // Let the fonts swap and any one-shot entrance finish.
+        await page.waitForTimeout(1200);
+
+        const passes: Pace[] = [];
+        for (let pass = 0; pass < 3; pass += 1) {
+          const deltas = await page.evaluate(async () => {
+            const values: number[] = [];
+            let last = performance.now();
+            const start = last;
+            await new Promise<void>((resolve) => {
+              const tick = (now: number) => {
+                values.push(now - last);
+                last = now;
+                if (now < start + 1600) requestAnimationFrame(tick);
+                else resolve();
+              };
+              requestAnimationFrame(tick);
+            });
+            values.shift();
+            return values;
+          });
+          passes.push(pace(deltas));
+        }
+
+        console.log(
+          `idle pacing (${target.path}, ${view.label}): ${passes.map((pass) => JSON.stringify(pass)).join("\n  ")}`,
+        );
+
+        const best = passes.reduce((a, b) =>
+          b.p95 < a.p95 || (b.p95 === a.p95 && b.max < a.max) ? b : a,
+        );
+
+        // A page whose frame clock stopped would look perfectly smooth.
+        expect(
+          best.frames,
+          `requestAnimationFrame stopped ticking on the ${target.name} at ${view.label} size, so the sample is meaningless`,
+        ).toBeGreaterThan(30);
+        expect(
+          best.p95,
+          `idle p95 frame interval ${best.p95} ms exceeds the ${BUDGET.p95} ms budget at ${view.label} size (${JSON.stringify(best)})`,
+        ).toBeLessThanOrEqual(BUDGET.p95);
+        expect(
+          best.max,
+          `idle slowest frame ${best.max} ms exceeds the ${BUDGET.max} ms budget at ${view.label} size (${JSON.stringify(best)})`,
         ).toBeLessThanOrEqual(BUDGET.max);
       });
     }

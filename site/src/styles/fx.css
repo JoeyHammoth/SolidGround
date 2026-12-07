@@ -288,19 +288,21 @@ main td a:hover {
   animation: fx-hero-in 900ms 120ms var(--ease-emphasized) both;
 }
 
+/* The live dot breathes with `opacity` and `scale` only. Animating a
+   `box-shadow` spread forced a repaint of the pill on every frame; both of
+   these run on the compositor, so the dot costs nothing at rest and looks the
+   same at the rest state the visual baselines capture. */
 .pill.live::before {
   content: "";
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: var(--green);
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 55%, transparent);
-  animation: fx-live 2.6s ease-out infinite;
+  animation: fx-live 2.6s ease-in-out infinite;
 }
 @keyframes fx-live {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 50%, transparent); }
-  70% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--green) 0%, transparent); }
-  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 0%, transparent); }
+  0%, 100% { opacity: 1; scale: 1; }
+  50% { opacity: 0.45; scale: 0.78; }
 }
 
 .stage {
