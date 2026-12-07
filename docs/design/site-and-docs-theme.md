@@ -217,7 +217,7 @@ they do on desktop.
 | Types and data | `pnpm typecheck`, `pnpm test`, `pnpm validate registry fixtures` | Source, Vitest suite, schema validation |
 | Scoped axe | `pnpm a11y` | WCAG A/AA on all 22 built pages, colour contrast excluded |
 | Browser checks | `pnpm test:e2e` | No-JS content, reduced motion, both colour schemes, prose contrast |
-| Frame pacing | `pnpm test:pace` | Frame samples while scrolling the landing page at 1280 × 900, three passes, graded on the best |
+| Frame pacing | `pnpm test:pace` | Frame samples while scrolling the landing page, the packages index and a package detail page at 1280 × 900, three passes each, graded on the best |
 | Links | `pnpm links` | Internal files and in-page fragments across all 22 pages, base-aware |
 | Links (outbound) | `pnpm links:external` | GitHub, npm and docs URLs, nightly at 06:20 UTC, tracked on one issue |
 | Asset budget | `pnpm size` | Gzip bytes of the landing page's JS and CSS and the JSON API payloads |
@@ -243,8 +243,9 @@ screenshot.
 `e2e/frame-pacing.spec.ts` is the budget for the thing Lighthouse cannot see:
 the interval between animation frames while the page scrolls. It runs in its
 own Playwright project (`pace`) with one worker, because sampling frames beside
-other tests grades the runner rather than the page. Three passes step the
-landing page at 1280 × 900 for 1.6 s each and the best pass is graded on the
+other tests grades the runner rather than the page. Three passes step each page
+— the landing page, `/packages/` and the richest package detail page — at
+1280 × 900 for 1.6 s each and the best pass is graded on the
 95th-percentile frame interval (≤ 66 ms) and the slowest frame (≤ 400 ms); the
 test also refuses a pass that scrolled less than 800 px or sampled fewer than
 30 frames, so a page that never moved cannot look smooth. The budget is a
