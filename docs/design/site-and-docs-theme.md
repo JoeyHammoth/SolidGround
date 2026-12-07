@@ -55,22 +55,24 @@ hijacking (`smoothScroll` remains `false`).
 
 | Effect | Implementation | Why it fits |
 |---|---|---|
-| Ambient aurora drift | Three blurred radial gradients, transform-only keyframes, plus a scroll-linked lift | The `soft-glow` motif from the preset, kept behind all content |
+| Ambient aurora | Three static radial gradients, painted once | The `soft-glow` motif behind all content, with no filter and no per-frame work (see Performance) |
 | Reading progress | 2px gradient bar driven by `animation-timeline: scroll(root)` | Free, no JS, useful on long data pages |
 | Section, card and table reveals | `animation-timeline: view()` with per-child `animation-range` | Content is visible when a browser lacks scroll timelines |
 | Animated headings | Gradient rule under each `h2`, scaleX driven by `view()` | One consistent motif rather than per-page decoration |
-| Gradient headline | `@property --fx-angle` conic gradient on `solid ground` | The one loud moment on the landing page; `forced-colors` falls back to text |
-| Hero constellation | Inline SVG: dash-draw edges, staggered node pop, halo pulse, slow orbit and float, pointer parallax | The project's own subject, and the pointer lean is the only hero interaction |
+| Gradient headline | A fixed two-stop linear sweep on `solid ground` | The one loud moment on the landing page; `forced-colors` falls back to text |
+| Hero constellation | Inline SVG: one-time dash-draw and staggered node pop, then still; pointer parallax | The project's own subject, and the pointer lean is the only hero interaction |
 | Card spotlight | Delegated `pointermove` writes `--mx`/`--my`; the glow is a CSS radial gradient | Cheap, pointer-transparent, absent on touch and reduced motion |
 | Link and button sweeps | Gradient underline `background-size`; sheen on `.btn::after` | Hover feedback without a second styling system |
-| Table choreography | `animate` from `motion/mini` fades newly filtered rows, capped at 30, manual 12ms stagger | State-driven, so it is the one place a library is justified |
+| Table choreography | One CSS keyframe restarted by a class toggle; 12ms stagger from `--i`, capped at 30 rows | State-driven feedback without a client animation library |
 | Details disclosure | `interpolate-size: allow-keywords` + `::details-content` transition | Progressive; browsers without it simply snap open |
 | Page transitions | Native cross-document `@view-transition` with named `brand-mark` and `gate-pill` groups | Header stays continuous between pages without a client router or JS |
 | 404 flourish | Three CSS orbit rings around a glowing node | A small, on-brand end to the journey |
 
-`motion` (15.x) is imported from `motion/mini`, which animates through the Web
-Animations API. It adds 3.9 KB gzip to the landing script; every other page
-ships no animation library. There is no React island and no hydration.
+No animation library ships. `motion/mini` (3.9 KB gzip) was removed once the
+filter fade became a single CSS keyframe, so the landing page now loads **0.0
+KiB** of external script: the only client code is the layout's spotlight
+listener and the page's own filter/parallax inline modules. There is no React
+island and no hydration.
 
 Two rules are deliberate:
 
@@ -82,10 +84,72 @@ Two rules are deliberate:
    false claim. Stats are server-rendered and stay put.
 
 Reduced motion is handled in both layers: the global CSS rule in `Base.astro`,
-an explicit block in `fx.css` that also stops the infinite ambient animations,
-and `matchMedia` checks in the spotlight, parallax and filter scripts.
-`prefers-reduced-data` hides the aurora. With JavaScript off, every page still
-renders its full content and final values.
+an explicit block in `fx.css` that stops the remaining infinite loops (the live
+dot and the 404 rings), and `matchMedia` checks in the spotlight, parallax and
+filter scripts. `prefers-reduced-data` hides the aurora. With JavaScript off,
+every page still renders its full content and final values.
+
+## Status labels
+
+Statuses are drawn as chips: a 6 px dot, the word, a tint of one semantic hue
+for the surface and a hairline of the same hue. The previous pills were
+saturated fills (bright green, cornflower, amber, orange) with dark ink; at
+table density they read as a second palette dropped onto the navy/teal
+surfaces. The chip uses the guide's fixed status hues
+(§7.2: success/warn/danger stay independent of the project accent) at 12% for
+the fill and 34% for the border, with the ink mixed toward white in dark mode
+and toward near-black in light mode so each theme keeps its own contrast.
+
+The word is always present, so colour is never the only signal. Measured
+ink-on-chip contrast in headless Chrome: 9.5–12.4:1 dark, 5.9–8.0:1 light, all
+above AA. The emoji prefixes (check, test-tube, cone, stop, headstone) were
+removed with the same change: they render per platform and could not follow
+the theme. The header's gate pill follows the same rules, and the check tool's
+result tables now use the same chips as the server-rendered pages.
+
+## Performance
+
+The 2026-12-07 review measured the landing page in system Chrome
+(1280 × 900, wheel-scrolled, CDP `Performance` metrics) after a reader
+reported the site felt slow and laggy. Every cost was decorative; the data
+path was never the problem.
+
+| Cost | Before | After |
+|---|---|---|
+| Idle frame rate | 32.5 fps (p95 66.7 ms, max 116.8 ms) | 60.5 fps (p95 16.7 ms, max 16.8 ms) |
+| Scrolling frame rate | 13.3 fps (max frame 916.7 ms) | 54 fps (max 166 ms) |
+| Idle main-thread task time | 114.6 ms per second | 69.6 ms per second |
+| Landing external JS | 3.9 KB gzip (`motion/mini`) | 0.0 KB |
+| Critical fonts preloaded | Inter + JetBrains Mono, 88 KB | Inter only, 48 KB (mono loads with `swap`) |
+
+What was removed and why:
+
+1. **Blurred, animated aurora.** Three 46–58vmax layers each carried
+   `filter: blur(70px)`, `will-change: transform` and an infinite transform
+   animation, so the blur was re-rasterised on every frame. The same glow is
+   now three static radial gradients: gradients are already soft, so no filter
+   is needed and nothing repaints.
+2. **Sticky `backdrop-filter`.** The header re-blurred the content (and the
+   moving aurora) beneath it on every scroll frame. It is now an opaque
+   `--header-bg` navy tint at 94–96% alpha.
+3. **Infinite SVG motion.** The constellation's orbit, float, halo pulse and
+   ping loops kept the hero repainting forever. The dash-draw and node pop
+   remain as one-time entrance animations; the pointer lean still works.
+4. **Animated conic gradient.** A registered `@property` angle animated a
+   conic gradient across the hero headline every frame; it is now a fixed
+   linear sweep.
+5. **Layout reads in `pointermove`.** The card spotlight and hero parallax
+   called `getBoundingClientRect()` on every pointer move right after writing
+   custom properties. Both now measure once on entry/resize and cache the rect.
+6. **A library for one fade.** `motion/mini` animated the package-table filter
+   fade; one CSS keyframe does it and the landing page ships no script.
+7. **Mono preload.** The style guide asks for the primary font only; the mono
+   face is used for code fragments, so it no longer competes for first bytes.
+
+Numbers are a single headless run per state on this host, so treat the
+absolute frame rates as indicative and the before/after gap as the result.
+`prefers-reduced-motion` still cancels what remains and `prefers-reduced-data`
+hides the aurora entirely.
 
 ## Deviations from the guide
 
@@ -128,12 +192,21 @@ asserts rendered text and computed styles; the separate `visual` project owns
 the committed screenshots, which are compared only on Linux because pixel
 snapshots depend on the host font rasteriser.
 
+Regenerating those baselines takes `--update-snapshots=all`, not the plain
+flag. The visual test tolerates a 1% pixel diff, so a change that moves a few
+chips passes against the old image and Playwright never writes a new capture;
+that is what happened on the 2026-12-07 status-chip change, where the
+dispatched workflow uploaded baselines that were byte-identical to the previous
+ones. `visual-baselines.yml` now passes `=all`, which always writes the actual
+screenshot.
+
 `lighthouserc.json` holds the budgets. They follow the guide's section 12.1
 mobile profile: landing performance ≥ 90, docs pages ≥ 95, accessibility ≥ 95
 everywhere, best practices and SEO ≥ 90, LCP ≤ 2.5 s, CLS ≤ 0.05 and 250 KB
-total bytes. The 2026-12-07 run against the fixtures scored 99–100 for
-performance, 100 for accessibility, 100 for best practices and SEO, LCP
-1.3–1.6 s, CLS ≤ 0.002 and 59–107 KiB, so every page passes with headroom.
+total bytes. The 2026-12-07 run after the performance pass scored 100 for
+performance and accessibility on all 8 pages (best practices and SEO also
+100), LCP 0.75–0.78 s, CLS 0.000 and 59–104 KiB, so every page passes with
+headroom.
 Two runs per page with optimistic aggregation keep a noisy runner from
 failing a budget that the page meets.
 
@@ -253,17 +326,18 @@ otherwise unchanged.
 - `pnpm a11y` — axe clean on every page (colour contrast excluded; the theme
   check covers prose contrast in both schemes)
 - `pnpm test:e2e` — 8 browser checks green (no JS, reduced motion, dark/light)
-- `pnpm links` — 388 internal links resolve across 22 pages
+- `pnpm links` — 365 internal links resolve across 22 pages
 - `pnpm links:external` — outbound links resolve (npm reported as unverified);
   `--issue` verified against a stubbed `gh` for create, update and close
-- `pnpm size` — landing JS 3.7 KB gzip / 150 KB, CSS 8.9 KB gzip / 50 KB;
+- `pnpm size` — landing JS 0.0 KB gzip / 150 KB, CSS 8.6 KB gzip / 50 KB;
   23 JSON endpoints 15.7 KB gzip total, largest 1.7 KB (budgets 25 KB / 150 KB)
 - `pnpm lighthouse` — all budgets pass
 - `pnpm lighthouse:live` — all budgets pass against the deployed site
 - `pnpm test:visual` — 18 baselines (home × 6, packages and health × 4 each, package detail and 404 × 2 each) compared on Linux
 - `node scripts/make-brand-assets.mjs --check` — no stale generated assets
 - `pnpm test`, `pnpm typecheck`, `pnpm validate registry fixtures`
-- Landing scripts: 3.9 KB gzip (`motion/mini`), well inside the 150 KB budget
+- Landing scripts: none (0.0 KiB); the two inline modules are the spotlight and the filters
+- Status chips measured 9.5–12.4:1 (dark) and 5.9–8.0:1 (light) ink-on-chip
 - Rendered in headless Chrome and inspected at 1200px and 500px: home, health,
   packages and 404, plus the light-theme pass above. The 500px width is
   Chrome's headless minimum, so the sub-500 layout was not visually reviewed;

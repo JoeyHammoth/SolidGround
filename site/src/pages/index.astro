@@ -10,7 +10,6 @@ import {
   meta,
   records,
   relativeAge,
-  statusIcon,
 } from "../lib/data";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -106,7 +105,7 @@ const remaining = Math.max(0, AUDIT_DAYS - controls.streak);
           .filter(([key]) => key !== "total")
           .map(([status, count]) => (
             <tr>
-              <td><span class={`status status-${status}`}>{statusIcon(status)} {status}</span></td>
+              <td><span class={`status status-${status}`}>{status}</span></td>
               <td>{count as number}</td>
               <td>{percentage(count as number)}%</td>
             </tr>
@@ -122,7 +121,7 @@ const remaining = Math.max(0, AUDIT_DAYS - controls.streak);
     <div class="grid cols-3">
       {blockers.map((record) => (
         <div class="card">
-          <span class={`status status-${record.status}`}>{statusIcon(record.status)} {record.status}</span>
+          <span class={`status status-${record.status}`}>{record.status}</span>
           <h3 style="margin:12px 0 6px"><a href={`${base}/packages/${record.name.replace(/\//g, "__")}/`}>{record.name}</a></h3>
           <p class="small">{record.reasons[0]}</p>
           <p class="small muted">{formatDownloads(record.downloadsWeekly)} weekly downloads · checked {relativeAge(record.checkedAt)}</p>
@@ -172,7 +171,7 @@ const remaining = Math.max(0, AUDIT_DAYS - controls.streak);
               {record.family && <span class="pill" style="margin-left:6px">{record.family}</span>}
               <div class="small muted">{CATEGORY_LABELS[record.category] ?? record.category}</div>
             </td>
-            <td><span class={`status status-${record.status}`}>{statusIcon(record.status)} {record.status}</span></td>
+            <td><span class={`status status-${record.status}`}>{record.status}</span></td>
             <td>{record.solid2Version ? <code>{record.solid2Version}</code> : <span class="muted">—</span>}</td>
             <td><span class="evidence">{["D", "S", "B", "T", "A", "U"].map((level) => (
               <span class={record.confidence.includes(level as never) ? "on" : ""}>{level}</span>
@@ -199,13 +198,12 @@ const remaining = Math.max(0, AUDIT_DAYS - controls.streak);
   </p>
 
   <script>
-    import { animate } from "motion/mini";
-
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const search = document.querySelector<HTMLInputElement>("#search");
     const status = document.querySelector<HTMLSelectElement>("#status");
     const category = document.querySelector<HTMLSelectElement>("#category");
     const count = document.querySelector<HTMLElement>("#count");
+    const tbody = document.querySelector<HTMLElement>("#packages tbody");
     const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>("#packages tbody tr"));
 
     function apply() {
@@ -220,12 +218,15 @@ const remaining = Math.max(0, AUDIT_DAYS - controls.streak);
         if (show) shown.push(row);
       }
       if (count) count.textContent = `${shown.length} of ${rows.length} packages`;
-      // Filtering already moves the table; a short fade explains the new set
-      // without delaying the reader. Capped so a broad search stays cheap.
-      if (!reduceMotion.matches) {
-        shown.slice(0, 30).forEach((row, index) => {
-          animate(row, { opacity: [0.35, 1] }, { duration: 0.22, delay: index * 0.012 });
-        });
+      // Filtering already moves the table; a short CSS fade explains the new set
+      // without delaying the reader. One class toggle restarts the keyframe and
+      // the stagger is a custom property, so no row reads layout. Capped so a
+      // broad search stays cheap.
+      if (tbody && !reduceMotion.matches) {
+        tbody.classList.remove("fx-filtered");
+        shown.slice(0, 30).forEach((row, index) => row.style.setProperty("--i", String(index)));
+        void tbody.offsetWidth;
+        tbody.classList.add("fx-filtered");
       }
     }
     search?.addEventListener("input", apply);
@@ -254,10 +255,29 @@ const remaining = Math.max(0, AUDIT_DAYS - controls.streak);
         stage.style.setProperty("--py", y.toFixed(2));
         frame = Math.abs(targetX - x) > 0.15 || Math.abs(targetY - y) > 0.15 ? requestAnimationFrame(tick) : 0;
       };
+      // Measured on entry and on resize, never inside pointermove: a layout
+      // read on every move is exactly the stutter this lean is meant to avoid.
+      let rect = hero.getBoundingClientRect();
+      let inside = false;
+      const measure = () => {
+        rect = hero.getBoundingClientRect();
+      };
+      hero.addEventListener(
+        "pointerenter",
+        () => {
+          inside = true;
+          measure();
+        },
+        { passive: true },
+      );
+      hero.addEventListener("pointerleave", () => (inside = false), { passive: true });
+      window.addEventListener("resize", measure, { passive: true });
+      window.addEventListener("scroll", () => {
+        if (inside) measure();
+      }, { passive: true });
       hero.addEventListener(
         "pointermove",
         (event) => {
-          const rect = hero.getBoundingClientRect();
           targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 24;
           targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 18;
           if (!frame) frame = requestAnimationFrame(tick);

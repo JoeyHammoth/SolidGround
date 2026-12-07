@@ -230,25 +230,6 @@ export const STATUS_ORDER = [
   "unknown",
 ] as const;
 
-export function statusIcon(status: string): string {
-  switch (status) {
-    case "ready":
-      return "✅";
-    case "prerelease":
-      return "🧪";
-    case "in-progress":
-      return "🚧";
-    case "blocked":
-      return "⛔";
-    case "unmaintained":
-      return "🪦";
-    case "agnostic":
-      return "➖";
-    default:
-      return "❓";
-  }
-}
-
 export function relativeAge(iso: string): string {
   const then = new Date(iso).getTime();
   if (Number.isNaN(then)) return "unknown";

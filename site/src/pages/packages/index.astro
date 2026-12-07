@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { CATEGORY_LABELS, records, statusIcon, formatDownloads } from "../../lib/data";
+import { CATEGORY_LABELS, records, formatDownloads } from "../../lib/data";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const groups = new Map<string, typeof records>();
 for (const record of records) {
@@ -19,7 +19,7 @@ for (const record of records) {
       <div class="grid cols-3">
         {list.map((record) => (
           <div class="card">
-            <span class={`status status-${record.status}`}>{statusIcon(record.status)} {record.status}</span>
+            <span class={`status status-${record.status}`}>{record.status}</span>
             <h3><a href={`${base}/packages/${record.name.replace(/\//g, "__")}/`}>{record.name}</a></h3>
             <p class="small muted">{formatDownloads(record.downloadsWeekly)} weekly downloads{record.solid2Version ? ` · first Solid 2: ${record.solid2Version}` : ""}</p>
           </div>

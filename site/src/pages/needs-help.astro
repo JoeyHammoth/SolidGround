@@ -5,7 +5,6 @@ import {
   formatDownloads,
   records,
   relativeAge,
-  statusIcon,
 } from "../lib/data";
 import { needsHelpRows } from "../lib/needs-help";
 
@@ -82,9 +81,7 @@ const correctionUrl =
                   </div>
                 </td>
                 <td>
-                  <span class={`status status-${record.status}`}>
-                    {statusIcon(record.status)} {record.status}
-                  </span>
+                  <span class={`status status-${record.status}`}>{record.status}</span>
                 </td>
                 <td class="small">
                   {record.reasons[0] ?? "No reason recorded."}

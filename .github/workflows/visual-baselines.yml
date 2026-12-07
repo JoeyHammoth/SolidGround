@@ -36,8 +36,12 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Build the static site
         run: pnpm run site:build
+      # `=all` is deliberate. Plain `--update-snapshots` only writes when a test
+      # fails, and the visual test tolerates a 1% pixel diff, so a change that
+      # moves a few pills passes against the old image and is silently not
+      # regenerated. `=all` always writes the new capture.
       - name: Rewrite the landing-page snapshots
-        run: pnpm exec playwright test --project=visual --update-snapshots
+        run: pnpm exec playwright test --project=visual --update-snapshots=all
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: visual-baselines
