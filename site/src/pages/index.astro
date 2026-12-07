@@ -25,7 +25,7 @@ const remaining = Math.max(0, AUDIT_DAYS - controls.streak);
 
 <Base title="SolidJS 2 ecosystem readiness">
   <section class="hero">
-    <div>
+    <div class="hero-copy">
       <span class="pill">Tracking {meta.counts.total} packages · Solid {meta.solid.stable2}</span>
       <h1>{readyTop} of the top {Math.min(100, top100.length)} libraries are on solid ground.</h1>
       <p class="lede">
@@ -44,7 +44,19 @@ const remaining = Math.max(0, AUDIT_DAYS - controls.streak);
         <a href={`${base}/health/`}>Control log</a>
       </p>
     </div>
-    <img src={`${base}/assets/hero-blocks.png`} width="456" height="409" alt="Translucent blocks stacked into a stable structure" loading="eager" />
+    <div class="hero-art">
+      <picture>
+        <source media="(prefers-color-scheme: light)" srcset={`${base}/assets/hero-constellation-light.svg`} />
+        <img
+          src={`${base}/assets/hero-constellation-dark.svg`}
+          width="720"
+          height="540"
+          alt="A constellation of connected nodes representing the tracked packages and the dependencies between them"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </picture>
+    </div>
   </section>
 
   {stale && (
@@ -69,6 +81,25 @@ const remaining = Math.max(0, AUDIT_DAYS - controls.streak);
       <div class="stat">{statusCounts.blocked}</div>
       <div class="stat-label">Blocked</div>
       <p class="small">No Solid 2 support and no visible work yet.</p>
+    </div>
+  </div>
+
+  <h2>How the evidence works</h2>
+  <div class="grid cols-3">
+    <div class="card">
+      <h3>Collected, not crowdsourced</h3>
+      <p class="small">npm metadata and upstream activity are fetched on a schedule, then judged by published rules — never by whoever edited the table last.</p>
+      <p class="small"><a href={`${base}/methodology/`}>Read the decision logic</a></p>
+    </div>
+    <div class="card">
+      <h3>Parsed, never executed</h3>
+      <p class="small">Published code is parsed against the real Solid 2 export surface. Builds run in an ephemeral sandbox with no secrets and an egress allowlist.</p>
+      <p class="small"><a href={`${base}/methodology/`}>See the evidence levels</a></p>
+    </div>
+    <div class="card">
+      <h3>Dated, and allowed to go stale</h3>
+      <p class="small">Every status carries the Solid version tested and the last check time. A stale verified result is downgraded, not left green.</p>
+      <p class="small"><a href={`${base}/health/`}>Check today's freshness</a></p>
     </div>
   </div>
 

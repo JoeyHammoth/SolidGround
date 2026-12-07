@@ -23,6 +23,8 @@
     "dataset": "tsx packages/collector/src/cli.ts",
     "site:dev": "pnpm --filter @solid-ground/site dev",
     "site:build": "pnpm --filter @solid-ground/site build",
+    "assets:brand": "node scripts/make-brand-assets.mjs",
+    "assets:check": "node scripts/make-brand-assets.mjs --check",
     "a11y": "tsx scripts/a11y.ts",
     "check:app": "tsx packages/cli/src/index.ts check",
     "check:cli-pack": "tsx scripts/check-cli-pack.ts",

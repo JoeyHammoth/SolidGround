@@ -1,0 +1,70 @@
+{
+  "site": {
+    "name": "Solid Ground",
+    "tagline": "Know what's solid before you upgrade.",
+    "description": "An open, evidence-based readiness tracker for the SolidJS 2 ecosystem.",
+    "url": "https://joeyhammoth.github.io",
+    "base": "/SolidGround",
+    "repo": "https://github.com/JoeyHammoth/SolidGround"
+  },
+  "character": {
+    "archetype": "luminous",
+    "preset": "aurora",
+    "modifiers": ["glow", "grain"],
+    "mood": ["precise", "trustworthy", "alive"],
+    "accentHue": 178,
+    "accent2Hue": 277,
+    "neutralHue": 265,
+    "defaultTheme": "dark",
+    "motifs": ["soft-glow", "grain"]
+  },
+  "stage": {
+    "kind": "graph",
+    "concept": "A constellation of tracked packages, edges showing the dependencies that hold an upgrade back.",
+    "interaction": "none",
+    "fallback": "/assets/hero-constellation-dark.svg"
+  },
+  "motion": {
+    "intensity": "medium",
+    "smoothScroll": false,
+    "pageTransitions": true
+  },
+  "repoDocs": {
+    "banner": "generated",
+    "badgeStyle": "flat-square",
+    "badges": ["ci", "license", "data", "docs", "community"],
+    "diagrams": "mermaid",
+    "demo": "screenshot",
+    "wiki": "synced",
+    "agentsFile": false,
+    "changelog": "manual",
+    "emoji": "none",
+    "publishesToRegistry": false
+  },
+  "palette": {
+    "dark": {
+      "bg": "#070b16",
+      "bgSoft": "#0d1425",
+      "panel": "#111a2e",
+      "panel2": "#16213a",
+      "fg": "#e8eefc",
+      "muted": "#9aa8c6",
+      "line": "#243252",
+      "accent": "#2dd4bf",
+      "accent2": "#818cf8",
+      "accentFg": "#04121a"
+    },
+    "light": {
+      "bg": "#f7f9ff",
+      "bgSoft": "#eef2fb",
+      "panel": "#ffffff",
+      "panel2": "#f1f5fd",
+      "fg": "#0c1428",
+      "muted": "#4b5875",
+      "line": "#d5ddec",
+      "accent": "#0f766e",
+      "accent2": "#4f46e5",
+      "accentFg": "#ffffff"
+    }
+  }
+}

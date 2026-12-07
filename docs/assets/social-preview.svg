@@ -1,35 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#070b16"/>
-      <stop offset="1" stop-color="#111a2e"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#2dd4bf"/>
-      <stop offset="1" stop-color="#818cf8"/>
-    </linearGradient>
-  </defs>
-  <rect width="1280" height="640" fill="url(#bg)"/>
-  <circle cx="1090" cy="90" r="240" fill="#2dd4bf" opacity="0.12"/>
-  <circle cx="150" cy="600" r="220" fill="#818cf8" opacity="0.12"/>
-  <g transform="translate(84,96)">
-    <rect width="72" height="72" rx="16" fill="#0d1425" stroke="#243252"/>
-    <path d="M14 50h44v7H14z" fill="url(#accent)"/>
-    <path d="M18 43h36v5H18zM23 36h26v5H23zM28 29h16v5H28z" fill="url(#accent)" opacity=".85"/>
-    <path d="M36 10l7 11H29z" fill="#a5b4fc"/>
-  </g>
-  <text x="180" y="146" fill="#e8eefc" font-family="Helvetica, Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-2">Solid Ground</text>
-  <text x="86" y="268" fill="#e8eefc" font-family="Helvetica, Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="-1">Know what's solid</text>
-  <text x="86" y="322" fill="#e8eefc" font-family="Helvetica, Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="-1">before you upgrade.</text>
-  <text x="88" y="386" fill="#96a3c2" font-family="Helvetica, Arial, sans-serif" font-size="26">SolidJS 2 ecosystem readiness, with evidence and dates.</text>
-  <g font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#0b1020">
-    <rect x="86" y="438" width="150" height="44" rx="22" fill="#34d399"/>
-    <text x="112" y="466" font-weight="700">✅ ready</text>
-    <rect x="250" y="438" width="190" height="44" rx="22" fill="#93c5fd"/>
-    <text x="276" y="466" font-weight="700">🧪 prerelease</text>
-    <rect x="454" y="438" width="160" height="44" rx="22" fill="#f87171"/>
-    <text x="480" y="466" font-weight="700">⛔ blocked</text>
-  </g>
-  <text x="88" y="556" fill="#2dd4bf" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700">github.com/JoeyHammoth/SolidGround</text>
-  <text x="1194" y="588" fill="#5b6a8c" font-family="Helvetica, Arial, sans-serif" font-size="18" text-anchor="end">Illustrations by Icons8</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Solid Ground: An open, evidence-based readiness tracker for the SolidJS 2 ecosystem.">
+<rect width="1280" height="640" fill="#070b16"/>
+<defs>
+  <radialGradient id="aurora" cx="82%" cy="8%" r="78%">
+    <stop offset="0" stop-color="#2dd4bf" stop-opacity=".34"/>
+    <stop offset=".55" stop-color="#818cf8" stop-opacity=".12"/>
+    <stop offset="1" stop-color="#070b16" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="1280" height="640" fill="url(#aurora)"/>
+<circle cx="758" cy="117" r="1.1" fill="#818cf8" opacity="0.41"/><circle cx="813" cy="253" r="2.3" fill="#818cf8" opacity="0.65"/><circle cx="813" cy="76" r="0.9" fill="#2dd4bf" opacity="0.66"/><circle cx="798" cy="591" r="1.8" fill="#2dd4bf" opacity="0.34"/><circle cx="615" cy="231" r="1.6" fill="#2dd4bf" opacity="0.47"/><circle cx="964" cy="364" r="2.0" fill="#2dd4bf" opacity="0.24"/><circle cx="1061" cy="179" r="1.8" fill="#818cf8" opacity="0.38"/><circle cx="591" cy="382" r="1.5" fill="#2dd4bf" opacity="0.57"/><circle cx="1009" cy="491" r="1.3" fill="#2dd4bf" opacity="0.64"/><circle cx="690" cy="276" r="0.7" fill="#2dd4bf" opacity="0.75"/><circle cx="711" cy="138" r="2.4" fill="#2dd4bf" opacity="0.59"/><circle cx="761" cy="440" r="1.3" fill="#2dd4bf" opacity="0.20"/><circle cx="1107" cy="372" r="0.9" fill="#2dd4bf" opacity="0.35"/><circle cx="657" cy="349" r="1.8" fill="#2dd4bf" opacity="0.31"/><circle cx="1245" cy="443" r="2.0" fill="#818cf8" opacity="0.20"/><circle cx="1149" cy="461" r="1.2" fill="#818cf8" opacity="0.36"/><circle cx="1196" cy="101" r="0.8" fill="#2dd4bf" opacity="0.31"/><circle cx="857" cy="100" r="0.8" fill="#2dd4bf" opacity="0.66"/><circle cx="853" cy="526" r="2.3" fill="#818cf8" opacity="0.44"/><circle cx="1246" cy="164" r="1.6" fill="#818cf8" opacity="0.75"/><circle cx="847" cy="402" r="1.1" fill="#818cf8" opacity="0.78"/><circle cx="859" cy="481" r="0.9" fill="#2dd4bf" opacity="0.45"/><circle cx="799" cy="410" r="1.6" fill="#818cf8" opacity="0.22"/><circle cx="678" cy="309" r="1.8" fill="#818cf8" opacity="0.34"/><circle cx="960" cy="565" r="1.0" fill="#818cf8" opacity="0.27"/><circle cx="1035" cy="192" r="2.1" fill="#818cf8" opacity="0.40"/><circle cx="835" cy="52" r="2.1" fill="#2dd4bf" opacity="0.39"/><circle cx="751" cy="155" r="1.6" fill="#818cf8" opacity="0.42"/><circle cx="614" cy="337" r="1.6" fill="#2dd4bf" opacity="0.75"/><circle cx="1179" cy="616" r="2.0" fill="#2dd4bf" opacity="0.38"/><circle cx="931" cy="348" r="1.2" fill="#2dd4bf" opacity="0.26"/><circle cx="1149" cy="227" r="1.2" fill="#818cf8" opacity="0.21"/><circle cx="589" cy="387" r="2.4" fill="#818cf8" opacity="0.32"/><circle cx="711" cy="167" r="1.8" fill="#2dd4bf" opacity="0.28"/><circle cx="1245" cy="322" r="1.7" fill="#2dd4bf" opacity="0.55"/><circle cx="1249" cy="257" r="1.7" fill="#818cf8" opacity="0.65"/><circle cx="679" cy="140" r="1.9" fill="#818cf8" opacity="0.29"/><circle cx="717" cy="1" r="1.1" fill="#2dd4bf" opacity="0.52"/><circle cx="658" cy="563" r="2.2" fill="#2dd4bf" opacity="0.49"/><circle cx="1196" cy="218" r="1.2" fill="#818cf8" opacity="0.22"/><circle cx="924" cy="205" r="1.4" fill="#818cf8" opacity="0.63"/><circle cx="1280" cy="283" r="1.7" fill="#818cf8" opacity="0.57"/><circle cx="641" cy="71" r="1.2" fill="#818cf8" opacity="0.64"/><circle cx="790" cy="395" r="1.9" fill="#2dd4bf" opacity="0.52"/><circle cx="1161" cy="185" r="2.5" fill="#2dd4bf" opacity="0.20"/><circle cx="924" cy="314" r="1.8" fill="#2dd4bf" opacity="0.77"/><circle cx="636" cy="77" r="2.0" fill="#818cf8" opacity="0.70"/><circle cx="663" cy="400" r="1.7" fill="#818cf8" opacity="0.43"/><circle cx="1055" cy="73" r="1.7" fill="#2dd4bf" opacity="0.70"/><circle cx="976" cy="589" r="1.3" fill="#818cf8" opacity="0.38"/><circle cx="1035" cy="424" r="1.9" fill="#2dd4bf" opacity="0.39"/><circle cx="675" cy="451" r="1.9" fill="#818cf8" opacity="0.36"/><circle cx="879" cy="161" r="2.1" fill="#2dd4bf" opacity="0.43"/><circle cx="1245" cy="586" r="2.1" fill="#2dd4bf" opacity="0.31"/><circle cx="976" cy="459" r="1.0" fill="#2dd4bf" opacity="0.39"/><circle cx="1060" cy="14" r="1.7" fill="#2dd4bf" opacity="0.59"/><circle cx="736" cy="313" r="1.0" fill="#818cf8" opacity="0.51"/><circle cx="1256" cy="260" r="1.3" fill="#2dd4bf" opacity="0.40"/><circle cx="1161" cy="585" r="0.7" fill="#818cf8" opacity="0.77"/><circle cx="909" cy="8" r="1.6" fill="#2dd4bf" opacity="0.56"/><circle cx="896" cy="261" r="2.2" fill="#2dd4bf" opacity="0.24"/><circle cx="681" cy="3" r="1.5" fill="#2dd4bf" opacity="0.70"/><circle cx="661" cy="104" r="2.1" fill="#2dd4bf" opacity="0.24"/><circle cx="1216" cy="156" r="0.9" fill="#818cf8" opacity="0.64"/><circle cx="1279" cy="157" r="2.0" fill="#2dd4bf" opacity="0.50"/><circle cx="1118" cy="341" r="0.8" fill="#818cf8" opacity="0.65"/><circle cx="1006" cy="619" r="1.3" fill="#2dd4bf" opacity="0.60"/><circle cx="1241" cy="550" r="1.8" fill="#2dd4bf" opacity="0.50"/><circle cx="1043" cy="168" r="1.6" fill="#818cf8" opacity="0.54"/><circle cx="1121" cy="266" r="1.0" fill="#818cf8" opacity="0.28"/><circle cx="642" cy="71" r="2.4" fill="#2dd4bf" opacity="0.75"/><circle cx="1267" cy="632" r="0.9" fill="#2dd4bf" opacity="0.67"/><circle cx="795" cy="593" r="2.0" fill="#818cf8" opacity="0.67"/><circle cx="808" cy="290" r="2.3" fill="#2dd4bf" opacity="0.30"/><circle cx="1038" cy="427" r="1.9" fill="#2dd4bf" opacity="0.56"/><circle cx="852" cy="485" r="2.2" fill="#2dd4bf" opacity="0.47"/><circle cx="1132" cy="319" r="1.9" fill="#818cf8" opacity="0.19"/><circle cx="698" cy="473" r="1.4" fill="#2dd4bf" opacity="0.39"/><circle cx="917" cy="356" r="1.6" fill="#2dd4bf" opacity="0.49"/><circle cx="1167" cy="522" r="1.3" fill="#818cf8" opacity="0.37"/><circle cx="1052" cy="536" r="1.4" fill="#2dd4bf" opacity="0.32"/><circle cx="1068" cy="475" r="0.9" fill="#2dd4bf" opacity="0.32"/><circle cx="953" cy="41" r="2.5" fill="#818cf8" opacity="0.74"/><circle cx="860" cy="302" r="1.5" fill="#818cf8" opacity="0.62"/><circle cx="672" cy="335" r="2.0" fill="#2dd4bf" opacity="0.59"/><circle cx="664" cy="519" r="1.5" fill="#2dd4bf" opacity="0.44"/><circle cx="599" cy="49" r="2.0" fill="#818cf8" opacity="0.51"/><circle cx="615" cy="561" r="1.5" fill="#818cf8" opacity="0.18"/><circle cx="1073" cy="389" r="1.8" fill="#818cf8" opacity="0.57"/><circle cx="701" cy="399" r="1.7" fill="#818cf8" opacity="0.36"/>
+<rect x="96" y="150" width="64" height="5" rx="2.5" fill="#2dd4bf"/>
+<text x="96" y="212" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" letter-spacing="3.6" fill="#9aa8c6">EVIDENCE · DATES · JSON API</text>
+<text x="96" y="330" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="92" font-weight="700" letter-spacing="-3" fill="#e8eefc">Solid Ground</text>
+<text x="96" y="398" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="34" fill="#e8eefc" opacity=".92">Know what&#39;s solid before you upgrade.</text>
+<text x="96" y="454" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" fill="#9aa8c6">SolidJS 2 readiness for every dependency, with the evidence shown.</text>
+<rect x="96" y="524" width="1088" height="1" fill="#243252"/>
+<text x="96" y="572" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" fill="#9aa8c6">joeyhammoth.github.io/SolidGround</text>
+<text x="1184" y="572" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" fill="#9aa8c6">DATA CC BY 4.0 · CODE MIT</text>
 </svg>
