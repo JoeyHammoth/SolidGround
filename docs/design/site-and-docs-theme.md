@@ -190,6 +190,27 @@ changed for phones; the layout already reflows to one column at 820 px and the
 tables stack. `prefers-reduced-motion` and `prefers-reduced-data` behave as
 they do on desktop.
 
+### What a scroll repaints
+
+The pace budget steps the scroll from script, so it matters whether a scroll
+repaints the page or merely moves it. A trace of the package detail page at
+375 × 812 while the budget's own `window.scrollBy` loop ran recorded no paint
+invalidations at all; the scroll only issued `ScrollLayer` and `Commit` work,
+so the scroller is composited and the scrolling contents are not re-rasterised.
+The same trace driven by synthesized wheel input painted the whole document on
+every step (`#document`, 1280 × 4813 at desktop size, `layerId: 0`), and it did
+so on `/` and `/packages/` as well, so that is the headless input path rather
+than a cost of the detail page. Hiding the two fixed decorative layers, the
+aurora and the grain, changed neither the paint count nor the paint time, so
+neither is re-rasterised per scroll frame.
+
+One continuous paint does remain, on the landing page only: the live pill's
+`box-shadow` pulse in `fx.css`. It adds about 90 paint events per 1.5 s of idle
+time (270 against 180 with the pulse disabled), but total paint time stayed
+within noise at roughly 40 ms either way, so its cost is below anything the
+budget can see. It is a deliberate live-data indicator rather than decoration,
+`prefers-reduced-motion` cancels it, and it stays.
+
 ## Deviations from the guide
 
 1. **Astro without Starlight.** The site is already Astro 7 with eight
@@ -217,7 +238,7 @@ they do on desktop.
 | Types and data | `pnpm typecheck`, `pnpm test`, `pnpm validate registry fixtures` | Source, Vitest suite, schema validation |
 | Scoped axe | `pnpm a11y` | WCAG A/AA on all 22 built pages, colour contrast excluded |
 | Browser checks | `pnpm test:e2e` | No-JS content, reduced motion, both colour schemes, prose contrast |
-| Frame pacing | `pnpm test:pace` | Frame samples while scrolling the landing page, the packages index and a package detail page at 1280 × 900, three passes each, graded on the best |
+| Frame pacing | `pnpm test:pace` | Frame samples while scrolling the landing page, the packages index and a package detail page at 1280 × 900 and 375 × 812 (DPR 2), three passes each, graded on the best |
 | Links | `pnpm links` | Internal files and in-page fragments across all 22 pages, base-aware |
 | Links (outbound) | `pnpm links:external` | GitHub, npm and docs URLs, nightly at 06:20 UTC, tracked on one issue |
 | Asset budget | `pnpm size` | Gzip bytes of the landing page's JS and CSS and the JSON API payloads |
@@ -244,11 +265,14 @@ screenshot.
 the interval between animation frames while the page scrolls. It runs in its
 own Playwright project (`pace`) with one worker, because sampling frames beside
 other tests grades the runner rather than the page. Three passes step each page
-— the landing page, `/packages/` and the richest package detail page — at
-1280 × 900 for 1.6 s each and the best pass is graded on the
+— the landing page, `/packages/` and the richest package detail page — at two
+sizes, the 1280 × 900 desktop reading layout and 375 × 812 at DPR 2 for phones,
+for 1.6 s each. The best pass per page and size is graded on the
 95th-percentile frame interval (≤ 66 ms) and the slowest frame (≤ 400 ms); the
 test also refuses a pass that scrolled less than 800 px or sampled fewer than
-30 frames, so a page that never moved cannot look smooth. The budget is a
+30 frames, so a page that never moved cannot look smooth. The phone pass is a
+width check, not the throttled hardware profile above: CPU throttling in the
+budget would grade the runner instead of the page. The budget is a
 gross-regression guard, not a benchmark: a healthy page measures 60 fps with a
 16.8 ms p95 and no missed frame, while the pre-fix decoration scrolled at
 13 fps with a 916 ms frame. Best-of-three absorbs the occasional frame a shared
@@ -381,8 +405,10 @@ otherwise unchanged.
 - `pnpm a11y` — axe clean on every page (colour contrast excluded; the theme
   check covers prose contrast in both schemes)
 - `pnpm test:e2e` — 8 browser checks green (no JS, reduced motion, dark/light)
-- `pnpm test:pace` — landing page 60 fps while scrolling, p95 16.7 ms, slowest
-  frame 16.8 ms (budgets 66 ms and 400 ms)
+- `pnpm test:pace` — six samples green (three pages at 1280 × 900 and at
+  375 × 812), 60 fps while scrolling, p95 16.7–16.8 ms, slowest frame 16.8 ms
+  except one 50 ms outlier on the phone landing page pass (budgets 66 ms and
+  400 ms)
 - `pnpm links` — 365 internal links resolve across 22 pages
 - `pnpm links:external` — outbound links resolve (npm reported as unverified);
   `--issue` verified against a stubbed `gh` for create, update and close
