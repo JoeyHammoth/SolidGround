@@ -286,6 +286,13 @@ main td a:hover {
 
 .hero-art {
   animation: fx-hero-in 900ms 120ms var(--ease-emphasized) both;
+  /* Its own layer. The first wheel pass otherwise rasterises the whole inline
+     constellation SVG together with the document: traced inside a scroll, the
+     landing page's first pass recorded ~272 paint events and 51 ms of paint
+     against ~45 and 8 ms with the hero hidden. The hero also translates under
+     the pointer, so a transform layer is what it wants anyway. Geometry is
+     unchanged; only the raster target moves off the document. */
+  will-change: transform;
 }
 
 /* The live dot breathes with `opacity` and `scale` only. Animating a

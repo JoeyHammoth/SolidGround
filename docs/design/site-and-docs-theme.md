@@ -214,6 +214,33 @@ as with the pulse disabled. It is a deliberate live-data indicator rather than
 decoration, `prefers-reduced-motion` still cancels it, and the idle pass of the
 pace budget now watches for the regression.
 
+### The first wheel pass
+
+Three consecutive wheel passes were traced on each page without reloading in
+between. The packages index paints nothing on any of them. The package detail
+page paints eight events on the first and two on each later pass. The landing
+page paints 272 events (51 ms of main-thread paint) on the first pass and
+nothing at all on the second and third. So the landing page's paint is not
+per-frame work: it is the one-time raster of the document, and almost all of it
+is the hero. Hiding `.hero-art` cut the first pass from ~272 paint events and
+51 ms of paint to ~45 and 8 ms.
+
+That cost is real to a reader because it lands in the opening moments of the
+first scroll, so the hero now carries its own layer
+(`.hero-art { will-change: transform }`). The recording does not move — the
+document still records the SVG once — but the raster goes to a dedicated layer
+instead of the document tile, so the scroll never re-rasterises it with the
+rest of the page. Three interleaved repeats per size, before and after:
+
+| Size | Traced GPU, first pass | Slowest first-pass frame |
+|---|---|---|
+| desktop | 119–133 ms → 85–98 ms | 32.6–33.3 ms → 20.5–20.8 ms (one rep 49.3) |
+| phone (DPR 2) | 216–252 ms → 153–175 ms | 33.0–49.5 ms → 21.7–23.4 ms (one rep 33.4) |
+
+The hero already translates under the pointer, so a transform layer is the
+representation it wanted, and it is 420 px wide at most. Visual baselines are
+unchanged: the geometry is identical, only the raster target moves.
+
 ### Headed Chrome with a real GPU
 
 Scripted scrolling puts Chrome on its main-thread path, so the budget says
@@ -233,17 +260,21 @@ real compositor path and not a software fallback.
 | `/packages/` | phone | p95 17.5–17.7 ms early, 20.3–21.7 ms late | 0 early, 6–8 late |
 | package detail | phone | p95 19.5–21.2 ms, max 21–24 ms | 3–8 per pass |
 
-Three things are worth recording. The first pass after load is the expensive
-one on every page — up to 199 ms on the phone landing page and 99 ms at desktop
-size — because that is when the page is rasterised for the first time; the
-budget's best-of-three already discards it. The phone pages drift upward late
-in the six-minute run (p95 17.6 → 21 ms) while the desktop pages do not, which
-looks like the integrated GPU rather than page work, since a page does not get
-more expensive the longer it is scrolled. And a warm trace of the landing page still
-records paint events while the wheel turns, about 320 over 30 notches for 40 ms
-in total, where the package detail page records two; that paint never reaches
-the frame intervals, which stay at a 17.5 ms p95, so the composited path saves
-the reader the stalls even where it does not save the paint.
+Three things are worth recording. That table is the pre-promotion run;
+rerunning with `pnpm run pace:headed` after the hero moved to its own layer
+measured warm p95 at 18.3–20.8 ms on desktop and 17.9–22 ms on phone, a slowest
+warm frame of 32.6 ms, and a first pass of 21.3–25.7 ms on every page. The phone
+pages drift upward late in a six-minute run (p95 17.6 → 21 ms) while the desktop
+pages do not, which looks like the integrated GPU rather than page work, since a
+page does not get more expensive the longer it is scrolled. And the paint
+recorded while the wheel turns belongs to the first pass only: after it the
+landing page paints nothing (see [The first wheel pass](#the-first-wheel-pass)),
+so the composited path leaves a warm page untouched.
+
+`pnpm run pace:headed` reproduces this run. It serves nothing itself, so build
+the site and start `astro preview` first; it prints the GPU it found so a
+software fallback is visible, prints the first pass separately from the warm
+rounds, and needs a headed Chrome because the input path is the whole point.
 
 ## Deviations from the guide
 
@@ -271,7 +302,7 @@ the reader the stalls even where it does not save the paint.
 |---|---|---|
 | Types and data | `pnpm typecheck`, `pnpm test`, `pnpm validate registry fixtures` | Source, Vitest suite, schema validation |
 | Scoped axe | `pnpm a11y` | WCAG A/AA on all 22 built pages, colour contrast excluded |
-| Browser checks | `pnpm test:e2e` | No-JS content, reduced motion, both colour schemes, prose contrast |
+| Browser checks | `pnpm test:e2e` | No-JS content, reduced motion, both colour schemes, prose contrast, compositor-only infinite motion |
 | Frame pacing | `pnpm test:pace` | Frame samples while scrolling and while idle on the landing page, the packages index and a package detail page at 1280 × 900 and 375 × 812 (DPR 2), three passes each, graded on the best |
 | Links | `pnpm links` | Internal files and in-page fragments across all 22 pages, base-aware |
 | Links (outbound) | `pnpm links:external` | GitHub, npm and docs URLs, nightly at 06:20 UTC, tracked on one issue |
@@ -286,6 +317,15 @@ the reader the stalls even where it does not save the paint.
 asserts rendered text and computed styles; the separate `visual` project owns
 the committed screenshots, which are compared only on Linux because pixel
 snapshots depend on the host font rasteriser.
+
+`e2e/compositor-motion.spec.ts` reads the resolved keyframes from CSSOM for
+every animation that repeats forever and fails if any of them touches a
+property outside `opacity`, `translate`, `rotate`, `scale`, `transform` and
+`filter`. A finite animation may paint a few frames — the constellation's dash
+draw does — but an infinite one that paints burns the main thread for as long
+as the page is open. The live dot's old `box-shadow` pulse is exactly the
+regression that guard catches, and it is asserted through the computed style of
+`.pill.live::before` so a rename cannot make the check vacuous.
 
 Regenerating those baselines takes `--update-snapshots=all`, not the plain
 flag. The visual test tolerates a 1% pixel diff, so a change that moves a few

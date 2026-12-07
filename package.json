@@ -31,6 +31,7 @@
     "size": "tsx scripts/size.ts",
     "test:e2e": "playwright test --project=checks",
     "test:pace": "playwright test --project=pace --workers=1",
+    "pace:headed": "node scripts/headed-pace.mjs",
     "test:visual": "playwright test --project=visual",
     "lighthouse": "lhci autorun",
     "lighthouse:live": "lhci autorun --config=lighthouserc.live.json",
