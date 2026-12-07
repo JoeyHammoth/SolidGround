@@ -42,6 +42,51 @@ prefers generated, committed SVG for structural imagery. The constellation is
 decorative and deliberately encodes no status, so it cannot go stale when the
 dataset changes.
 
+On the site itself the hero is `site/src/components/Constellation.astro`: the
+same graph drawn inline so its strokes can use the theme tokens and carry
+motion. The generated SVG files remain the canonical copies for the README,
+the social preview and any page that cannot inline markup.
+
+## Motion and effects
+
+Intensity stays `medium`. The split follows the guide's rule of thumb
+(§3.4): CSS first, `motion` only for state-driven sequences, no scroll
+hijacking (`smoothScroll` remains `false`).
+
+| Effect | Implementation | Why it fits |
+|---|---|---|
+| Ambient aurora drift | Three blurred radial gradients, transform-only keyframes, plus a scroll-linked lift | The `soft-glow` motif from the preset, kept behind all content |
+| Reading progress | 2px gradient bar driven by `animation-timeline: scroll(root)` | Free, no JS, useful on long data pages |
+| Section, card and table reveals | `animation-timeline: view()` with per-child `animation-range` | Content is visible when a browser lacks scroll timelines |
+| Animated headings | Gradient rule under each `h2`, scaleX driven by `view()` | One consistent motif rather than per-page decoration |
+| Gradient headline | `@property --fx-angle` conic gradient on `solid ground` | The one loud moment on the landing page; `forced-colors` falls back to text |
+| Hero constellation | Inline SVG: dash-draw edges, staggered node pop, halo pulse, slow orbit and float, pointer parallax | The project's own subject, and the pointer lean is the only hero interaction |
+| Card spotlight | Delegated `pointermove` writes `--mx`/`--my`; the glow is a CSS radial gradient | Cheap, pointer-transparent, absent on touch and reduced motion |
+| Link and button sweeps | Gradient underline `background-size`; sheen on `.btn::after` | Hover feedback without a second styling system |
+| Table choreography | `animate` from `motion/mini` fades newly filtered rows, capped at 30, manual 12ms stagger | State-driven, so it is the one place a library is justified |
+| Details disclosure | `interpolate-size: allow-keywords` + `::details-content` transition | Progressive; browsers without it simply snap open |
+| Page transitions | Native cross-document `@view-transition` with named `brand-mark` and `gate-pill` groups | Header stays continuous between pages without a client router or JS |
+| 404 flourish | Three CSS orbit rings around a glowing node | A small, on-brand end to the journey |
+
+`motion` (15.x) is imported from `motion/mini`, which animates through the Web
+Animations API. It adds 3.9 KB gzip to the landing script; every other page
+ships no animation library. There is no React island and no hydration.
+
+Two rules are deliberate:
+
+1. **Reveals animate `translate`, not `transform`.** CSS animations outrank
+   normal declarations, so animating `transform` with `fill: both` would cancel
+   the cards' hover lift. Individual transform properties compose cleanly.
+2. **Numbers are never animated.** A count-up that freezes on a throttled frame
+   can render `0` where the evidence says `9`; on a readiness tracker that is a
+   false claim. Stats are server-rendered and stay put.
+
+Reduced motion is handled in both layers: the global CSS rule in `Base.astro`,
+an explicit block in `fx.css` that also stops the infinite ambient animations,
+and `matchMedia` checks in the spotlight, parallax and filter scripts.
+`prefers-reduced-data` hides the aurora. With JavaScript off, every page still
+renders its full content and final values.
+
 ## Deviations from the guide
 
 1. **Astro without Starlight.** The site is already Astro 7 with eight
@@ -51,10 +96,10 @@ dataset changes.
    `docs/`. The guide permits keeping an existing framework with a written
    reason (section 2.1); tokens, motion, accessibility and performance rules
    from sections 6–14 are applied in `site/src/layouts/Base.astro`.
-2. **No 3D Stage.** The `graph` hero is a generated SVG rather than a
-   WebGL scene. The page's real interactive moment is the filterable package
-   table; adding Three.js would exceed the landing JS budget (section 12.1) for
-   a decorative gain.
+2. **No WebGL Stage.** The `graph` hero is an inline SVG with CSS motion and
+   pointer parallax rather than a Three.js scene. The page's real interactive
+   moment is the filterable package table; adding Three.js would exceed the
+   landing JS budget (section 12.1) for a decorative gain.
 3. **Palette in hex, not OKLCH.** SVG renderers do not reliably parse `oklch()`,
    and the same palette has to feed the banner and social preview. Contrast is
    asserted by the generator instead.
@@ -68,5 +113,7 @@ dataset changes.
 - `pnpm a11y` — axe clean on every page (colour contrast excluded, as CI does)
 - `node scripts/make-brand-assets.mjs --check` — no stale generated assets
 - `pnpm test`, `pnpm typecheck`, `pnpm validate registry fixtures`
-
-Rendered pages were not visually reviewed in a browser during this change.
+- Landing scripts: 3.9 KB gzip (`motion/mini`), well inside the 150 KB budget
+- Rendered in headless Chrome and inspected at 1200px and 500px: home, health,
+  packages and 404. The 500px width is Chrome's headless minimum, so the
+  sub-500 layout was not visually reviewed; the CSS breakpoints are unchanged.

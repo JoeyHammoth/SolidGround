@@ -1,0 +1,144 @@
+---
+/**
+ * Signature hero stage: tracked packages as a constellation. Drawn inline, not
+ * rasterised, so every stroke follows the theme tokens and the lines and nodes
+ * can carry CSS motion. Decorative — the hero copy states the meaning, so the
+ * SVG is hidden from assistive technology.
+ */
+const nodes = [
+  { x: 300, y: 232, r: 7 },
+  { x: 186, y: 150, r: 5.5 },
+  { x: 424, y: 142, r: 5 },
+  { x: 150, y: 318, r: 4.6 },
+  { x: 462, y: 318, r: 5.2 },
+  { x: 306, y: 74, r: 3.8 },
+  { x: 296, y: 396, r: 4.2 },
+  { x: 84, y: 216, r: 3.2 },
+  { x: 520, y: 224, r: 3.6 },
+  { x: 238, y: 254, r: 2.8 },
+  { x: 372, y: 268, r: 3.1 },
+  { x: 356, y: 186, r: 2.6 },
+  { x: 246, y: 132, r: 2.6 },
+  { x: 480, y: 392, r: 2.4 },
+  { x: 112, y: 84, r: 2.2 },
+  { x: 524, y: 76, r: 2.4 },
+  { x: 210, y: 392, r: 2.2 },
+];
+
+const edges = [
+  [0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 9], [0, 10],
+  [1, 7], [1, 9], [1, 12], [7, 14], [14, 12],
+  [2, 8], [2, 11], [8, 15], [15, 11],
+  [3, 16], [3, 7], [16, 9], [4, 13], [4, 8], [13, 10],
+  [5, 12], [5, 15], [6, 16], [6, 13], [9, 10],
+];
+
+const line = (edge: number[]) => {
+  const [a, b] = edge.map((index) => nodes[index]);
+  return `M${a.x} ${a.y} L${b.x} ${b.y}`;
+};
+---
+
+<div class="stage" data-stage aria-hidden="true">
+  <svg viewBox="0 0 600 460" role="presentation" focusable="false">
+    <defs>
+      <linearGradient id="sg-edge" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" style="stop-color: var(--teal)" />
+        <stop offset="0.55" style="stop-color: var(--teal); stop-opacity: 0.55" />
+        <stop offset="1" style="stop-color: var(--indigo)" />
+      </linearGradient>
+      <radialGradient id="sg-halo">
+        <stop offset="0" style="stop-color: var(--teal); stop-opacity: 0.55" />
+        <stop offset="0.55" style="stop-color: var(--teal); stop-opacity: 0.16" />
+        <stop offset="1" style="stop-color: var(--teal); stop-opacity: 0" />
+      </radialGradient>
+      <radialGradient id="sg-halo-indigo">
+        <stop offset="0" style="stop-color: var(--indigo); stop-opacity: 0.5" />
+        <stop offset="1" style="stop-color: var(--indigo); stop-opacity: 0" />
+      </radialGradient>
+      <radialGradient id="sg-core">
+        <stop offset="0" style="stop-color: var(--teal); stop-opacity: 0.22" />
+        <stop offset="1" style="stop-color: var(--teal); stop-opacity: 0" />
+      </radialGradient>
+    </defs>
+
+    <g class="stage-float">
+      <g class="stage-layer" style="--depth: 0.45">
+        <circle cx="300" cy="232" r="190" fill="url(#sg-core)" />
+        <g class="stage-orbit" opacity="0.55">
+          <ellipse
+            cx="300"
+            cy="232"
+            rx="224"
+            ry="138"
+            fill="none"
+            stroke="var(--line)"
+            stroke-dasharray="2 7"
+          />
+          <circle cx="300" cy="94" r="2.4" fill="var(--teal)" opacity="0.7" />
+        </g>
+        <g class="stage-orbit reverse" opacity="0.4">
+          <ellipse
+            cx="300"
+            cy="232"
+            rx="152"
+            ry="196"
+            fill="none"
+            stroke="var(--line)"
+            stroke-dasharray="1 10"
+            transform="rotate(-24 300 232)"
+          />
+          <circle cx="300" cy="36" r="2" fill="var(--indigo)" opacity="0.8" />
+        </g>
+      </g>
+
+      <g class="stage-layer" style="--depth: 0.5">
+        {edges.map((edge, index) => (
+          <path
+            class="stage-edge"
+            d={line(edge)}
+            pathLength="1"
+            fill="none"
+            stroke="url(#sg-edge)"
+            stroke-width="1.3"
+            stroke-linecap="round"
+            style={`--i: ${index}`}
+          />
+        ))}
+      </g>
+
+      <g class="stage-layer" style="--depth: 1">
+        {nodes.map((node, index) => (
+          <g class="stage-node" style={`--i: ${index}`}>
+            <circle
+              class="stage-halo"
+              cx={node.x}
+              cy={node.y}
+              r={node.r * 4.4}
+              fill={index % 4 === 0 ? "url(#sg-halo-indigo)" : "url(#sg-halo)"}
+              style={`--i: ${index}`}
+            />
+            {(index === 0 || index === 2 || index === 4) && (
+              <circle
+                class="stage-ping"
+                cx={node.x}
+                cy={node.y}
+                r={node.r * 2.4}
+                fill="none"
+                stroke={index === 0 ? "var(--teal)" : "var(--indigo)"}
+                stroke-width="1"
+                style={`--i: ${index}`}
+              />
+            )}
+            <circle
+              cx={node.x}
+              cy={node.y}
+              r={node.r}
+              fill={index % 4 === 0 ? "var(--indigo)" : "var(--teal)"}
+            />
+          </g>
+        ))}
+      </g>
+    </g>
+  </svg>
+</div>

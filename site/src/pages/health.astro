@@ -183,9 +183,10 @@ const canaryPassing = canary?.results.filter((cell) =>
       </p>
       <p class="small muted">Legend: ✓ clean day · ✕ failed day · one cell per UTC day, oldest first.</p>
       <ol class="gate-timeline" aria-label={`Last ${controlDays.length} control day(s), oldest first`}>
-        {controlDays.map((day) => (
+        {controlDays.map((day, index) => (
           <li
             class={`gate-day ${day.clean ? "clean" : "failed"}`}
+            style={`--i: ${index}`}
             aria-label={`${day.day}: ${day.clean ? "clean" : `failed, ${day.failures.length} failure(s)`}, ${day.runs} control result(s)`}
             title={`${day.day}: ${day.clean ? "clean" : `failed, ${day.failures.length} failure(s)`}, ${day.runs} control result(s)`}
           >
