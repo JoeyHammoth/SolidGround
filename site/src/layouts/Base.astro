@@ -9,10 +9,10 @@ import { apiCheck, controls, relativeAge } from "../lib/data";
 import { fixtureTooltip } from "../lib/fixture-status.js";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
-// Latin subsets preloaded so the brand face is painted first rather than
-// swapped in after the fallback has already laid the page out.
+// Only the primary face is preloaded (style guide §7.1). The mono face is used
+// for code fragments rather than the layout, so it loads with `swap` instead
+// of competing with the headline for the first bytes.
 import interLatinFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
-import monoLatinFont from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url";
 import "../styles/fx.css";
 
 interface Props {
@@ -67,7 +67,6 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href={`${base}/assets/logo.svg`} />
     <link rel="preload" href={interLatinFont} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={monoLatinFont} as="font" type="font/woff2" crossorigin />
     <link
       rel="alternate"
       type="application/atom+xml"
@@ -120,7 +119,7 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
         --glow-a: rgba(45, 212, 191, 0.16);
         --glow-b: rgba(129, 140, 248, 0.16);
         --glow: rgba(45, 212, 191, 0.28);
-        --header-bg: rgba(7, 11, 22, 0.82);
+        --header-bg: rgba(7, 11, 22, 0.94);
         --hover: rgba(129, 140, 248, 0.09);
         --green: #34d399;
         --amber: #fbbf24;
@@ -170,7 +169,7 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
           --glow-a: rgba(15, 118, 110, 0.1);
           --glow-b: rgba(79, 70, 229, 0.1);
           --glow: rgba(15, 118, 110, 0.18);
-          --header-bg: rgba(247, 249, 255, 0.84);
+          --header-bg: rgba(247, 249, 255, 0.96);
           --hover: rgba(79, 70, 229, 0.07);
         }
       }
@@ -191,7 +190,6 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
         font-size: var(--text-base);
         line-height: var(--leading-body);
         -webkit-font-smoothing: antialiased;
-        text-rendering: optimizeLegibility;
       }
       /* motif: grain — faint, pointer-transparent, never over body text only */
       body::after {
@@ -231,14 +229,16 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
       .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
       .wrap > * { position: relative; z-index: 1; }
 
+      /* Opaque rather than frosted. A sticky `backdrop-filter` re-blurs the
+         content beneath it on every scroll frame; with the ambient layer behind
+         it that was the largest scroll cost after the aurora. The solid navy
+         tint keeps the same look without the per-frame work. */
       header.site {
         position: sticky;
         top: 0;
         z-index: 10;
         border-bottom: 1px solid var(--line);
         background: var(--header-bg);
-        -webkit-backdrop-filter: saturate(1.4) blur(14px);
-        backdrop-filter: saturate(1.4) blur(14px);
       }
       header.site .wrap { display: flex; align-items: center; gap: 16px; min-height: 68px; flex-wrap: wrap; }
       .brand {
@@ -308,15 +308,36 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
         color: var(--muted);
         background: var(--bg-soft);
       }
-      .gate { text-decoration: none; }
+      .gate { --chip: var(--grey); text-decoration: none; }
       .gate:hover { text-decoration: none; }
-      .gate-waiting { border-color: rgba(251, 191, 36, 0.45); background: rgba(251, 191, 36, 0.1); color: #fde68a; }
-      .gate-waiting:hover { color: #fef3c7; border-color: var(--amber); }
-      .gate-met { border-color: rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.1); color: #a7f3d0; }
-      .gate-met:hover { color: #d1fae5; border-color: var(--green); }
+      .gate-waiting { --chip: #fbbf24; }
+      .gate-met { --chip: #34d399; }
+      .gate {
+        border-color: color-mix(in oklab, var(--chip) 36%, transparent);
+        background: color-mix(in oklab, var(--chip) 12%, transparent);
+        color: color-mix(in oklab, var(--chip) 62%, #ffffff);
+      }
+      .gate::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        flex: none;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .gate:hover {
+        color: color-mix(in oklab, var(--chip) 45%, #ffffff);
+        border-color: color-mix(in oklab, var(--chip) 60%, transparent);
+      }
       @media (prefers-color-scheme: light) {
-        .gate-waiting { border-color: #b45309; background: #fef3c7; color: #7c2d12; }
-        .gate-met { border-color: #047857; background: #d1fae5; color: #065f46; }
+        .gate-waiting { --chip: #b45309; }
+        .gate-met { --chip: #047857; }
+        .gate {
+          border-color: color-mix(in oklab, var(--chip) 38%, transparent);
+          background: color-mix(in oklab, var(--chip) 10%, transparent);
+          color: color-mix(in oklab, var(--chip) 78%, #050b18);
+        }
+        .gate:hover { color: color-mix(in oklab, var(--chip) 94%, #050b18); }
       }
 
       .gate-timeline { display: flex; gap: 6px; flex-wrap: wrap; list-style: none; padding: 0; margin: 14px 0 18px; }
@@ -385,24 +406,51 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
       .stat { font-size: clamp(1.9rem, 3.4vw, 2.4rem); font-weight: 750; letter-spacing: -0.03em; color: var(--text); }
       .stat-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
 
+      /* Status chips. The old pills were saturated fills (bright green,
+         cornflower, orange) with dark ink, so they read as a second design
+         system dropped onto the navy/teal surfaces. These are a dot plus the
+         word, on a tint of one semantic hue with a matching hairline: calmer,
+         and the word still carries the meaning without relying on colour. */
       .status {
+        --chip: var(--grey);
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        font-weight: 600;
-        font-size: 0.8rem;
-        padding: 3px 9px;
+        padding: 3px 10px 3px 9px;
         border-radius: 999px;
-        border: 1px solid var(--line);
+        border: 1px solid color-mix(in oklab, var(--chip) 34%, transparent);
+        background: color-mix(in oklab, var(--chip) 12%, transparent);
+        color: color-mix(in oklab, var(--chip) 62%, #ffffff);
+        font-weight: 600;
+        font-size: 0.76rem;
+        line-height: 1.5;
         white-space: nowrap;
       }
-      .status-ready { color: #062c22; background: var(--green); border-color: transparent; }
-      .status-prerelease { color: #0b1633; background: #93c5fd; border-color: transparent; }
-      .status-in-progress { color: #2b1c02; background: var(--amber); border-color: transparent; }
-      .status-blocked { color: #2c0606; background: var(--red); border-color: transparent; }
-      .status-unmaintained { color: #111827; background: var(--grey); border-color: transparent; }
-      .status-agnostic { color: #111827; background: #cbd5e1; border-color: transparent; }
-      .status-unknown { color: #2b1c02; background: #fdba74; border-color: transparent; }
+      .status::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        flex: none;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .status-ready { --chip: #34d399; }
+      .status-prerelease { --chip: #60a5fa; }
+      .status-in-progress { --chip: #fbbf24; }
+      .status-blocked { --chip: #f87171; }
+      .status-unmaintained { --chip: #94a3b8; }
+      .status-agnostic { --chip: #cbd5e1; }
+      .status-unknown { --chip: #fdba74; }
+      @media (prefers-color-scheme: light) {
+        .status { color: color-mix(in oklab, var(--chip) 76%, #050b18); }
+        .status-ready { --chip: #047857; }
+        .status-prerelease { --chip: #1d4ed8; }
+        .status-in-progress { --chip: #b45309; }
+        .status-blocked { --chip: #b91c1c; }
+        .status-unmaintained { --chip: #475569; }
+        .status-agnostic { --chip: #64748b; }
+        .status-unknown { --chip: #c2410c; }
+      }
 
       table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
       caption { text-align: left; }
@@ -438,8 +486,19 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
       textarea { width: 100%; min-height: 180px; font-family: var(--font-mono); font-size: 0.9rem; }
       .evidence { display: inline-flex; gap: 3px; font-family: var(--font-mono); font-size: 0.74rem; }
       .evidence span { border: 1px solid var(--line); border-radius: 5px; padding: 0 4px; color: var(--muted); }
-      .evidence span.on { color: var(--accent-ink); background: var(--teal); border-color: transparent; font-weight: 700; }
-      @media (prefers-color-scheme: light) { .evidence span.on { color: #ffffff; } }
+      .evidence span.on {
+        color: color-mix(in oklab, var(--teal) 68%, #ffffff);
+        background: color-mix(in oklab, var(--teal) 16%, transparent);
+        border-color: color-mix(in oklab, var(--teal) 40%, transparent);
+        font-weight: 700;
+      }
+      @media (prefers-color-scheme: light) {
+        .evidence span.on {
+          color: color-mix(in oklab, var(--teal) 82%, #050b18);
+          background: color-mix(in oklab, var(--teal) 14%, transparent);
+          border-color: color-mix(in oklab, var(--teal) 44%, transparent);
+        }
+      }
 
       .banner {
         border: 1px solid #7c5a12;
@@ -545,12 +604,15 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
     <script>
       // Pointer spotlight on cards. One delegated listener; the position is
       // written as CSS custom properties and the glow itself is pure CSS, so
-      // touch and reduced-motion readers never pay for it.
+      // touch and reduced-motion readers never pay for it. The rect is measured
+      // when the card is entered, not on every move: reading layout inside
+      // pointermove stalls the very frame the glow is meant to feel smooth in.
       const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
       const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
       if (finePointer.matches && !calm.matches) {
         let frame = 0;
         let card: HTMLElement | null = null;
+        let rect: DOMRect | null = null;
         let x = 0;
         let y = 0;
         const paint = () => {
@@ -560,15 +622,30 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
           card.style.setProperty("--my", `${y}px`);
         };
         document.addEventListener(
-          "pointermove",
+          "pointerover",
           (event) => {
             const target = (event.target as Element | null)?.closest<HTMLElement>(".card") ?? null;
+            if (target === card) return;
             card = target;
-            if (!target) return;
-            const rect = target.getBoundingClientRect();
+            rect = target ? target.getBoundingClientRect() : null;
+          },
+          { passive: true },
+        );
+        document.addEventListener(
+          "pointermove",
+          (event) => {
+            if (!card || !rect) return;
             x = event.clientX - rect.left;
             y = event.clientY - rect.top;
             if (!frame) frame = requestAnimationFrame(paint);
+          },
+          { passive: true },
+        );
+        // The cached rect is stale once the page moves under the pointer.
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (card) rect = card.getBoundingClientRect();
           },
           { passive: true },
         );

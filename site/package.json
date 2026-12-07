@@ -14,7 +14,6 @@
     "@solid-ground/lockfiles": "workspace:*",
     "@solid-ground/schema": "workspace:*",
     "@solid-ground/smoke": "workspace:*",
-    "astro": "^7.2.8",
-    "motion": "^15.0.1"
+    "astro": "^7.2.8"
   }
 }

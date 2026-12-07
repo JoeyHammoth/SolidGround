@@ -84,7 +84,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
       const rows = (list) => list.map(([name, range]) => {
         const row = byName.get(name);
-        return `<tr><td><code>${esc(name)}</code></td><td><code>${esc(range)}</code></td><td>${esc(row.status)}</td><td>${row.solid2Version ? `<code>${esc(row.solid2Version)}</code>` : "—"}</td></tr>`;
+        return `<tr><td><code>${esc(name)}</code></td><td><code>${esc(range)}</code></td><td><span class="status status-${esc(row.status)}">${esc(row.status)}</span></td><td>${row.solid2Version ? `<code>${esc(row.solid2Version)}</code>` : "—"}</td></tr>`;
       }).join("");
 
       const verdict = blocking.length === 0

@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { canaryFor, records, relativeAge, statusIcon, formatDownloads } from "../../lib/data";
+import { canaryFor, records, relativeAge, formatDownloads } from "../../lib/data";
 import { CANARY_MAX_AGE_HOURS, canaryStale } from "@solid-ground/smoke/status";
 
 export function getStaticPaths() {
@@ -30,7 +30,7 @@ const nextCell = canaryFor(record.name);
 
 <Base title={`${record.name} · Solid 2 readiness`} description={`${record.name}: ${record.status}. ${record.reasons[0] ?? ""}`}>
   <p class="small"><a href={`${base}/packages/`}>← All packages</a></p>
-  <span class={`status status-${record.status}`}>{statusIcon(record.status)} {record.status}</span>
+  <span class={`status status-${record.status}`}>{record.status}</span>
   {record.verified && <span class="pill" style="margin-left:6px">verified</span>}
   <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);margin-top:10px">{record.name}</h1>
   <p class="verdict">{record.reasons[0]}</p>
