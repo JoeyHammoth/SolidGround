@@ -297,8 +297,11 @@ main td a:hover {
 
 /* The live dot breathes with `opacity` and `scale` only. Animating a
    `box-shadow` spread forced a repaint of the pill on every frame; both of
-   these run on the compositor, so the dot costs nothing at rest and looks the
-   same at the rest state the visual baselines capture. */
+   these name compositor properties, so the pill never repaints. That is not
+   the same as free: the throttled trace shows Blink still ticking this
+   animation on the main thread, one style recalculation per frame, so it is
+   the landing page's only continuous scroll cost. The rest state the visual
+   baselines capture is unchanged. */
 .pill.live::before {
   content: "";
   width: 6px;
