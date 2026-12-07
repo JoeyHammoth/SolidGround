@@ -1,39 +1,39 @@
+<!-- BANNER:START -->
 <p align="center">
-  <img src="docs/assets/logo.svg" width="72" height="72" alt="Solid Ground logo">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
+    <img alt="Solid Ground: know what's solid before you upgrade" src=".github/assets/banner-light.svg" width="100%">
+  </picture>
 </p>
+<!-- BANNER:END -->
 
 <h1 align="center">Solid Ground</h1>
 
-<p align="center">
-  <strong>Know what's solid before you upgrade.</strong><br>
-  An open, evidence-based readiness tracker for the <strong>SolidJS 2</strong> ecosystem.
-</p>
+<p align="center"><strong>Know what's solid before you upgrade.</strong><br>
+An open, evidence-based readiness tracker for the <strong>SolidJS 2</strong> ecosystem.</p>
 
+<!-- BADGES:START -->
 <p align="center">
-  <a href="https://github.com/JoeyHammoth/SolidGround/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/JoeyHammoth/SolidGround/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="Code licence: MIT" src="https://img.shields.io/badge/licence-MIT-2dd4bf"></a>
-  <a href="LICENSE-DATA"><img alt="Data licence: CC BY 4.0" src="https://img.shields.io/badge/data-CC%20BY%204.0-4f46e5"></a>
-  <a href="https://github.com/JoeyHammoth/SolidGround/labels/good%20first%20issue"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen"></a>
+  <a href="https://github.com/JoeyHammoth/SolidGround/actions/workflows/ci.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/JoeyHammoth/SolidGround/ci.yml?branch=main&style=flat-square&labelColor=070b16&label=CI"></a>
+  <a href="LICENSE"><img alt="Code licence: MIT" src="https://img.shields.io/github/license/JoeyHammoth/SolidGround?style=flat-square&labelColor=070b16"></a>
+  <a href="LICENSE-DATA"><img alt="Data licence: CC BY 4.0" src="https://img.shields.io/badge/data-CC%20BY%204.0-2dd4bf?style=flat-square&labelColor=070b16"></a>
+  <a href="https://joeyhammoth.github.io/SolidGround/"><img alt="Documentation: online" src="https://img.shields.io/badge/docs-online-2dd4bf?style=flat-square&labelColor=070b16"></a>
+  <a href="https://github.com/JoeyHammoth/SolidGround/labels/good%20first%20issue"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-818cf8?style=flat-square&labelColor=070b16"></a>
 </p>
-
-<p align="center">
-  <img src="docs/assets/hero-blocks.png" width="260" alt="Abstract glass blocks forming a stable structure">
-</p>
-
----
+<!-- BADGES:END -->
 
 **Solid 2 changed the reactive graph, moved rendering to `@solidjs/web` and
 removed many 1.x APIs.** Every library, plugin and tool needs its own Solid 2
 release — and application teams cannot upgrade until their dependencies do.
-
 Solid Ground answers one question with dates and evidence instead of vibes:
 
 > *Which Solid packages work with Solid 2, on which version, and how do we know?*
 
-**[Browse the tracker](https://joeyhammoth.github.io/SolidGround/)** ·
-**[Read the methodology](docs/METHODOLOGY.md)** ·
-**[Check your app](#check-your-app)** ·
-**[Add a package](https://github.com/JoeyHammoth/SolidGround/issues/new?template=add-package.yml)**
+[Live tracker](https://joeyhammoth.github.io/SolidGround/) ·
+[Methodology](docs/METHODOLOGY.md) ·
+[JSON API](https://joeyhammoth.github.io/SolidGround/api/v1/index.json) ·
+[Wiki](https://github.com/JoeyHammoth/SolidGround/wiki) ·
+[Discussions](https://github.com/JoeyHammoth/SolidGround/discussions)
 
 ## Why another compatibility list?
 
@@ -71,13 +71,15 @@ time. A stale `verified` result is downgraded to **declared**, not left green.
 
 ## How it works
 
-```text
-registry/ + rules/  ──►  collect (npm, GitHub)  ──►  scan (parse, never execute)
-                                                     │
-                     publish ◄── engine (pure) ◄───── verify (sandboxed)
-                        │
-                        ▼
-             `data` branch ──► Astro site ──► GitHub Pages + JSON API + badges
+```mermaid
+flowchart LR
+  registry[(registry + rules)] -->|collect npm and GitHub| collect[Collector]
+  collect --> scan[Scanner: parse, never execute]
+  scan --> verify[Verify: sandboxed smoke]
+  verify -->|after the control gate| publish[Publisher]
+  publish -->|commits| data[(data branch)]
+  data --> site[Astro site on Pages]
+  data --> api[JSON API and badges]
 ```
 
 - **Facts are separate from judgements.** Rules can change and every status is
@@ -88,38 +90,39 @@ registry/ + rules/  ──►  collect (npm, GitHub)  ──►  scan (parse, ne
 - **Failures reduce freshness, not truth.** A failed fetch keeps the last good
   record and marks it stale.
 
-Read [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) for the exact decision logic,
+Read [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) for the exact decision logic
 and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the pipeline.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-constellation-dark.svg">
+    <img alt="A constellation of connected nodes: the tracked packages and the dependency edges between them" src="docs/assets/hero-constellation-light.svg" width="360">
+  </picture>
+</p>
 
 ## Quick start
 
-Requirements: Node.js **20.18+** and pnpm (Corepack ships with Node).
+Requires Node.js **22.12+**; Corepack ships with Node.
 
 ```bash
 git clone https://github.com/JoeyHammoth/SolidGround.git
 cd SolidGround
 corepack enable
 pnpm install --frozen-lockfile --ignore-scripts
-pnpm test
-pnpm site:dev
 ```
-
-The test suite is offline: recorded fixtures stand in for npm.
-
-Build the static site and its JSON API:
 
 ```bash
-pnpm site:build
+pnpm test          # offline: recorded fixtures stand in for npm
 ```
-
-Collect live evidence for the curated registry into `data/`:
 
 ```bash
-pnpm dataset --out data
+pnpm site:dev      # the tracker on http://localhost:4321
 ```
 
-This sends polite, conditional requests to the npm registry. Nothing is
-published; the dataset is written to disk for inspection.
+Build the static site and its JSON API with `pnpm site:build`, or collect live
+evidence for the curated registry into `data/` with `pnpm dataset --out data`.
+Collection sends polite, conditional requests to the npm registry; nothing is
+published, and the dataset is written to disk for inspection.
 
 ## Check your app
 
@@ -131,18 +134,20 @@ pnpm check:app path/to/pnpm-lock.yaml    # or yarn.lock
 It reads a manifest or a lockfile — npm lockfile v2/v3, pnpm, and both Yarn
 classic and berry — without installing anything. It lists the dependencies that
 block a Solid 2 upgrade, the first version that supports Solid 2, and an upgrade
-order. A non-zero exit code means blockers exist, so it can gate CI. The report's **Probed** column names the
-subpath the sandbox actually imported, matching the site: `root` means the
-package root passed, and — means no sandboxed pass is published. The same
-parsers run in the browser at
+order. A non-zero exit code means blockers exist, so it can gate CI. The
+report's **Probed** column names the subpath the sandbox actually imported,
+matching the site: `root` means the package root passed, and `—` means no
+sandboxed pass is published.
+
+The same parsers run in the browser at
 [`/check/`](https://joeyhammoth.github.io/SolidGround/check/), where pasting or
 choosing any of the four files never uploads it.
 
-> **Package name note.** The unscoped npm name `solid-ground` is already taken
-> by an unrelated package, so `npx solid-ground` is **not** the install command.
-> A scoped release (`@solid-ground/cli`) is planned; until then, run the CLI
-> from a clone as shown above. Tracked in
-> [issue #127](https://github.com/JoeyHammoth/SolidGround/issues/127).
+> [!IMPORTANT]
+> The unscoped npm name `solid-ground` is already taken by an unrelated
+> package, so `npx solid-ground` is **not** the install command. A scoped
+> release (`@solid-ground/cli`) is planned; until then, run the CLI from a clone
+> as shown above. Tracked in [issue #127](https://github.com/JoeyHammoth/SolidGround/issues/127).
 
 ## Smoke evidence
 
@@ -154,8 +159,9 @@ actually exercised, so `verified` never implies more than was run.
 Maintainers can read the audit trail with
 `pnpm smoke:status --file data/smoke/controls.jsonl` and see how far the gate has
 to go with `pnpm smoke:gate --file data/smoke/controls.jsonl`. Both accept
-`--json`; the status report includes failures grouped by control id. The Verify workflow opens one reminder issue when the gate is met and
-closes it after the first publish batch.
+`--json`; the status report includes failures grouped by control id. The Verify
+workflow opens one reminder issue when the gate is met and closes it after the
+first publish batch.
 
 The advisory canary runs the same matrix against `solid-js@next`. Each package
 page shows its own `next` cell, and a channel or cell older than 48 hours is
@@ -194,19 +200,25 @@ each response names its schema in a `$schema` field.
 `pnpm check:live` fetches those endpoints from the deployed site and validates
 every body against its schema, failing on a drift, a `$schema` that names the
 wrong document, or an `api-check.json` older than a day (a recorder that
-stopped writing) (it needs network access, so it is not part of `pnpm test`). Pass
-`--base <url>` to check a preview or a local build instead, or `--strict` to
-fail when `fixtures/live/controls.json` is behind the deployed answer
-(`pnpm smoke:fixture` regenerates that fixture from the control log). The
-Verify workflow runs the check on every scheduled run, keeps a schema-drift
-issue and a separate recorder-staleness issue, and proposes the fixture refresh
-as a pull request from
-`automation/api-fixture` rather than pushing to a protected `main`; the refresh
-procedure is in
-[`docs/runbooks/verify.md`](docs/runbooks/verify.md).
+stopped writing). It needs network access, so it is not part of `pnpm test`.
+Pass `--base <url>` to check a preview or a local build instead, or `--strict`
+to fail when `fixtures/live/controls.json` is behind the deployed answer
+(`pnpm smoke:fixture` regenerates that fixture from the control log). The Verify
+workflow runs the check on every scheduled run, keeps a schema-drift issue and a
+separate recorder-staleness issue, and proposes the fixture refresh as a pull
+request from `automation/api-fixture` rather than pushing to a protected `main`;
+the refresh procedure is in [`docs/runbooks/verify.md`](docs/runbooks/verify.md).
 
-Data is licensed **CC BY 4.0**; code is **MIT**. Attribution example is in
+Data is licensed **CC BY 4.0**; code is **MIT**. An attribution example is in
 [`LICENSE-DATA`](LICENSE-DATA).
+
+## Requirements
+
+| Runtime | Supported |
+|---|---|
+| Node.js | 22.12 or newer |
+| pnpm | 9.15.4 (pinned in `packageManager`) |
+| Browsers | Current Chrome, Edge, Firefox and Safari for the tracker |
 
 ## Contributing
 
@@ -216,11 +228,10 @@ evidence**.
 - Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`GOVERNANCE.md`](GOVERNANCE.md).
 - Pick a [`good first issue`](https://github.com/JoeyHammoth/SolidGround/labels/good%20first%20issue).
 - Correct a status with the [correction form](https://github.com/JoeyHammoth/SolidGround/issues/new?template=correct-status.yml).
+- Add a package with the [addition form](https://github.com/JoeyHammoth/SolidGround/issues/new?template=add-package.yml).
 - Ask questions in [Discussions](https://github.com/JoeyHammoth/SolidGround/discussions).
 
-<p align="center">
-  <img src="docs/assets/community-blocks.png" width="180" alt="Building blocks assembling a house">
-</p>
+Run `pnpm test` and `pnpm typecheck` before opening a pull request.
 
 ## Support and security
 
@@ -238,13 +249,10 @@ Security: **do not** open a public issue — see [`SECURITY.md`](SECURITY.md).
 the SolidJS team.** "SolidJS" is used descriptively to distinguish the framework
 from the unrelated Solid decentralised-web project. Solid's
 [Media & Brand](https://www.solidjs.com/media) guidance is respected; no Solid
-logo is used.
-
-Illustrations are from [Icons8](https://icons8.com) and are used under their
-free licence. Status emoji are plain Unicode so the data stays accessible.
+logo is used. Status emoji are plain Unicode so the data stays accessible.
 
 ## Acknowledgements
 
 Thanks to the SolidJS maintainers for a clear migration guide, to the library
-maintainers who document their Solid 2 work in public, and to everyone who
-files a correction instead of a complaint.
+maintainers who document their Solid 2 work in public, and to everyone who files
+a correction instead of a complaint.
