@@ -217,7 +217,7 @@ they do on desktop.
 | Types and data | `pnpm typecheck`, `pnpm test`, `pnpm validate registry fixtures` | Source, Vitest suite, schema validation |
 | Scoped axe | `pnpm a11y` | WCAG A/AA on all 22 built pages, colour contrast excluded |
 | Browser checks | `pnpm test:e2e` | No-JS content, reduced motion, both colour schemes, prose contrast |
-| Frame pacing | `pnpm test:pace` | Wheel-sized scroll steps on the landing page at 1280 × 900, three passes, graded on the best |
+| Frame pacing | `pnpm test:pace` | Frame samples while scrolling the landing page at 1280 × 900, three passes, graded on the best |
 | Links | `pnpm links` | Internal files and in-page fragments across all 22 pages, base-aware |
 | Links (outbound) | `pnpm links:external` | GitHub, npm and docs URLs, nightly at 06:20 UTC, tracked on one issue |
 | Asset budget | `pnpm size` | Gzip bytes of the landing page's JS and CSS and the JSON API payloads |

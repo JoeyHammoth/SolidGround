@@ -11,10 +11,13 @@ import { expect, test } from "@playwright/test";
  * interval between animation frames while the page scrolls.
  *
  * Method: three passes over the display-sized landing page, sampling
- * `requestAnimationFrame` deltas while stepping the scroll in-page. The best
- * pass is graded, because a shared CI runner occasionally loses a frame to the
- * scheduler and best-of-three measures whether this page can be smooth rather
- * than whether the runner was quiet. The budget is deliberately loose — it is
+ * `requestAnimationFrame` deltas while stepping the scroll in-page in
+ * wheel-sized increments. Stepping it from script puts Chrome on its
+ * main-thread scroll path, which repaints the document every frame and is
+ * harsher than a composited wheel gesture, so the budget is loose on purpose.
+ * The best pass is graded, because a shared CI runner occasionally loses a
+ * frame to the scheduler and best-of-three measures whether this page can be
+ * smooth rather than whether the runner was quiet. The budget is deliberately loose — it is
  * a gross-regression guard, not a benchmark. The pre-fix page scrolled at
  * ~13 fps with a 916 ms frame; a healthy page here stays at 60 fps and never
  * misses a frame.
@@ -44,7 +47,7 @@ test("scrolls the landing page without long frames", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
   // A programmatic scroll would otherwise ride the site's smooth-scroll
-  // setting; this measures the frames a wheel gesture produces.
+  // setting and animate each step instead of landing on it.
   await page.addStyleTag({ content: "html{scroll-behavior:auto!important}" });
   // Let the fonts swap and the one-shot hero entrance finish.
   await page.waitForTimeout(1200);
