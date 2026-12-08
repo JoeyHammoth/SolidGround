@@ -335,7 +335,10 @@ main td a:hover {
 }
 /* The constellation animates in once and then holds still. The orbit, float,
    halo and ping loops lived here as infinite SVG animations, which kept the
-   whole hero repainting forever and left the page busy even when unattended. */
+   whole hero repainting forever and left the page busy even when unattended.
+   The entrance is now two animations for the whole stage rather than one per
+   element: on the live 4x-throttled profile the staggered version was 820 ms
+   of the landing page's 1528 ms of main-thread work (issue #166). */
 .stage-orbit {
   transform-box: view-box;
   transform-origin: 50% 50%;
@@ -344,27 +347,63 @@ main td a:hover {
   to { rotate: 360deg; }
 }
 
-.stage-edge {
+/* `stroke-dasharray` and `stroke-dashoffset` are inherited, so one animation on
+   the group draws every edge at once; `pathLength="1"` makes the value mean
+   each path's own length. One staggered animation per edge meant 28 paths
+   recalculating style every frame for 1.8 s. */
+.stage-edges {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
+  animation: fx-draw 1.8s var(--ease-emphasized) 0.3s forwards;
+}
+.stage-edge {
   opacity: 0.75;
-  animation: fx-draw 1.8s var(--ease-emphasized) forwards;
-  animation-delay: calc(0.3s + var(--i, 0) * 55ms);
 }
 @keyframes fx-draw {
   to { stroke-dashoffset: 0; }
 }
 
-.stage-node {
+/* The nodes arrive as one group. The per-node scale-in was 17 more elements
+   animating `transform` on their own delays; a group opacity is one property
+   on one element and keeps the entrance. */
+.stage-nodes {
   opacity: 0;
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-  animation: fx-node-in 760ms var(--ease-emphasized) forwards;
-  animation-delay: calc(0.45s + var(--i, 0) * 48ms);
+  animation: fx-node-in 760ms var(--ease-emphasized) 0.45s forwards;
 }
 @keyframes fx-node-in {
-  from { opacity: 0; transform: scale(0.2); }
-  to { opacity: 1; transform: scale(1); }
+  to { opacity: 1; }
+}
+
+@keyframes fx-stage-in {
+  to { opacity: 1; }
+}
+
+/* Below the single-column breakpoint the hero art is small and the draw is the
+   most expensive thing on the page: at the live gate's 4x throttle every frame
+   of `stroke-dashoffset` repaints the SVG, ~28 ms of main-thread work each,
+   for the 1.8 s the dash is moving. A composited opacity fade of the whole
+   stage measured 696 ms of main-thread work on `/` against the group draw's
+   1234 ms and a 674 ms floor with no entrance at all (issue #166). Phones get
+   the fade; wider screens, which are not on that budget and have the CPU for
+   it, keep the draw. The breakpoint matches the one that stacks the hero in
+   Base.astro. */
+@media (max-width: 820px) {
+  .stage {
+    opacity: 0;
+    animation: fx-stage-in 900ms var(--ease-emphasized) 0.3s forwards;
+    /* Its own layer, so the fade composites instead of repainting the SVG. */
+    will-change: opacity;
+  }
+  .stage-edges,
+  .stage-nodes {
+    animation: none;
+  }
+  .stage-edges {
+    stroke-dashoffset: 0;
+  }
+  .stage-nodes {
+    opacity: 1;
+  }
 }
 
 .stage-halo {
@@ -503,12 +542,17 @@ main td a:hover {
   .hero-art {
     animation: none;
   }
-  .stage-edge {
+  .stage {
+    animation: none;
+    opacity: 1;
+  }
+  .stage-edges {
+    animation: none;
     stroke-dashoffset: 0;
   }
-  .stage-node {
+  .stage-nodes {
+    animation: none;
     opacity: 1;
-    transform: none;
   }
   .fx-progress {
     opacity: 0;
