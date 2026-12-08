@@ -487,14 +487,14 @@
   },
   "smokeAt": null,
   "shipsTypes": false,
-  "checkedAt": "2026-12-07T13:29:46.280Z",
+  "checkedAt": "2026-12-08T14:29:23.037Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 391536,
+  "downloadsWeekly": 384001,
   "links": {
     "npm": "https://www.npmjs.com/package/@astrojs/solid-js",
     "repository": "https://github.com/withastro/astro",
