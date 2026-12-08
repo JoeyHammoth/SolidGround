@@ -92,8 +92,8 @@ const line = (edge: number[]) => {
         </g>
       </g>
 
-      <g class="stage-layer" style="--depth: 0.5">
-        {edges.map((edge, index) => (
+      <g class="stage-layer stage-edges" style="--depth: 0.5">
+        {edges.map((edge) => (
           <path
             class="stage-edge"
             d={line(edge)}
@@ -102,21 +102,19 @@ const line = (edge: number[]) => {
             stroke="url(#sg-edge)"
             stroke-width="1.3"
             stroke-linecap="round"
-            style={`--i: ${index}`}
           />
         ))}
       </g>
 
-      <g class="stage-layer" style="--depth: 1">
+      <g class="stage-layer stage-nodes" style="--depth: 1">
         {nodes.map((node, index) => (
-          <g class="stage-node" style={`--i: ${index}`}>
+          <g class="stage-node">
             <circle
               class="stage-halo"
               cx={node.x}
               cy={node.y}
               r={node.r * 4.4}
               fill={index % 4 === 0 ? "url(#sg-halo-indigo)" : "url(#sg-halo)"}
-              style={`--i: ${index}`}
             />
             {(index === 0 || index === 2 || index === 4) && (
               <circle
@@ -127,7 +125,6 @@ const line = (edge: number[]) => {
                 fill="none"
                 stroke={index === 0 ? "var(--teal)" : "var(--indigo)"}
                 stroke-width="1"
-                style={`--i: ${index}`}
               />
             )}
             <circle
