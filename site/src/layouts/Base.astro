@@ -518,9 +518,15 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
       .hero-art::before {
         content: "";
         position: absolute;
-        inset: -14% -10%;
+        inset: -14% 0;
         z-index: -1;
-        background: radial-gradient(50% 50% at 50% 50%, var(--glow), transparent 72%);
+        /* No horizontal bleed. The old `-10%` sides fell outside the gradient's
+           last stop, so they painted nothing while still counting towards the
+           document's scrollable width: at 375 px the art column is 327 px, and
+           10% either side made the page 384 px wide and scroll sideways. The
+           gradient's horizontal radius is 60% so that a 100%-wide box draws
+           the same ellipse the 120%-wide one did. */
+        background: radial-gradient(60% 50% at 50% 50%, var(--glow), transparent 72%);
       }
       .hero-art img { width: 100%; height: auto; display: block; }
       .verdict { font-size: var(--text-lg); color: var(--text); border-left: 3px solid var(--teal); padding-left: 16px; }

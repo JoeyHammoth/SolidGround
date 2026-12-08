@@ -18,8 +18,12 @@
   overflow: hidden;
   pointer-events: none;
 }
-/* Page content paints above the ambient layer; the aurora never tints text. */
-body > header.site,
+/* Page content paints above the ambient layer; the aurora never tints text.
+   The header is deliberately absent: `header.site` is `position: sticky` at
+   `z-index: 10`, and a `position: relative` here (which outranks the layout's
+   own `header.site` rule) pinned it to the top of the document, so it scrolled
+   away instead of sticking. Sticky already creates the stacking context this
+   rule was adding. */
 body > main,
 body > footer.site {
   position: relative;
