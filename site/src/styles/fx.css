@@ -374,6 +374,38 @@ main td a:hover {
   to { opacity: 1; }
 }
 
+@keyframes fx-stage-in {
+  to { opacity: 1; }
+}
+
+/* Below the single-column breakpoint the hero art is small and the draw is the
+   most expensive thing on the page: at the live gate's 4x throttle every frame
+   of `stroke-dashoffset` repaints the SVG, ~28 ms of main-thread work each,
+   for the 1.8 s the dash is moving. A composited opacity fade of the whole
+   stage measured 696 ms of main-thread work on `/` against the group draw's
+   1234 ms and a 674 ms floor with no entrance at all (issue #166). Phones get
+   the fade; wider screens, which are not on that budget and have the CPU for
+   it, keep the draw. The breakpoint matches the one that stacks the hero in
+   Base.astro. */
+@media (max-width: 820px) {
+  .stage {
+    opacity: 0;
+    animation: fx-stage-in 900ms var(--ease-emphasized) 0.3s forwards;
+    /* Its own layer, so the fade composites instead of repainting the SVG. */
+    will-change: opacity;
+  }
+  .stage-edges,
+  .stage-nodes {
+    animation: none;
+  }
+  .stage-edges {
+    stroke-dashoffset: 0;
+  }
+  .stage-nodes {
+    opacity: 1;
+  }
+}
+
 .stage-halo {
   transform-box: fill-box;
   transform-origin: 50% 50%;
@@ -509,6 +541,10 @@ main td a:hover {
   .hero-copy > *,
   .hero-art {
     animation: none;
+  }
+  .stage {
+    animation: none;
+    opacity: 1;
   }
   .stage-edges {
     animation: none;
