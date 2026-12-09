@@ -20,9 +20,18 @@ assets both read.
 | Stage kind | `graph` | The hero graphic is a constellation of tracked packages — the project's own subject |
 | Motion | `medium` | CSS-only reveals, view transitions, and hover micro-interactions; no smooth-scroll hijacking |
 
-Both themes are first-class. The dark palette is the default; the light palette
-is applied with `prefers-color-scheme: light` and re-tuned (darker accents,
-lighter surfaces) rather than inverted.
+Both themes are first-class. The dark palette is the brand default and the
+light palette is re-tuned (darker accents, lighter surfaces) rather than
+inverted; until a reader chooses, the site follows the OS. Every
+token is a `light-dark()` pair, and the header control switches between
+`system`, `light` and `dark` by setting `data-theme` (which moves
+`color-scheme` only) and storing the choice in `localStorage` under
+`sg-theme`. With no attribute the page follows the OS, so the server-rendered
+site still respects `prefers-color-scheme` with JavaScript disabled; the
+control is hidden in that case. The first press flips what the reader is
+looking at, the second pins the system scheme, and the third returns to
+following the OS. `site/src/theme.json`'s `defaultTheme` is what an unset
+reader gets.
 
 ## Graphics
 
@@ -35,7 +44,9 @@ lighter surfaces) rather than inverted.
 
 The generator asserts WCAG contrast for foreground, muted text and both accents
 against the background, and `node scripts/make-brand-assets.mjs --check` fails
-when a committed asset is stale. The Icons8 raster illustrations
+when a committed asset is stale. The social preview is one image with no scheme
+to follow, so it always uses the dark palette; `defaultTheme` describes the
+site's default choice and no longer selects it. The Icons8 raster illustrations
 (`hero-blocks.png`, `community-blocks.png`) were removed: they were a
 third-party cube graphic whose colours could not follow the theme, and the guide
 prefers generated, committed SVG for structural imagery. The constellation is

@@ -90,3 +90,60 @@ test.describe("light theme", () => {
     expect(lightThemeColor).toBe("#f7f9ff");
   });
 });
+
+test.describe("theme switch", () => {
+  const background = (page: Page) =>
+    page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const choice = (page: Page) =>
+    page.evaluate(() => document.documentElement.dataset.themeChoice);
+  const resolved = (page: Page) =>
+    page.evaluate(() => document.documentElement.dataset.theme);
+
+  test("the first press flips a light system and the choice survives a reload", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/");
+    const toggle = page.getByRole("button", { name: /^Theme:/ });
+    await expect(toggle).toHaveCount(1);
+    expect(await background(page)).toBe("rgb(247, 249, 255)");
+
+    await toggle.click();
+    expect(await choice(page)).toBe("dark");
+    expect(await resolved(page)).toBe("dark");
+    expect(await background(page)).toBe("rgb(7, 11, 22)");
+    // Browser chrome follows the page, not the OS the media query sees.
+    const chromeColours = await page
+      .locator('meta[name="theme-color"]')
+      .evaluateAll((metas) => metas.map((meta) => meta.getAttribute("content")));
+    expect(chromeColours).toEqual(["#070b16", "#070b16"]);
+
+    // The stored choice is applied before paint, so a reload stays dark on a
+    // machine that still prefers light.
+    await page.reload();
+    expect(await resolved(page)).toBe("dark");
+    expect(await background(page)).toBe("rgb(7, 11, 22)");
+  });
+
+  test("light can be pinned against a dark system, then system restores the OS", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("/");
+    const toggle = page.getByRole("button", { name: /^Theme:/ });
+    expect(await background(page)).toBe("rgb(7, 11, 22)");
+
+    await toggle.click();
+    expect(await choice(page)).toBe("light");
+    expect(await background(page)).toBe("rgb(247, 249, 255)");
+
+    // The cycle is system -> the opposite theme -> the system theme -> system.
+    await toggle.click();
+    expect(await choice(page)).toBe("dark");
+    expect(await background(page)).toBe("rgb(7, 11, 22)");
+
+    await toggle.click();
+    expect(await choice(page)).toBe("system");
+    expect(await background(page)).toBe("rgb(7, 11, 22)");
+  });
+});

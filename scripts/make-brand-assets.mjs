@@ -186,7 +186,10 @@ ${nodes
 }
 
 function socialPreview() {
-  const palette = theme.palette[theme.character.defaultTheme];
+  // One image, no colour scheme to follow: the card is always the brand's dark
+  // palette. `character.defaultTheme` is the site's default *choice* (system,
+  // light or dark), not a palette key, so it must not pick this one.
+  const palette = theme.palette.dark;
   const width = 1280;
   const height = 640;
   const title = theme.site.name;

@@ -51,7 +51,7 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
 ---
 
 <!doctype html>
-<html lang="en" data-preset={theme.character.preset}>
+<html lang="en" data-preset={theme.character.preset} data-theme-choice={theme.character.defaultTheme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -74,6 +74,77 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
       href={`${base}/feed.xml`}
     />
     <title>{title} · Solid Ground</title>
+    <script is:inline define:vars={{ defaultTheme: theme.character.defaultTheme, themeColor: { light: theme.palette.light.bg, dark: theme.palette.dark.bg } }}>
+      // Theme choice is "system", "light" or "dark", kept in localStorage.
+      // It runs before the stylesheet paints, so an explicit choice never
+      // flashes the other theme. CSS switches only `color-scheme`: every token
+      // is a light-dark() pair, so system mode needs no attribute and the page
+      // still follows the OS with JavaScript disabled.
+      (() => {
+        const KEY = "sg-theme";
+        const root = document.documentElement;
+        const known = ["system", "light", "dark"];
+        const systemLight = matchMedia("(prefers-color-scheme: light)");
+        const read = () => {
+          try {
+            const stored = localStorage.getItem(KEY);
+            return known.includes(stored) ? stored : defaultTheme;
+          } catch {
+            return defaultTheme;
+          }
+        };
+        let choice = read();
+        // First press flips whatever the reader is looking at, then the other
+        // explicit theme, then back to following the OS. The order is keyed on
+        // the system preference so both explicit themes stay reachable.
+        const nextChoice = () => {
+          const systemScheme = systemLight.matches ? "light" : "dark";
+          const other = systemScheme === "light" ? "dark" : "light";
+          if (choice === "system") return other;
+          return choice === other ? systemScheme : "system";
+        };
+        const label = (themeChoice) => {
+          const state = themeChoice === "system" ? "follow the system setting" : themeChoice;
+          return `Theme: ${state}. Switch to ${nextChoice()}.`;
+        };
+        const apply = () => {
+          const resolved = choice === "system" ? (systemLight.matches ? "light" : "dark") : choice;
+          root.dataset.theme = resolved;
+          root.dataset.themeChoice = choice;
+          // Browser chrome is chosen by the media query, not by `color-scheme`,
+          // so give both metas the resolved colour; the matching one wins.
+          for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+            meta.setAttribute("content", themeColor[resolved]);
+          }
+          const control = document.querySelector("[data-theme-toggle]");
+          if (control) {
+            control.setAttribute("aria-label", label(choice));
+            control.title = `Theme: ${choice === "system" ? "follow the system setting" : choice}`;
+          }
+        };
+        apply();
+        document.addEventListener("DOMContentLoaded", apply);
+        systemLight.addEventListener("change", () => {
+          if (choice === "system") apply();
+        });
+        addEventListener("storage", (event) => {
+          if (event.key !== KEY) return;
+          choice = read();
+          apply();
+        });
+        document.addEventListener("click", (event) => {
+          const target = event.target;
+          if (!(target instanceof Element) || !target.closest("[data-theme-toggle]")) return;
+          choice = nextChoice();
+          try {
+            localStorage.setItem(KEY, choice);
+          } catch {
+            // A blocked store costs persistence only; the choice still applies.
+          }
+          apply();
+        });
+      })();
+    </script>
     <style is:global>
       /* Aurora preset (SITE_STYLE_GUIDE.md §5.2), hue-anchored on the project's
          teal + indigo. Surfaces keep a navy tint so the site stays recognisably
@@ -103,24 +174,24 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
 
       :root {
         color-scheme: light dark;
-        --bg: #070b16;
-        --bg-soft: #0d1425;
-        --panel: #111a2e;
-        --panel-2: #16213a;
-        --text: #e8eefc;
-        --muted: #9aa8c6;
-        --line: #243252;
-        --teal: #2dd4bf;
-        --indigo: #818cf8;
+        --bg: light-dark(#f7f9ff, #070b16);
+        --bg-soft: light-dark(#eef2fb, #0d1425);
+        --panel: light-dark(#ffffff, #111a2e);
+        --panel-2: light-dark(#f1f5fd, #16213a);
+        --text: light-dark(#0c1428, #e8eefc);
+        --muted: light-dark(#4b5875, #9aa8c6);
+        --line: light-dark(#d5ddec, #243252);
+        --teal: light-dark(#0f766e, #2dd4bf);
+        --indigo: light-dark(#4f46e5, #818cf8);
         --accent: var(--teal);
         --accent-2: var(--indigo);
-        --accent-ink: #04121a;
-        --primary-ink: #04121a;
-        --glow-a: rgba(45, 212, 191, 0.16);
-        --glow-b: rgba(129, 140, 248, 0.16);
-        --glow: rgba(45, 212, 191, 0.28);
-        --header-bg: rgba(7, 11, 22, 0.94);
-        --hover: rgba(129, 140, 248, 0.09);
+        --accent-ink: light-dark(#ffffff, #04121a);
+        --primary-ink: light-dark(#ffffff, #04121a);
+        --glow-a: light-dark(rgba(15, 118, 110, 0.1), rgba(45, 212, 191, 0.16));
+        --glow-b: light-dark(rgba(79, 70, 229, 0.1), rgba(129, 140, 248, 0.16));
+        --glow: light-dark(rgba(15, 118, 110, 0.18), rgba(45, 212, 191, 0.28));
+        --header-bg: light-dark(rgba(247, 249, 255, 0.96), rgba(7, 11, 22, 0.94));
+        --hover: light-dark(rgba(79, 70, 229, 0.07), rgba(129, 140, 248, 0.09));
         --green: #34d399;
         --amber: #fbbf24;
         --red: #f87171;
@@ -153,26 +224,11 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
         --ease-exit: cubic-bezier(0.4, 0, 1, 1);
       }
 
-      @media (prefers-color-scheme: light) {
-        :root {
-          --bg: #f7f9ff;
-          --bg-soft: #eef2fb;
-          --panel: #ffffff;
-          --panel-2: #f1f5fd;
-          --text: #0c1428;
-          --muted: #4b5875;
-          --line: #d5ddec;
-          --teal: #0f766e;
-          --indigo: #4f46e5;
-          --accent-ink: #ffffff;
-          --primary-ink: #ffffff;
-          --glow-a: rgba(15, 118, 110, 0.1);
-          --glow-b: rgba(79, 70, 229, 0.1);
-          --glow: rgba(15, 118, 110, 0.18);
-          --header-bg: rgba(247, 249, 255, 0.96);
-          --hover: rgba(79, 70, 229, 0.07);
-        }
-      }
+      /* The switch changes only `color-scheme`; each token above is a
+         light-dark() pair, so one attribute moves the whole page and the
+         attribute-less system mode still follows the OS without JavaScript. */
+      :root[data-theme="light"] { color-scheme: light; }
+      :root[data-theme="dark"] { color-scheme: dark; }
 
       html {
         background: var(--bg);
@@ -262,6 +318,31 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
       }
       nav.main a[aria-current="page"],
       nav.main a:hover { color: var(--text); background: var(--hover); text-decoration: none; }
+      .theme-toggle {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--bg-soft);
+        color: var(--muted);
+        cursor: pointer;
+        transition: color var(--dur-fast) var(--ease-standard),
+          background var(--dur-fast) var(--ease-standard),
+          border-color var(--dur-fast) var(--ease-standard);
+      }
+      .theme-toggle:hover {
+        color: var(--text);
+        border-color: color-mix(in oklab, var(--teal) 45%, var(--line));
+      }
+      .theme-toggle svg { display: none; width: 16px; height: 16px; }
+      :root[data-theme-choice="system"] .theme-toggle .icon-system,
+      :root[data-theme-choice="light"] .theme-toggle .icon-light,
+      :root[data-theme-choice="dark"] .theme-toggle .icon-dark { display: block; }
 
       main { padding: 52px 0 84px; }
       h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.022em; text-wrap: balance; }
@@ -310,12 +391,21 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
       }
       .gate { --chip: var(--grey); text-decoration: none; }
       .gate:hover { text-decoration: none; }
-      .gate-waiting { --chip: #fbbf24; }
-      .gate-met { --chip: #34d399; }
+      .gate-waiting { --chip: light-dark(#b45309, #fbbf24); }
+      .gate-met { --chip: light-dark(#047857, #34d399); }
       .gate {
-        border-color: color-mix(in oklab, var(--chip) 36%, transparent);
-        background: color-mix(in oklab, var(--chip) 12%, transparent);
-        color: color-mix(in oklab, var(--chip) 62%, #ffffff);
+        border-color: light-dark(
+          color-mix(in oklab, var(--chip) 38%, transparent),
+          color-mix(in oklab, var(--chip) 36%, transparent)
+        );
+        background: light-dark(
+          color-mix(in oklab, var(--chip) 10%, transparent),
+          color-mix(in oklab, var(--chip) 12%, transparent)
+        );
+        color: light-dark(
+          color-mix(in oklab, var(--chip) 78%, #050b18),
+          color-mix(in oklab, var(--chip) 62%, #ffffff)
+        );
       }
       .gate::before {
         content: "";
@@ -326,28 +416,17 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
         background: currentColor;
       }
       .gate:hover {
-        color: color-mix(in oklab, var(--chip) 45%, #ffffff);
+        color: light-dark(
+          color-mix(in oklab, var(--chip) 94%, #050b18),
+          color-mix(in oklab, var(--chip) 45%, #ffffff)
+        );
         border-color: color-mix(in oklab, var(--chip) 60%, transparent);
-      }
-      @media (prefers-color-scheme: light) {
-        .gate-waiting { --chip: #b45309; }
-        .gate-met { --chip: #047857; }
-        .gate {
-          border-color: color-mix(in oklab, var(--chip) 38%, transparent);
-          background: color-mix(in oklab, var(--chip) 10%, transparent);
-          color: color-mix(in oklab, var(--chip) 78%, #050b18);
-        }
-        .gate:hover { color: color-mix(in oklab, var(--chip) 94%, #050b18); }
       }
 
       .gate-timeline { display: flex; gap: 6px; flex-wrap: wrap; list-style: none; padding: 0; margin: 14px 0 18px; }
       .gate-day { flex: 1 1 52px; min-width: 44px; text-align: center; border: 1px solid var(--line); border-radius: 10px; padding: 7px 4px; background: var(--bg-soft); font-size: 0.72rem; color: var(--muted); margin: 0; }
-      .gate-day.clean { border-color: rgba(52, 211, 153, 0.5); background: rgba(52, 211, 153, 0.12); color: #a7f3d0; }
-      .gate-day.failed { border-color: rgba(248, 113, 113, 0.5); background: rgba(248, 113, 113, 0.12); color: #fecaca; }
-      @media (prefers-color-scheme: light) {
-        .gate-day.clean { color: #065f46; }
-        .gate-day.failed { color: #7f1d1d; }
-      }
+      .gate-day.clean { border-color: rgba(52, 211, 153, 0.5); background: rgba(52, 211, 153, 0.12); color: light-dark(#065f46, #a7f3d0); }
+      .gate-day.failed { border-color: rgba(248, 113, 113, 0.5); background: rgba(248, 113, 113, 0.12); color: light-dark(#7f1d1d, #fecaca); }
       .gate-day-mark { display: block; font-size: 1rem; line-height: 1.25; }
       .gate-day-count { display: inline-block; margin-top: 3px; padding: 0 6px; border-radius: 999px; background: rgba(248, 113, 113, 0.28); color: #fee2e2; font-size: 0.65rem; font-weight: 700; }
       .gate-failures summary { cursor: pointer; color: var(--text); margin-bottom: 8px; }
@@ -420,7 +499,10 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
         border-radius: 999px;
         border: 1px solid color-mix(in oklab, var(--chip) 34%, transparent);
         background: color-mix(in oklab, var(--chip) 12%, transparent);
-        color: color-mix(in oklab, var(--chip) 62%, #ffffff);
+        color: light-dark(
+          color-mix(in oklab, var(--chip) 76%, #050b18),
+          color-mix(in oklab, var(--chip) 62%, #ffffff)
+        );
         font-weight: 600;
         font-size: 0.76rem;
         line-height: 1.5;
@@ -434,23 +516,13 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
         border-radius: 50%;
         background: currentColor;
       }
-      .status-ready { --chip: #34d399; }
-      .status-prerelease { --chip: #60a5fa; }
-      .status-in-progress { --chip: #fbbf24; }
-      .status-blocked { --chip: #f87171; }
-      .status-unmaintained { --chip: #94a3b8; }
-      .status-agnostic { --chip: #cbd5e1; }
-      .status-unknown { --chip: #fdba74; }
-      @media (prefers-color-scheme: light) {
-        .status { color: color-mix(in oklab, var(--chip) 76%, #050b18); }
-        .status-ready { --chip: #047857; }
-        .status-prerelease { --chip: #1d4ed8; }
-        .status-in-progress { --chip: #b45309; }
-        .status-blocked { --chip: #b91c1c; }
-        .status-unmaintained { --chip: #475569; }
-        .status-agnostic { --chip: #64748b; }
-        .status-unknown { --chip: #c2410c; }
-      }
+      .status-ready { --chip: light-dark(#047857, #34d399); }
+      .status-prerelease { --chip: light-dark(#1d4ed8, #60a5fa); }
+      .status-in-progress { --chip: light-dark(#b45309, #fbbf24); }
+      .status-blocked { --chip: light-dark(#b91c1c, #f87171); }
+      .status-unmaintained { --chip: light-dark(#475569, #94a3b8); }
+      .status-agnostic { --chip: light-dark(#64748b, #cbd5e1); }
+      .status-unknown { --chip: light-dark(#c2410c, #fdba74); }
 
       table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
       caption { text-align: left; }
@@ -487,29 +559,28 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
       .evidence { display: inline-flex; gap: 3px; font-family: var(--font-mono); font-size: 0.74rem; }
       .evidence span { border: 1px solid var(--line); border-radius: 5px; padding: 0 4px; color: var(--muted); }
       .evidence span.on {
-        color: color-mix(in oklab, var(--teal) 68%, #ffffff);
-        background: color-mix(in oklab, var(--teal) 16%, transparent);
-        border-color: color-mix(in oklab, var(--teal) 40%, transparent);
+        color: light-dark(
+          color-mix(in oklab, var(--teal) 82%, #050b18),
+          color-mix(in oklab, var(--teal) 68%, #ffffff)
+        );
+        background: light-dark(
+          color-mix(in oklab, var(--teal) 14%, transparent),
+          color-mix(in oklab, var(--teal) 16%, transparent)
+        );
+        border-color: light-dark(
+          color-mix(in oklab, var(--teal) 44%, transparent),
+          color-mix(in oklab, var(--teal) 40%, transparent)
+        );
         font-weight: 700;
-      }
-      @media (prefers-color-scheme: light) {
-        .evidence span.on {
-          color: color-mix(in oklab, var(--teal) 82%, #050b18);
-          background: color-mix(in oklab, var(--teal) 14%, transparent);
-          border-color: color-mix(in oklab, var(--teal) 44%, transparent);
-        }
       }
 
       .banner {
-        border: 1px solid #7c5a12;
-        background: rgba(251, 191, 36, 0.12);
-        color: #fde68a;
+        border: 1px solid light-dark(#b45309, #7c5a12);
+        background: light-dark(#fef3c7, rgba(251, 191, 36, 0.12));
+        color: light-dark(#7c2d12, #fde68a);
         padding: 12px 16px;
         border-radius: var(--radius-sm);
         margin-bottom: 20px;
-      }
-      @media (prefers-color-scheme: light) {
-        .banner { background: #fef3c7; color: #7c2d12; border-color: #b45309; }
       }
 
       .hero { display: grid; grid-template-columns: 1.55fr 1fr; gap: 40px; align-items: center; }
@@ -561,6 +632,10 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
         }
       }
     </style>
+    <!-- Without JavaScript the control cannot store or apply a choice, so it is
+         not shown; the page follows the OS through `color-scheme` instead. This
+         rule comes after the stylesheet so it wins the cascade. -->
+    <noscript><style>:root .theme-toggle { display: none; }</style></noscript>
   </head>
   <body>
     <div class="fx-aurora" aria-hidden="true"><span class="a"></span><span class="b"></span><span class="c"></span></div>
@@ -585,6 +660,25 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
               {item.label}
             </a>
           ))}
+          <button
+            class="theme-toggle"
+            type="button"
+            data-theme-toggle
+            aria-label="Theme: follow the system setting. Switch to light."
+            title="Theme: follow the system setting"
+          >
+            <svg class="icon-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="4" width="19" height="13" rx="2"></rect>
+              <path d="M8 21h8M12 17v4"></path>
+            </svg>
+            <svg class="icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+            </svg>
+            <svg class="icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
+            </svg>
+          </button>
         </nav>
       </div>
     </header>

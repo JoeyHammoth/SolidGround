@@ -449,22 +449,34 @@ main td a:hover {
   aspect-ratio: 1;
   margin: 28px 0 10px;
 }
+/* In light mode --line is nearly the page colour, so the rings would vanish.
+   Tint them with the accents instead; the 404 should still read as an orbit. */
 .lost-orbit .ring {
   position: absolute;
   inset: 8%;
-  border: 1px solid var(--line);
+  border: 1px solid light-dark(
+    color-mix(in oklab, var(--teal) 30%, var(--line)),
+    var(--line)
+  );
   border-radius: 50%;
   animation: fx-orbit 34s linear infinite;
 }
 .lost-orbit .ring:nth-child(2) {
   inset: 24%;
   border-style: dashed;
+  border-color: light-dark(
+    color-mix(in oklab, var(--indigo) 28%, var(--line)),
+    var(--line)
+  );
   animation-direction: reverse;
   animation-duration: 22s;
 }
 .lost-orbit .ring:nth-child(3) {
   inset: 38%;
-  border-color: color-mix(in oklab, var(--teal) 45%, var(--line));
+  border-color: light-dark(
+    color-mix(in oklab, var(--teal) 55%, var(--line)),
+    color-mix(in oklab, var(--teal) 45%, var(--line))
+  );
   animation-duration: 14s;
 }
 .lost-orbit .ring::before {
@@ -482,19 +494,6 @@ main td a:hover {
 .lost-orbit .ring:nth-child(2)::before {
   background: var(--indigo);
   box-shadow: 0 0 14px var(--indigo);
-}
-/* In light mode --line is nearly the page colour, so the rings would vanish.
-   Tint them with the accents instead; the 404 should still read as an orbit. */
-@media (prefers-color-scheme: light) {
-  .lost-orbit .ring {
-    border-color: color-mix(in oklab, var(--teal) 30%, var(--line));
-  }
-  .lost-orbit .ring:nth-child(2) {
-    border-color: color-mix(in oklab, var(--indigo) 28%, var(--line));
-  }
-  .lost-orbit .ring:nth-child(3) {
-    border-color: color-mix(in oklab, var(--teal) 55%, var(--line));
-  }
 }
 
 .lost-orbit .core {
