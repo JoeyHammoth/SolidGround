@@ -6,7 +6,7 @@
   "repository": "https://github.com/solidjs-community/solid-primitives",
   "lines": [
     {
-      "version": "5.0.1",
+      "version": "5.0.2",
       "tag": "latest",
       "stability": "stable",
       "phase": "stable",
@@ -14,6 +14,18 @@
       "parsed": true,
       "admitsSolid2": true,
       "clean": true,
+      "publishedAt": "2026-12-09T14:48:29.678Z",
+      "deprecated": false
+    },
+    {
+      "version": "5.0.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
       "publishedAt": "2026-11-26T18:19:25.530Z",
       "deprecated": false
     },
@@ -199,14 +211,14 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-08T14:29:23.037Z",
+  "checkedAt": "2026-12-09T16:47:12.100Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 7171430,
+  "downloadsWeekly": 7144093,
   "links": {
     "npm": "https://www.npmjs.com/package/@solid-primitives/storage",
     "repository": "https://github.com/solidjs-community/solid-primitives",
@@ -219,10 +231,10 @@
   ],
   "verified": false,
   "reasons": [
-    "Stable release 5.0.1 admits Solid 2 (`^2.0.0`).",
+    "Stable release 5.0.2 admits Solid 2 (`^2.0.0`).",
     "Static scan of the published code found no removed Solid 1 APIs."
   ],
-  "recommendedVersion": "5.0.1",
-  "solid2Version": "5.0.1",
+  "recommendedVersion": "5.0.2",
+  "solid2Version": "5.0.2",
   "solid2Tag": "latest"
 }

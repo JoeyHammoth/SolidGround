@@ -187,14 +187,14 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-08T14:29:23.037Z",
+  "checkedAt": "2026-12-09T16:47:12.100Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 2107659,
+  "downloadsWeekly": 2018140,
   "links": {
     "npm": "https://www.npmjs.com/package/vite-plugin-solid",
     "repository": "https://github.com/solidjs/solid-vite-plugin",
