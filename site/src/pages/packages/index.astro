@@ -20,7 +20,7 @@ for (const record of records) {
         {list.map((record) => (
           <div class="card">
             <span class={`status status-${record.status}`}>{record.status}</span>
-            <h3><a href={`${base}/packages/${record.name.replace(/\//g, "__")}/`}>{record.name}</a></h3>
+            <h3 style="margin:16px 0 6px"><a href={`${base}/packages/${record.name.replace(/\//g, "__")}/`}>{record.name}</a></h3>
             <p class="small muted">{formatDownloads(record.downloadsWeekly)} weekly downloads{record.solid2Version ? ` · first Solid 2: ${record.solid2Version}` : ""}</p>
           </div>
         ))}
