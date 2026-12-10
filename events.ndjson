@@ -1,3 +1,4 @@
+{"schemaVersion":1,"name":"@astrojs/solid-js","at":"2026-12-10T18:14:50.367Z","kind":"version","from":"8.0.0","to":"8.0.1"}
 {"schemaVersion":1,"name":"@solid-primitives/storage","at":"2026-12-09T16:47:12.100Z","kind":"version","from":"5.0.1","to":"5.0.2"}
 {"schemaVersion":1,"name":"@kobalte/core","at":"2026-12-06T11:56:27.462Z","kind":"version","from":"2.0.0","to":"2.1.0"}
 {"schemaVersion":1,"name":"solid-js","at":"2026-12-06T11:56:27.462Z","kind":"solid","from":"2.0.4","to":"2.0.5"}

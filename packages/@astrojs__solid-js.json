@@ -6,7 +6,7 @@
   "repository": "https://github.com/withastro/astro",
   "lines": [
     {
-      "version": "8.0.0",
+      "version": "8.0.1",
       "tag": "latest",
       "stability": "stable",
       "phase": "stable",
@@ -14,6 +14,18 @@
       "parsed": true,
       "admitsSolid2": true,
       "clean": true,
+      "publishedAt": "2026-12-10T11:49:05.038Z",
+      "deprecated": false
+    },
+    {
+      "version": "8.0.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
       "publishedAt": "2026-12-01T18:51:21.984Z",
       "deprecated": false
     },
@@ -111,18 +123,6 @@
       "admitsSolid2": false,
       "clean": null,
       "publishedAt": "2026-08-06T10:43:54.204Z",
-      "deprecated": false
-    },
-    {
-      "version": "7.0.1",
-      "tag": null,
-      "stability": "stable",
-      "phase": "stable",
-      "solidRange": "^1.9.13",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-07-02T19:27:35.720Z",
       "deprecated": false
     },
     {
@@ -487,14 +487,14 @@
   },
   "smokeAt": null,
   "shipsTypes": false,
-  "checkedAt": "2026-12-09T16:47:12.100Z",
+  "checkedAt": "2026-12-10T18:14:50.367Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 382928,
+  "downloadsWeekly": 387364,
   "links": {
     "npm": "https://www.npmjs.com/package/@astrojs/solid-js",
     "repository": "https://github.com/withastro/astro",
@@ -507,10 +507,10 @@
   ],
   "verified": false,
   "reasons": [
-    "Stable release 8.0.0 admits Solid 2 (`^2.0.0`).",
+    "Stable release 8.0.1 admits Solid 2 (`^2.0.0`).",
     "Static scan of the published code found no removed Solid 1 APIs."
   ],
-  "recommendedVersion": "8.0.0",
-  "solid2Version": "8.0.0",
+  "recommendedVersion": "8.0.1",
+  "solid2Version": "8.0.1",
   "solid2Tag": "latest"
 }
