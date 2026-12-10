@@ -145,17 +145,28 @@ main h2::after {
 }
 
 .fx-gradient {
-  /* A fixed sweep. The animated `@property` angle repainted a conic gradient
-     across the hero headline on every frame for no informational gain. */
+  /* The headline's gradient drifts in hue and back, forever. It has to be a
+     filter: `e2e/compositor-motion.spec.ts` only lets an infinite animation
+     move compositor properties, and animating `background-position` repainted
+     the headline on every frame — the sweep that was removed in #166. A
+     hue rotation keeps the same teal/indigo sweep while the compositor owns
+     the animation. Cancelled under reduced motion and forced colours below. */
   background-image: linear-gradient(100deg, var(--teal), var(--indigo) 58%, var(--teal));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: fx-gradient-hue 9s ease-in-out infinite alternate;
+}
+@keyframes fx-gradient-hue {
+  from { filter: hue-rotate(0deg); }
+  to { filter: hue-rotate(-24deg); }
 }
 @media (forced-colors: active) {
   .fx-gradient {
     color: inherit;
     background: none;
+    filter: none;
+    animation: none;
   }
 }
 
@@ -555,6 +566,9 @@ main td a:hover {
   }
   .fx-progress {
     opacity: 0;
+  }
+  .fx-gradient {
+    animation: none;
   }
 }
 @media (prefers-reduced-data: reduce) {
