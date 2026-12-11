@@ -1,0 +1,92 @@
+name: Catalog sync
+
+on:
+  schedule:
+    # Weekly, off the hour to reduce scheduler delay.
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: catalog-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Compare the official page with the catalog
+        run: |
+          pnpm run catalog:sync -- \
+            --write \
+            --write-registry \
+            --report "$RUNNER_TEMP/catalog-report.md"
+
+      - name: Validate the proposed catalog
+        run: pnpm catalog:check
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: catalog-sync-report
+          path: ${{ runner.temp }}/catalog-report.md
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Publish the proposed change for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain registry/)" ]; then
+            echo "::notice::The catalog matches the official page; nothing to propose."
+            exit 0
+          fi
+
+          git config user.name "solid-ground-catalog-sync"
+          git config user.email "catalog-sync@users.noreply.github.com"
+          git checkout -B automation/catalog-sync
+          git add registry/catalog.yml registry/packages
+          git commit -m "chore(catalog): sync the official ecosystem page"
+          # The automation branch is bot-owned and replaces its previous
+          # proposal, so a force update is the intended idempotent behaviour.
+          git push --force origin HEAD:automation/catalog-sync
+
+          compare="https://github.com/${GITHUB_REPOSITORY}/compare/main...automation/catalog-sync?expand=1"
+          {
+            echo "<!-- catalog-sync-report -->"
+            echo
+            echo "The official [Solid ecosystem page](https://www.solidjs.com/ecosystem/) no longer matches \`registry/catalog.yml\`."
+            echo "This workflow pushed the proposed update to [\`automation/catalog-sync\`](${compare})."
+            echo
+            echo "**Review required.** No change is merged automatically; the sync only proposes scope and registry entries."
+            echo "The branch was pushed with \`GITHUB_TOKEN\`, so open the PR to run CI."
+            echo
+            cat "$RUNNER_TEMP/catalog-report.md"
+          } > "$RUNNER_TEMP/issue.md"
+
+          number="$(gh issue list --state open --search 'Catalog sync in:title' --json number --jq '.[0].number // empty')"
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body-file "$RUNNER_TEMP/issue.md"
+            echo "::notice::Updated issue #${number}"
+          else
+            gh issue create \
+              --title "Catalog sync: official ecosystem page changed" \
+              --body-file "$RUNNER_TEMP/issue.md"
+          fi
