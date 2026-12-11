@@ -44,6 +44,7 @@ contents never hold a write token.
 | Path | Contents |
 |---|---|
 | `registry/packages/*.yml` | Human-curated scope, category, family, aliases, attestations |
+| `registry/catalog.yml` | One disposition per project on the official Solid ecosystem page; scope, not evidence |
 | `registry/categories.yml` | Public taxonomy |
 | `rules/status-policy.yml` | Versioned decision thresholds and staleness windows |
 | `rules/removed-apis.yml` | Curated replacement hints (detection is dynamic) |
@@ -88,6 +89,45 @@ with a version comment; Dependabot updates the pins weekly, `Workflow lint` runs
 actionlint on workflow changes, and `packages/cli/test/action-pins.test.ts`
 fails a tag pin. A tag is mutable, and these jobs run with repository
 credentials.
+
+## Coverage and scale
+
+The registry is no longer the only scope input. [`registry/catalog.yml`](../registry/catalog.yml)
+lists every project on the official Solid ecosystem page and gives each one a
+disposition: `tracked`, `candidate`, `superseded`, `out-of-scope` or
+`catalog-only`. Only `candidate` entries become registry files, and the two move
+together: `scripts/catalog.ts` reconciles the catalog with `registry/packages/`
+in both directions and runs in CI as `pnpm catalog:check`. Catalog-only projects
+never enter collect, the engine or the API, so they cannot acquire a status.
+
+The page is watched weekly by `Catalog sync`, which parses the server-rendered
+HTML with `jsdom` (no browser), diffs by URL and preserves every human decision.
+New projects are resolved by exact npm name or exact repository match; the
+updated catalog and any new registry files are pushed to a bot-owned
+`automation/catalog-sync` branch, and one issue links the report and compare
+view. The job cannot merge or promote, and it does not depend on the disabled
+Actions pull-request setting.
+
+```text
+official page (236 cards / 156 projects)
+        │ weekly
+        ▼
+   catalog sync ── diff ──► automation/catalog-sync + issue
+        │                              │
+        └── count / removal guard      └── human PR review ──► registry/catalog.yml
+```
+
+The 2026-12-11 catalogue has 156 projects: 10 tracked, 111 candidates, 27
+catalog-only, 7 out-of-scope and 1 superseded. Completing the candidates takes
+the registry from 14 to 125 packages. Three limits scale with that number and
+are measured in the [coverage plan](plans/2026-12-ecosystem-coverage.md):
+
+| Limit | Today | At 125 packages |
+|---|---|---|
+| Collect timeout | 30 minutes for 14 packages | Measure before changing; shard above 20 minutes |
+| API gzip budget | 16.4 KiB of 150 KiB for 14 records | About 136 KiB projected; re-base at 100 tracked |
+| Verify batch | 3 cells a night, 256 ceiling | 42 nights per pass; plan raises the batch to 20 |
+| Catalog sync | Weekly page fetch; 100-project floor, 20% removal guard | Same guards; a markup change fails the run instead of truncating scope |
 
 ## Public outputs
 

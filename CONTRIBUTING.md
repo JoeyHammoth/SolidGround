@@ -10,7 +10,7 @@ By participating you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 - **Correct a status.** Use the [“Correct a package status”](https://github.com/JoeyHammoth/SolidGround/issues/new?template=correct-status.yml) form. If you maintain the package, say so — maintainers get priority on their own entry.
 - **Attest for your package.** A maintainer can record a dated, evidence-backed claim for their own entry. [`docs/runbooks/maintainers.md`](docs/runbooks/maintainers.md) has the registry shape, the expiry rule and the reusable workflow that runs your tests against Solid 2.
-- **Add a package.** Use the [“Add a package”](https://github.com/JoeyHammoth/SolidGround/issues/new?template=add-package.yml) form or open a PR adding a file under `registry/packages/`.
+- **Add a package.** Use the [“Add a package”](https://github.com/JoeyHammoth/SolidGround/issues/new?template=add-package.yml) form or open a PR adding a file under `registry/packages/`. If the package is on the official Solid ecosystem page, flip its entry in `registry/catalog.yml` from `candidate` to `tracked` in the same PR; `pnpm catalog:check` enforces the pairing. The weekly `Catalog sync` may already have proposed the catalog row and registry file on `automation/catalog-sync`; review that proposal instead of duplicating it.
 - **Improve the rules.** Replacement hints live in `rules/removed-apis.yml`; scoring and staleness policy live in `rules/status-policy.yml`.
 - **Pick a blocker.** The [needs-help view](https://joeyhammoth.github.io/SolidGround/needs-help/) lists high-download packages with no Solid 2 support, highest impact first. Issues labelled [`good first issue`](https://github.com/JoeyHammoth/SolidGround/labels/good%20first%20issue) are scoped for newcomers.
 - **Question the methodology.** Open a discussion or an issue with the `methodology` label. Changes to how statuses are decided need an RFC-style issue and maintainer approval.
@@ -48,6 +48,8 @@ Useful commands:
 | `pnpm test` | Unit tests for the engine, collector and schema |
 | `pnpm typecheck` | Strict TypeScript across every package |
 | `pnpm validate registry fixtures` | Validate registry YAML and dataset JSON against the schemas |
+| `pnpm catalog:check` | Reconcile the 156-project coverage catalog with the tracked registry |
+| `pnpm catalog:sync -- --html <page>` | Compare a saved official page with the catalog; add `--write` to propose changes |
 | `pnpm dataset --out data` | Collect live npm evidence into `data/` |
 | `pnpm site:dev` | Run the dashboard locally |
 | `pnpm site:build` | Build the static site |
@@ -64,7 +66,7 @@ concurrency.
 1. **Open or comment on an issue first** for anything beyond a typo, so the approach can be agreed before code is written.
 2. Fork the repository and branch from `main`: `git checkout -b fix/short-description`.
 3. Keep changes focused. Add tests for engine or collector behaviour; update docs in the same PR.
-4. Run `pnpm typecheck && pnpm test && pnpm validate registry fixtures` locally. If you changed a workflow, also run `actionlint .github/workflows/*.yml`; the `Workflow lint` workflow runs it on every workflow change.
+4. Run `pnpm typecheck && pnpm test && pnpm validate registry fixtures && pnpm catalog:check` locally. If you changed a workflow, also run `actionlint .github/workflows/*.yml`; the `Workflow lint` workflow runs it on every workflow change.
 5. Open a PR using the template. Link the issue it closes.
 
 Commits use [Conventional Commits](https://www.conventionalcommits.org/)

@@ -14,9 +14,24 @@ what is planned.
 | **M5 Check my app + CLI** | Lockfile parsers, browser tool, CLI (`pnpm check:app`; publish waits on npm org + token in #127) | npm/pnpm/yarn lockfiles parse; blockers match the dataset | ✅ CLI and `/check/`: npm, pnpm and Yarn lockfiles |
 | **M6 Community + push model** | Attestation flow, reusable Action, needs-help view | 3 maintainers have attested or corrected entries | 🚧 needs-help live; reusable workflow self-tested; evidence hosts and reachability checked; 3 attestations outstanding |
 | **M7 Sustain** | Quarterly rules review, dependency hygiene, succession | Second maintainer onboarded; runbook exercised | ⬜ owner: #10 |
+| **M8 Full ecosystem coverage** | Catalogue every project on the official Solid ecosystem page; track every npm package in scope; scale collect, API and smoke; keep the catalog current | 156/156 dispositions; 125 tracked packages; budgets measured and re-based; all 156 visible on the site; weekly sync proposes changes for review | 🚧 catalog, plan and weekly sync ready; 0 of 111 candidates added |
 
-## Status snapshot (2026-12-07)
+## Status snapshot (2026-12-11)
 
+- **Ecosystem coverage.** The official Solid ecosystem page lists 156 projects.
+  [`registry/catalog.yml`](../registry/catalog.yml) now records a disposition
+  for every one: 10 tracked, 111 candidates, 27 catalog-only, 7 out-of-scope
+  and 1 superseded. Reaching 125 tracked packages is M8. The built API is
+  16.4 KiB gzip at 14 records (about 1.0 KiB per record), so the 150 KiB total
+  budget has roughly 14 KiB left at 125; the plan re-bases it at 100 tracked
+  packages. Nightly Verify plans 3 cells, so a full pass would take 42 nights;
+  the plan raises the batch to 20 and tests never-tested packages first.
+  `pnpm catalog:check` enforces the ledger in CI. A weekly `Catalog sync`
+  workflow now parses the rendered page (156 projects, 236 cards), resolves new
+  entries by exact name or repository match, and pushes a proposal to
+  `automation/catalog-sync` plus one issue. It never merges or promotes, and it
+  does not need the disabled Actions PR setting; see
+  [the automation research](research/2026-12-ecosystem-automation.md).
 - Published edition: 14 tracked packages — 9 `ready`, 1 `prerelease`, 4
   `blocked` — checked against Solid `2.0.5`; `@astrojs/solid-js` 8.0.0 moved to
   `ready` in the 2026-12-05 edition.
@@ -90,6 +105,10 @@ what is planned.
 
 ## Good next tasks
 
+- M8: start the pilot in [the coverage plan](plans/2026-12-ecosystem-coverage.md):
+  the 20 highest-download candidates, then measure collect and the API at 34
+  packages before adding the rest. When the workflow is enabled, review its
+  first proposal with [the catalog-sync runbook](runbooks/catalog-sync.md).
 - M6: the first three maintainer attestations or corrections, and outreach to
   the maintainers of the four blocked packages using the drafts in
   [`docs/outreach/2026-12-blocked-packages.md`](outreach/2026-12-blocked-packages.md);

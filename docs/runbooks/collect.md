@@ -20,8 +20,11 @@ Only `publish` can write, and only to `data`. `main` stays reviewable.
 
 ## What a run costs
 
-Fifteen packages, no download-statistics endpoint when `--no-downloads` is used,
-one tarball per package for the scan. A normal run is a few minutes.
+The registry's 14 packages today, no download-statistics endpoint when
+`--no-downloads` is used, one tarball per package for the scan. A normal run is
+a few minutes. [M8](../plans/2026-12-ecosystem-coverage.md) takes the registry to
+125 packages; measure the run before raising the 30-minute timeout or adding a
+shard.
 
 ## When it looks broken
 

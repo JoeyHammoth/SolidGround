@@ -10,8 +10,12 @@ rules below, it is a bug.
 > evidence?
 
 The scope is npm packages that depend or peer on `solid-js` or `@solidjs/*`.
-Discovery is not exhaustive. The site says how many packages are tracked, and
-anyone may request an addition.
+The coverage target is every project on the [official Solid ecosystem
+page](https://www.solidjs.com/ecosystem/): 156 at the 2026-12-11 snapshot. A
+project that publishes an npm package in scope becomes tracked; a tool, starter
+or site is catalogued with a reason and no status; a package with no declared
+Solid dependency is out of scope. Coverage is measured against that page, not
+against npm search. `pnpm catalog:check` enforces the ledger.
 
 ## 2. Statuses
 
@@ -183,9 +187,41 @@ Tiers:
 | **Tracked** | Meets the scope threshold and has been approved. |
 | **Candidate** | Discovered, not yet tracked. Shown as coverage only. |
 
+### Coverage catalog
+
+[`registry/catalog.yml`](../registry/catalog.yml) records one entry per project
+on the official page, with the page categories, the npm package behind it and
+one disposition. The catalog is scope, not evidence: no entry carries a status.
+
+| Disposition | Meaning |
+|---|---|
+| `tracked` | The project's package is in `registry/packages/`. |
+| `candidate` | An npm package in scope that is not tracked yet. Never auto-promoted. |
+| `superseded` | The page lists an old name; `replacement` is the current package. |
+| `out-of-scope` | A published package with no declared `solid-js` or `@solidjs/*` dependency. The reason names it. |
+| `catalog-only` | A tool, starter, site or umbrella project with no package to verify. The reason names why. |
+
+A tracked package and its catalog entry move together. Adding a package means
+adding its YAML file and flipping its disposition from `candidate` to `tracked`
+in the same pull request. `catalog:check` fails when the two disagree in either
+direction. Catalog-only and out-of-scope projects appear as links with a reason,
+never with a status, badge or percentage. Do not add a package whose latest
+version declares no Solid dependency; record it with a reason instead.
+
 Renames are recorded with `supersededBy` (for example `vite-plugin-solid` →
 `@solidjs/vite-plugin`). Families such as `@solid-primitives/*` roll up to a
 family view.
+
+The catalog is kept current by a weekly `Catalog sync` workflow. It parses the
+rendered page, preserves existing decisions, and proposes new entries on a bot
+branch with one issue. The page does not publish a compatibility verdict, so the
+sync never writes a status. New packages are proposed as `candidate`; when the
+proposal includes a registry file, the branch marks the row `tracked` so the
+catalog and registry reconcile, and merging the reviewed pull request is the
+promotion. Exact npm names and repository matches are trusted; ambiguous
+projects stay `catalog-only` with a reason for a human to resolve. Fewer than
+100 parsed projects, or a removal of more than 20% of the catalog, fails the
+sync instead of rewriting scope from a broken page.
 
 ## 8. Data sources
 
@@ -200,6 +236,7 @@ family view.
 | Solid migration docs | conditional GET, hashed | rules-drift review |
 | Solid export surface | local installs of Solid 1.x/2.x | dynamic removed-API detection |
 | Curated registry | YAML in this repository | scope, categories, attestations |
+| Solid ecosystem page | rendered page, fetched weekly by `catalog:sync` | the 156-project coverage catalog and new-project proposals |
 | Contributions | issue forms and PRs | human evidence |
 
 Every stored fact carries a provenance envelope: value, source, package version,

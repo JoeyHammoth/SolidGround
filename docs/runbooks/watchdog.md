@@ -35,6 +35,7 @@ plus a shell comparison.
    ```bash
    gh run list --workflow=sentinel.yml --limit 5
    gh run list --workflow=collect.yml --limit 5
+   gh run list --workflow=catalog-sync.yml --limit 5
    ```
 
    No runs at all for days usually means the schedule is disabled, not that it
@@ -54,6 +55,7 @@ plus a shell comparison.
    ```bash
    gh workflow enable sentinel.yml
    gh workflow enable collect.yml
+   gh workflow enable catalog-sync.yml
    ```
 
    `gh workflow list --all` shows disabled workflows; `gh workflow enable`
@@ -77,7 +79,10 @@ plus a shell comparison.
 
 The watchdog is itself a scheduled workflow, so the failure modes it reports
 also apply to it: if GitHub disables every schedule, or Actions are switched
-off, nobody opens the issue. That is why [issue
+off, nobody opens the issue. It also only reads the dataset: a stalled
+`Catalog sync` does not make `meta.json` stale, so check
+`gh run list --workflow=catalog-sync.yml` during the quarterly review even when
+the dataset is fresh. That is why [issue
 #11](https://github.com/JoeyHammoth/SolidGround/issues/11) tracks the 60-day
 experiment and the optional external dead-man's switch: an outside scheduler
 that dispatches `watchdog.yml` (or alerts directly) with a fine-grained token.

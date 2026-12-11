@@ -8,6 +8,18 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- A coverage catalog (`registry/catalog.yml`) records one disposition for each
+  of the 156 projects on the official Solid ecosystem page: 10 tracked, 111
+  candidates, 27 catalog-only, 7 out-of-scope and 1 superseded. `pnpm
+  catalog:check` reconciles the catalog with `registry/packages/` in both
+  directions and runs in CI. The phased rollout, including the API and smoke
+  budgets, is in `docs/plans/2026-12-ecosystem-coverage.md`.
+- A weekly `Catalog sync` workflow compares the official ecosystem page with
+  `registry/catalog.yml`, resolves new projects by exact npm name or repository
+  match, and pushes a reviewed proposal to `automation/catalog-sync` plus one
+  issue. It never merges or promotes, needs only `contents`/`issues` write, and
+  fails closed if the page parse drops below 100 projects or removes more than
+  20% of the catalog. See `docs/runbooks/catalog-sync.md`.
 - The deployed-API check is its own `Live API` workflow at 05:10 UTC instead of
   a job inside Verify. A stale recorded fixture, a broken endpoint or a blocked
   refresh no longer turns a green smoke matrix red; the API run keeps its own
