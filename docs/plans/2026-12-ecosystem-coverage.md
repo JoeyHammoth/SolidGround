@@ -244,13 +244,15 @@ for one pass; at 20 it is 7 nights.
 - Modify: `site/src/layouts/Base.astro` (navigation)
 - Test: `e2e/ecosystem.spec.ts`
 
-- [ ] Render the catalog grouped by page category. Each row shows the title, a
-  link, the disposition, and for tracked/candidate packages a link to the
-  package page. Catalog-only and out-of-scope rows say why in one sentence.
-- [ ] Never render a status chip, badge or compatibility percentage for a
+- [x] Render the catalog grouped by page category. Each row shows the title, a
+  link, the disposition, and for tracked packages a link to the package page.
+  Catalog-only and out-of-scope rows say why in one sentence. Candidates show
+  their npm name and that they are queued: the page cannot link a package page
+  that does not exist yet.
+- [x] Never render a status chip, badge or compatibility percentage for a
   catalog-only project.
-- [ ] Add the page to `lighthouserc.json` and the a11y/link checks.
-- [ ] Test: a catalog-only project renders its reason and no `.status` element.
+- [x] Add the page to `lighthouserc.json` and the a11y/link checks.
+- [x] Test: a catalog-only project renders its reason and no `.status` element.
 
 ### Task 13: Finish the docs and baselines
 

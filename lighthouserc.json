@@ -6,6 +6,7 @@
       "url": [
         "http://localhost/",
         "http://localhost/packages/",
+        "http://localhost/ecosystem/",
         "http://localhost/needs-help/",
         "http://localhost/check/",
         "http://localhost/health/",
@@ -17,7 +18,7 @@
     "assert": {
       "assertMatrix": [
         {
-          "matchingUrlPattern": "/(packages|needs-help|check|health|changes|methodology)/$",
+          "matchingUrlPattern": "/(packages|ecosystem|needs-help|check|health|changes|methodology)/$",
           "assertions": {
             "categories:performance": ["error", { "minScore": 0.95, "aggregationMethod": "optimistic" }],
             "categories:accessibility": ["error", { "minScore": 0.95, "aggregationMethod": "optimistic" }]
