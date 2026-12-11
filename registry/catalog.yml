@@ -1,0 +1,1191 @@
+version: 2026.12.1
+source: https://www.solidjs.com/ecosystem/
+retrievedAt: 2026-12-11
+projects: 156
+counts:
+  candidate: 111
+  catalog-only: 27
+  tracked: 10
+  out-of-scope: 7
+  superseded: 1
+entries:
+  - title: "@comvi/solid"
+    url: https://github.com/comvi-io/comvi-js/tree/main/packages/solid
+    pageCategories:
+      - Data
+      - UI
+    npm:
+      - "@comvi/solid"
+    disposition: candidate
+  - title: "@css-hooks/solid"
+    url: https://css-hooks.com/
+    pageCategories:
+      - Add Ons
+    npm:
+      - "@css-hooks/solid"
+    disposition: candidate
+  - title: "@gapu/formix"
+    url: https://github.com/pureliani/formix
+    pageCategories:
+      - Primitives
+      - Data
+      - UI
+    npm:
+      - "@gapu/formix"
+    disposition: candidate
+  - title: "@gapu/solid-query"
+    url: https://github.com/pureliani/solid-query
+    pageCategories:
+      - Primitives
+      - Data
+    npm:
+      - "@gapu/solid-query"
+    disposition: candidate
+  - title: "@gotipe/solid"
+    url: https://github.com/veniameen/gotipe/tree/main/packages/solid
+    pageCategories:
+      - Add Ons
+    npm:
+      - "@gotipe/solid"
+    disposition: candidate
+  - title: "@klass/solid"
+    url: https://github.com/flamrdevs/klass
+    pageCategories:
+      - Primitives
+      - UI
+    npm:
+      - "@klass/solid"
+    disposition: candidate
+  - title: "@motionone/solid"
+    url: https://github.com/solidjs-community/solid-motionone
+    pageCategories:
+      - UI
+    npm:
+      - "@motionone/solid"
+    disposition: candidate
+  - title: "@pdfslick/solid"
+    url: https://github.com/pdfslick/pdfslick
+    pageCategories:
+      - Starters
+      - Build Utilities
+    npm:
+      - "@pdfslick/solid"
+    disposition: candidate
+  - title: "@playwright/experimental-ct-solid"
+    url: https://github.com/microsoft/playwright
+    pageCategories:
+      - Testing
+    npm: []
+    disposition: catalog-only
+    reason: Playwright component-testing package; no solid-js dependency
+  - title: "@responsive-image/solid"
+    url: https://responsive-image.dev/
+    pageCategories:
+      - Primitives
+      - UI
+    npm:
+      - "@responsive-image/solid"
+    disposition: candidate
+  - title: "@rnwonder/solid-date-picker"
+    url: https://github.com/rnwonder/solid-date-picker
+    pageCategories:
+      - UI
+    npm:
+      - "@rnwonder/solid-date-picker"
+    disposition: candidate
+  - title: "@sect/solid-hiding-header"
+    url: https://github.com/sectsect/solid-hiding-header
+    pageCategories:
+      - UI
+    npm:
+      - "@sect/solid-hiding-header"
+    disposition: candidate
+  - title: "@stitchapi/solid"
+    url: https://github.com/rejifald/StitchAPI/tree/main/packages/solid
+    pageCategories:
+      - Data
+    npm:
+      - "@stitchapi/solid"
+    disposition: candidate
+  - title: "@tanstack/solid-query"
+    url: https://tanstack.com/query/v4/docs/adapters/solid-query
+    pageCategories:
+      - Data
+    npm:
+      - "@tanstack/solid-query"
+    disposition: tracked
+  - title: "@tanstack/solid-table"
+    url: https://tanstack.com/table/v8/docs/adapters/solid-table
+    pageCategories:
+      - UI
+    npm:
+      - "@tanstack/solid-table"
+    disposition: candidate
+  - title: "@tanstack/solid-virtual"
+    url: https://tanstack.com/virtual/v3/docs/adapters/solid-virtual
+    pageCategories:
+      - UI
+    npm:
+      - "@tanstack/solid-virtual"
+    disposition: tracked
+  - title: "@thednp/solid-color-picker"
+    url: https://github.com/thednp/solid-color-picker
+    pageCategories:
+      - UI
+      - Plugins
+    npm:
+      - "@thednp/solid-color-picker"
+    disposition: candidate
+  - title: "@tsparticles/solid"
+    url: https://github.com/tsparticles/solid
+    pageCategories:
+      - UI
+      - Add Ons
+    npm:
+      - "@tsparticles/solid"
+    disposition: candidate
+  - title: "@wundergraph/solid-query"
+    url: https://github.com/wundergraph/wundergraph/tree/main/packages/solid-query
+    pageCategories:
+      - Data
+    npm:
+      - "@wundergraph/solid-query"
+    disposition: candidate
+  - title: ag-grid-solid
+    url: https://ag-grid.com/react-data-grid/solidjs/
+    pageCategories:
+      - Data Visualization
+      - UI
+    npm:
+      - ag-grid-solid
+    disposition: candidate
+  - title: ark-ui
+    url: https://github.com/chakra-ui/ark
+    pageCategories:
+      - UI
+    npm:
+      - "@ark-ui/solid"
+    disposition: candidate
+  - title: babel-plugin-jsx-dom-expressions
+    url: https://github.com/ryansolid/dom-expressions/tree/main/packages/babel-plugin-jsx-dom-expressions
+    pageCategories:
+      - Starters
+      - Build Utilities
+    npm: []
+    disposition: catalog-only
+    reason: compiler plugin; no solid-js dependency
+  - title: babel-plugin-solid-labels
+    url: https://github.com/LXSMNSYC/babel-plugin-solid-labels
+    pageCategories:
+      - Plugins
+      - Build Utilities
+    npm:
+      - babel-plugin-solid-labels
+    disposition: candidate
+  - title: babel-plugin-solid-undestructure
+    url: https://github.com/orenelbaum/babel-plugin-solid-undestructure
+    pageCategories:
+      - Plugins
+      - Build Utilities
+    npm:
+      - babel-plugin-solid-undestructure
+    disposition: candidate
+  - title: bat
+    url: https://github.com/olgam4/bat
+    pageCategories:
+      - Build Utilities
+    npm: []
+    disposition: catalog-only
+    reason: no npm package with a solid-js dependency found
+  - title: better-captcha
+    url: https://github.com/LuggaPugga/better-captcha
+    pageCategories:
+      - Plugins
+    npm:
+      - "@better-captcha/solidjs"
+    disposition: candidate
+  - title: classy-solid
+    url: https://github.com/lume/classy-solid
+    pageCategories:
+      - Data
+      - Plugins
+    npm:
+      - classy-solid
+    disposition: candidate
+  - title: corvu
+    url: https://corvu.dev/
+    pageCategories:
+      - Primitives
+      - UI
+    npm: []
+    disposition: catalog-only
+    reason: umbrella project; its utilities are listed separately
+  - title: create-jd-app
+    url: https://github.com/OrJDev/create-jd-app
+    pageCategories:
+      - UI
+    npm: []
+    disposition: catalog-only
+    reason: starter/template, not a library
+  - title: create-solidbase-app
+    url: https://github.com/jehaad1/SolidBase
+    pageCategories:
+      - Starters
+      - Build Utilities
+    npm: []
+    disposition: catalog-only
+    reason: starter/template, not a library
+  - title: dom-expressions
+    url: https://github.com/ryansolid/dom-expressions
+    pageCategories:
+      - Build Utilities
+    npm: []
+    disposition: catalog-only
+    reason: compiler runtime package; no solid-js dependency
+  - title: echarts-solid
+    url: https://github.com/alxnddr/echarts-solid
+    pageCategories:
+      - Data Visualization
+    npm:
+      - echarts-solid
+    disposition: candidate
+  - title: effector-solid
+    url: https://github.com/effector/effector/tree/master/packages/effector-solid
+    pageCategories:
+      - Data
+      - Add Ons
+    npm:
+      - effector-solid
+    disposition: candidate
+  - title: emotion-solid
+    url: https://github.com/Acidic9/emotion-solid
+    pageCategories:
+      - UI
+      - Add Ons
+    npm:
+      - emotion-solid
+    disposition: candidate
+  - title: esbuild-plugin-solid
+    url: https://github.com/amoutonbrady/esbuild-plugin-solid
+    pageCategories:
+      - Build Utilities
+    npm:
+      - esbuild-plugin-solid
+    disposition: candidate
+  - title: eslint-plugin-solid
+    url: https://github.com/joshwilsonvu/eslint-plugin-solid
+    pageCategories:
+      - Plugins
+      - Build Utilities
+    npm:
+      - eslint-plugin-solid
+    disposition: out-of-scope
+    reason: lint plugin with no solid-js dependency
+  - title: ew-solid-ui
+    url: https://eveningwater.github.io/ew-solid-ui/#/
+    pageCategories:
+      - UI
+    npm:
+      - ew-solid-ui
+    disposition: candidate
+  - title: Felte
+    url: https://github.com/pablo-abc/felte
+    pageCategories:
+      - UI
+    npm:
+      - "@felte/solid"
+    disposition: candidate
+  - title: Flowbite SolidJS
+    url: https://flowbite.com/docs/getting-started/solid-js/
+    pageCategories:
+      - Data
+      - UI
+      - Plugins
+    npm:
+      - flowbite-solid
+    disposition: candidate
+  - title: Formisch
+    url: https://formisch.dev/solid/guides/introduction/
+    pageCategories:
+      - Primitives
+      - Data
+      - UI
+    npm:
+      - "@formisch/solid"
+    disposition: candidate
+  - title: jsx-lite
+    url: https://github.com/builderio/jsx-lite
+    pageCategories:
+      - Build Utilities
+    npm: []
+    disposition: catalog-only
+    reason: no npm package with a solid-js dependency found
+  - title: kobalte
+    url: https://kobalte.dev/
+    pageCategories:
+      - UI
+    npm:
+      - "@kobalte/core"
+    disposition: tracked
+  - title: lexical-solid
+    url: https://github.com/mosheduminer/lexical-solid
+    pageCategories:
+      - UI
+    npm:
+      - lexical-solid
+    disposition: candidate
+  - title: lit-dom-expressions
+    url: https://github.com/ryansolid/dom-expressions/tree/main/packages/lit-dom-expressions
+    pageCategories:
+      - Build Utilities
+    npm: []
+    disposition: catalog-only
+    reason: compiler package; no solid-js dependency
+  - title: LocateJS
+    url: https://www.locatorjs.com/install/solidjs
+    pageCategories:
+      - UI
+      - Plugins
+      - Add Ons
+    npm: []
+    disposition: catalog-only
+    reason: developer tool, not a library with a Solid dependency
+  - title: lucide-solid
+    url: https://lucide.dev/
+    pageCategories:
+      - Primitives
+      - Data
+      - UI
+    npm:
+      - lucide-solid
+    disposition: candidate
+  - title: LUME
+    url: https://github.com/lume/lume
+    pageCategories:
+      - UI
+      - Add Ons
+    npm: []
+    disposition: catalog-only
+    reason: no npm package with a solid-js dependency found
+  - title: Modular Forms
+    url: https://modularforms.dev/
+    pageCategories:
+      - Primitives
+      - Data
+      - UI
+    npm:
+      - "@modular-forms/solid"
+    disposition: candidate
+  - title: Orval Solid & SolidStart REST Codegen
+    url: https://orval.dev/guides/solid-start
+    pageCategories:
+      - Data
+    npm: []
+    disposition: catalog-only
+    reason: code-generation CLI, not a library with a Solid dependency
+  - title: "Papanasi: The Universal UI Library"
+    url: https://papanasi.js.org/
+    pageCategories:
+      - UI
+    npm:
+      - "@papanasi/solid"
+    disposition: out-of-scope
+    reason: latest version declares no solid-js dependency
+  - title: phosphor-solid
+    url: https://www.npmjs.com/package/phosphor-solid
+    pageCategories:
+      - UI
+      - Add Ons
+    npm:
+      - phosphor-solid
+    disposition: candidate
+  - title: piying-view
+    url: https://github.com/piying-org/piying-view
+    pageCategories:
+      - UI
+      - Plugins
+    npm:
+      - "@piying/view-solid"
+    disposition: candidate
+  - title: previewjs
+    url: https://github.com/fwouts/previewjs
+    pageCategories:
+      - UI
+      - Plugins
+    npm: []
+    disposition: catalog-only
+    reason: developer tool, not a library
+  - title: react-solid-state
+    url: https://github.com/solidjs/react-solid-state
+    pageCategories:
+      - Add Ons
+    npm:
+      - react-solid-state
+    disposition: candidate
+  - title: refo
+    url: https://github.com/kireerik/refo
+    pageCategories:
+      - Starters
+      - Build Utilities
+    npm: []
+    disposition: catalog-only
+    reason: starter/template, not a library
+  - title: Solid Bits
+    url: https://solid-bits.dev/
+    pageCategories:
+      - UI
+    npm: []
+    disposition: catalog-only
+    reason: no npm package found for this project
+  - title: Solid Devtools
+    url: https://github.com/solidjs/solid-start-devtools
+    pageCategories:
+      - Build Utilities
+    npm:
+      - solid-devtools
+    disposition: candidate
+  - title: solid-ai-chatbot
+    url: https://asyntai.com/documentation/integrations/solid/
+    pageCategories:
+      - UI
+      - Add Ons
+    npm:
+      - solid-ai-chatbot
+    disposition: candidate
+  - title: solid-algo-wallets
+    url: https://github.com/SilentRhetoric/solid-algo-wallets
+    pageCategories:
+      - Add Ons
+    npm:
+      - solid-algo-wallets
+    disposition: candidate
+  - title: solid-apexcharts
+    url: https://github.com/wobsoriano/solid-apexcharts
+    pageCategories:
+      - Data Visualization
+    npm:
+      - solid-apexcharts
+    disposition: candidate
+  - title: solid-apollo
+    url: https://github.com/merged-js/solid-apollo
+    pageCategories:
+      - Data
+      - Plugins
+    npm:
+      - solid-apollo
+    disposition: out-of-scope
+    reason: latest version declares no solid-js dependency
+  - title: solid-bootstrap
+    url: https://solid-libs.github.io/solid-bootstrap/#/
+    pageCategories:
+      - UI
+      - Plugins
+    npm:
+      - solid-bootstrap
+    disposition: candidate
+  - title: solid-cached-resource
+    url: https://github.com/yonathan06/solid-cached-resource
+    pageCategories:
+      - Data
+      - Plugins
+    npm:
+      - solid-cached-resource
+    disposition: out-of-scope
+    reason: latest version declares no solid-js dependency
+  - title: solid-chartjs
+    url: https://github.com/s0ftik3/solid-chartjs
+    pageCategories:
+      - Data Visualization
+    npm:
+      - solid-chartjs
+    disposition: candidate
+  - title: solid-code-input
+    url: https://github.com/srsholmes/solid-code-input
+    pageCategories:
+      - UI
+    npm:
+      - "@srsholmes/solid-code-input"
+    disposition: candidate
+  - title: solid-color
+    url: https://github.com/xbmlz/solid-color
+    pageCategories:
+      - UI
+      - Plugins
+    npm:
+      - solid-color
+    disposition: candidate
+  - title: solid-compose
+    url: https://github.com/mathieuprog/solid-compose
+    pageCategories:
+      - Primitives
+    npm:
+      - solid-compose
+    disposition: candidate
+  - title: solid-confetti-explosion
+    url: https://github.com/davedbase/solid-confetti-explosion
+    pageCategories:
+      - UI
+    npm:
+      - solid-confetti-explosion
+    disposition: candidate
+  - title: solid-custom-scrollbars
+    url: https://github.com/diragb/solid-custom-scrollbars
+    pageCategories:
+      - UI
+      - Add Ons
+    npm:
+      - solid-custom-scrollbars
+    disposition: candidate
+  - title: solid-dismiss
+    url: https://aquaductape.github.io/solid-dismiss/
+    pageCategories:
+      - UI
+      - Plugins
+    npm:
+      - solid-dismiss
+    disposition: candidate
+  - title: solid-dismissible
+    url: https://corvu.dev/docs/utilities/dismissible/
+    pageCategories:
+      - Primitives
+      - UI
+    npm:
+      - solid-dismissible
+    disposition: candidate
+  - title: solid-dnd
+    url: https://github.com/thisbeyond/solid-dnd
+    pageCategories:
+      - Primitives
+      - Add Ons
+    npm:
+      - "@thisbeyond/solid-dnd"
+    disposition: candidate
+  - title: solid-dnd-directive
+    url: https://github.com/isaacHagoel/solid-dnd-directive
+    pageCategories:
+      - UI
+      - Plugins
+    npm:
+      - solid-dnd-directive
+    disposition: candidate
+  - title: solid-dzone
+    url: https://github.com/Jcanotorr06/solid-dzone
+    pageCategories:
+      - Primitives
+      - UI
+    npm:
+      - solid-dzone
+    disposition: candidate
+  - title: solid-element
+    url: https://github.com/solidjs/solid/blob/main/packages/solid-element
+    pageCategories:
+      - Routers
+    npm:
+      - solid-element
+    disposition: superseded
+    replacement: "@solidjs/element"
+  - title: solid-feather-icon
+    url: https://github.com/jaoaustero/solid-feather-icon
+    pageCategories:
+      - Plugins
+      - Add Ons
+    npm:
+      - solid-feather-icon
+    disposition: candidate
+  - title: solid-firebase
+    url: https://github.com/wobsoriano/solid-firebase
+    pageCategories:
+      - Data
+    npm:
+      - solid-firebase
+    disposition: candidate
+  - title: solid-flow
+    url: https://github.com/miguelsalesvieira/solid-flow
+    pageCategories:
+      - UI
+    npm:
+      - solid-flow
+    disposition: candidate
+  - title: solid-focus-trap
+    url: https://corvu.dev/docs/utilities/focus-trap/
+    pageCategories:
+      - Primitives
+      - UI
+    npm:
+      - solid-focus-trap
+    disposition: candidate
+  - title: solid-fontawesome
+    url: https://github.com/gnomical/solid-fontawesome
+    pageCategories:
+      - UI
+    npm:
+      - solid-fontawesome
+    disposition: candidate
+  - title: solid-form-handler
+    url: https://github.com/webblocksapp/solid-form-handler
+    pageCategories:
+      - UI
+      - Plugins
+    npm:
+      - solid-form-handler
+    disposition: candidate
+  - title: solid-formlet
+    url: https://github.com/functorism/solid-formlet
+    pageCategories:
+      - Primitives
+      - UI
+    npm:
+      - solid-formlet
+    disposition: candidate
+  - title: solid-giphy
+    url: https://github.com/lxsmnsyc/solid-giphy
+    pageCategories:
+      - UI
+    npm:
+      - solid-giphy
+    disposition: candidate
+  - title: solid-hcaptcha
+    url: https://github.com/Vexcited/solid-hcaptcha
+    pageCategories:
+      - Plugins
+    npm:
+      - solid-hcaptcha
+    disposition: candidate
+  - title: solid-heroicons
+    url: https://github.com/amoutonbrady/solid-heroicons
+    pageCategories:
+      - UI
+      - Add Ons
+    npm:
+      - solid-heroicons
+    disposition: candidate
+  - title: solid-i18n
+    url: https://github.com/SanichKotikov/solid-i18n
+    pageCategories:
+      - UI
+      - Plugins
+    npm:
+      - solid-i18n
+    disposition: candidate
+  - title: solid-icons
+    url: https://github.com/x64Bits/solid-icons
+    pageCategories:
+      - UI
+      - Add Ons
+    npm:
+      - solid-icons
+    disposition: candidate
+  - title: solid-imask
+    url: https://github.com/uNmAnNeR/imaskjs/tree/master/packages/solid-imask
+    pageCategories:
+      - UI
+    npm:
+      - solid-imask
+    disposition: candidate
+  - title: solid-js-form
+    url: https://github.com/niliadu/solid-js-form
+    pageCategories:
+      - UI
+      - Plugins
+    npm:
+      - solid-js-form
+    disposition: candidate
+  - title: solid-jsx
+    url: https://github.com/high1/solid-jsx
+    pageCategories:
+      - Build Utilities
+    npm:
+      - solid-jsx
+    disposition: candidate
+  - title: solid-list
+    url: https://corvu.dev/docs/utilities/list/
+    pageCategories:
+      - Primitives
+      - UI
+    npm:
+      - solid-list
+    disposition: candidate
+  - title: solid-map-gl
+    url: https://github.com/GIShub4/solid-map-gl
+    pageCategories:
+      - UI
+      - Plugins
+    npm:
+      - solid-map-gl
+    disposition: candidate
+  - title: solid-maplibre
+    url: https://github.com/shishkin/solid-maplibre
+    pageCategories:
+      - UI
+    npm:
+      - solid-maplibre
+    disposition: candidate
+  - title: solid-markdown
+    url: https://github.com/andi23rosca/solid-markdown
+    pageCategories:
+      - UI
+      - Plugins
+    npm:
+      - solid-markdown
+    disposition: candidate
+  - title: solid-marked
+    url: https://github.com/LXSMNSYC/solid-marked
+    pageCategories:
+      - Build Utilities
+    npm:
+      - solid-marked
+    disposition: candidate
+  - title: solid-marquee
+    url: https://github.com/Jcanotorr06/solid-marquee
+    pageCategories:
+      - UI
+    npm:
+      - solid-marquee
+    disposition: candidate
+  - title: solid-mason
+    url: https://github.com/lxsmnsyc/solid-mason
+    pageCategories:
+      - UI
+    npm:
+      - solid-mason
+    disposition: candidate
+  - title: solid-mdx
+    url: https://www.npmjs.com/package/solid-mdx/v/0.0.6
+    pageCategories:
+      - Build Utilities
+    npm:
+      - solid-mdx
+    disposition: candidate
+  - title: solid-meta
+    url: https://github.com/solidjs/solid-meta
+    pageCategories:
+      - Plugins
+    npm:
+      - "@solidjs/meta"
+    disposition: tracked
+  - title: solid-monaco
+    url: https://github.com/alxnddr/solid-monaco
+    pageCategories:
+      - UI
+      - Plugins
+    npm:
+      - solid-monaco
+    disposition: candidate
+  - title: solid-multiselect
+    url: https://github.com/DigiChanges/solid-multiselect
+    pageCategories:
+      - UI
+    npm:
+      - "@digichanges/solid-multiselect"
+    disposition: candidate
+  - title: solid-notifications
+    url: https://solid-notifications.vercel.app/
+    pageCategories:
+      - UI
+    npm:
+      - solid-notifications
+    disposition: candidate
+  - title: solid-orbit
+    url: https://github.com/andgate/solid-orbit
+    pageCategories:
+      - Data
+      - Add Ons
+    npm:
+      - solid-orbit
+    disposition: candidate
+  - title: solid-playground
+    url: https://github.com/solidjs/solid-playground
+    pageCategories:
+      - Add Ons
+    npm: []
+    disposition: catalog-only
+    reason: web playground, not a package
+  - title: solid-popper
+    url: https://github.com/LXSMNSYC/solid-popper
+    pageCategories:
+      - UI
+      - Plugins
+    npm:
+      - solid-popper
+    disposition: candidate
+  - title: solid-presence
+    url: https://corvu.dev/docs/utilities/presence/
+    pageCategories:
+      - Primitives
+      - UI
+    npm:
+      - solid-presence
+    disposition: candidate
+  - title: solid-prevent-scroll
+    url: https://corvu.dev/docs/utilities/prevent-scroll/
+    pageCategories:
+      - Primitives
+      - UI
+    npm:
+      - solid-prevent-scroll
+    disposition: candidate
+  - title: solid-primitives
+    url: https://github.com/solidjs-community/solid-primitives
+    pageCategories:
+      - Primitives
+    npm: []
+    disposition: tracked
+    family: solid-primitives
+  - title: solid-refresh
+    url: https://github.com/solidjs/solid-refresh
+    pageCategories:
+      - Plugins
+    npm:
+      - solid-refresh
+    disposition: candidate
+  - title: solid-register
+    url: https://github.com/atk/solid-register
+    pageCategories:
+      - Testing
+    npm: []
+    disposition: catalog-only
+    reason: Node loader tool; no solid-js dependency
+  - title: solid-resizable-panels
+    url: https://github.com/elite174/solid-resizable-panels
+    pageCategories:
+      - UI
+    npm:
+      - solid-resizable-panels
+    disposition: candidate
+  - title: solid-route-progress
+    url: https://solid-route-progress.vercel.app/
+    pageCategories:
+      - UI
+      - Add Ons
+    npm:
+      - solid-route-progress
+    disposition: candidate
+  - title: solid-router
+    url: https://github.com/solidjs/solid-router
+    pageCategories:
+      - Routers
+    npm:
+      - "@solidjs/router"
+    disposition: tracked
+  - title: solid-select
+    url: https://github.com/thisbeyond/solid-select
+    pageCategories:
+      - UI
+    npm:
+      - "@thisbeyond/solid-select"
+    disposition: candidate
+  - title: solid-services
+    url: https://github.com/Exelord/solid-services
+    pageCategories:
+      - Data
+      - Plugins
+    npm:
+      - solid-services
+    disposition: candidate
+  - title: solid-simple-datepicker
+    url: https://github.com/elite174/solid-simple-datepicker
+    pageCategories:
+      - UI
+    npm:
+      - solid-simple-datepicker
+    disposition: candidate
+  - title: solid-simple-popover
+    url: https://github.com/elite174/solid-simple-popover
+    pageCategories:
+      - Primitives
+      - UI
+    npm:
+      - solid-simple-popover
+    disposition: candidate
+  - title: solid-slider
+    url: https://github.com/davedbase/solid-slider
+    pageCategories:
+      - UI
+    npm:
+      - solid-slider
+    disposition: candidate
+  - title: solid-social
+    url: https://github.com/high1/solid-social#readme
+    pageCategories:
+      - UI
+    npm:
+      - solid-social
+    disposition: candidate
+  - title: solid-spotify-embed
+    url: https://github.com/jessyhq/solid-spotify-embed
+    pageCategories:
+      - UI
+      - Plugins
+    npm:
+      - solid-spotify-embed
+    disposition: candidate
+  - title: solid-start
+    url: https://github.com/solidjs/solid-start
+    pageCategories:
+      - Add Ons
+    npm:
+      - "@solidjs/start"
+    disposition: tracked
+  - title: solid-start-auth-example
+    url: https://github.com/nextauthjs/solid-start-auth-example
+    pageCategories:
+      - Data
+    npm: []
+    disposition: catalog-only
+    reason: starter/template, not a library
+  - title: solid-start-trpc-turborepo
+    url: https://github.com/vanillacode314/solid-start-trpc-turborepo
+    pageCategories:
+      - Starters
+    npm: []
+    disposition: catalog-only
+    reason: starter/template, not a library
+  - title: solid-styled-components
+    url: https://github.com/solidjs/solid-styled-components
+    pageCategories:
+      - Add Ons
+    npm:
+      - solid-styled-components
+    disposition: candidate
+  - title: solid-styled-jsx
+    url: https://github.com/solidjs/solid-styled-jsx
+    pageCategories:
+      - Routers
+    npm:
+      - solid-styled-jsx
+    disposition: candidate
+  - title: solid-swr
+    url: https://github.com/Tronikelis/solid-swr
+    pageCategories:
+      - Primitives
+      - Data
+    npm:
+      - solid-swr
+    disposition: candidate
+  - title: solid-testing-library
+    url: https://github.com/solidjs/solid-testing-library
+    pageCategories:
+      - Testing
+    npm:
+      - "@solidjs/testing-library"
+    disposition: tracked
+  - title: solid-textarea-autosize
+    url: https://github.com/bigmistqke/solid-textarea-autosize
+    pageCategories:
+      - UI
+    npm:
+      - solid-textarea-autosize
+    disposition: candidate
+  - title: solid-theme-provider
+    url: https://github.com/gnomical/solid-theme-provider
+    pageCategories:
+      - UI
+    npm:
+      - solid-theme-provider
+    disposition: candidate
+  - title: solid-tiptap
+    url: https://github.com/LXSMNSYC/solid-tiptap
+    pageCategories:
+      - UI
+      - Plugins
+    npm:
+      - solid-tiptap
+    disposition: candidate
+  - title: solid-toast-notify
+    url: https://github.com/swise0/solid-toast-notify
+    pageCategories:
+      - UI
+      - Plugins
+    npm: []
+    disposition: catalog-only
+    reason: named project has no npm package
+  - title: solid-transition-group
+    url: https://github.com/solidjs/solid-transition-group
+    pageCategories:
+      - Add Ons
+    npm:
+      - solid-transition-group
+    disposition: candidate
+  - title: solid-transition-size
+    url: https://corvu.dev/docs/utilities/transition-size/
+    pageCategories:
+      - Primitives
+      - UI
+    npm:
+      - solid-transition-size
+    disposition: candidate
+  - title: solid-ts-webpack
+    url: https://github.com/ryansolid/solid-ts-webpack
+    pageCategories:
+      - Starters
+      - Build Utilities
+    npm: []
+    disposition: catalog-only
+    reason: starter/template, not a library
+  - title: solid-ui
+    url: https://github.com/pheggeseth/solid-ui
+    pageCategories:
+      - Data
+      - Plugins
+    npm:
+      - solid-ui
+    disposition: out-of-scope
+    reason: latest version declares no solid-js dependency
+  - title: solid-undo-redo
+    url: https://github.com/elite174/solid-undo-redo
+    pageCategories:
+      - Primitives
+    npm:
+      - solid-undo-redo
+    disposition: candidate
+  - title: solid-uppy
+    url: https://github.com/lxsmnsyc/solid-uppy
+    pageCategories:
+      - UI
+    npm:
+      - solid-uppy
+    disposition: candidate
+  - title: solid-validation
+    url: https://github.com/odama626/solid-validation
+    pageCategories:
+      - UI
+      - Plugins
+    npm: []
+    disposition: catalog-only
+    reason: named project has no npm package
+  - title: solid-virtual-container
+    url: https://github.com/minht11/solid-virtual-container
+    pageCategories:
+      - UI
+    npm:
+      - "@minht11/solid-virtual-container"
+    disposition: candidate
+  - title: solid-virtual-list
+    url: https://github.com/nchudleigh/solid-virtual-list
+    pageCategories:
+      - Data
+    npm: []
+    disposition: catalog-only
+    reason: named project has no npm package
+  - title: solid-wizard
+    url: https://github.com/DigiChanges/solid-wizard
+    pageCategories:
+      - UI
+    npm:
+      - "@digichanges/solid-wizard"
+    disposition: candidate
+  - title: solid-zustand
+    url: https://github.com/wobsoriano/solid-zustand/
+    pageCategories:
+      - Data
+    npm:
+      - solid-zustand
+    disposition: candidate
+  - title: solidjs-treeview-component
+    url: https://github.com/milahu/solidjs-treeview-component
+    pageCategories:
+      - Routers
+    npm: []
+    disposition: catalog-only
+    reason: no npm package with a solid-js dependency found
+  - title: solidjs/templates
+    url: https://github.com/solidjs/templates
+    pageCategories:
+      - Starters
+      - Build Utilities
+    npm: []
+    disposition: catalog-only
+    reason: starter/template, not a library
+  - title: solidstart-urql
+    url: https://github.com/urql-graphql/urql/tree/main/packages/solid-start-urql
+    pageCategories:
+      - Data
+    npm:
+      - "@urql/solid"
+    disposition: candidate
+  - title: SUID - Material UI
+    url: https://suid.dev/
+    pageCategories:
+      - UI
+      - Add Ons
+    npm:
+      - "@suid/material"
+    disposition: tracked
+  - title: swapy-solid
+    url: https://github.com/thedanchez/swapy-solid
+    pageCategories:
+      - UI
+    npm:
+      - swapy-solid
+    disposition: out-of-scope
+    reason: latest version declares no solid-js dependency
+  - title: Tawk.to Messenger
+    url: https://github.com/jaoaustero/solid-tawk-messenger
+    pageCategories:
+      - Plugins
+      - Add Ons
+    npm: []
+    disposition: catalog-only
+    reason: third-party widget; no solid-js dependency
+  - title: terracotta
+    url: https://github.com/lxsmnsyc/terracotta
+    pageCategories:
+      - UI
+    npm:
+      - terracotta
+    disposition: candidate
+  - title: tinymce-solid
+    url: https://github.com/thednp/tinymce-solid
+    pageCategories:
+      - UI
+    npm:
+      - tinymce-solid
+    disposition: candidate
+  - title: tiptap-solid
+    url: https://github.com/andi23rosca/tiptap-solid
+    pageCategories:
+      - UI
+      - Plugins
+    npm:
+      - tiptap-solid
+    disposition: candidate
+  - title: unplugin-icons
+    url: https://github.com/unplugin/unplugin-icons
+    pageCategories:
+      - UI
+      - Add Ons
+    npm:
+      - unplugin-icons
+    disposition: out-of-scope
+    reason: build plugin with no solid-js dependency
+  - title: uplot-solid
+    url: https://github.com/thedanchez/uplot-solid
+    pageCategories:
+      - Data Visualization
+    npm:
+      - uplot-solid
+    disposition: candidate
+  - title: vite-plugin-solid
+    url: https://github.com/solidjs/vite-plugin-solid
+    pageCategories:
+      - Plugins
+      - Build Utilities
+    npm:
+      - vite-plugin-solid
+    disposition: tracked
+  - title: vite-solid-svg
+    url: https://github.com/thednp/vite-solid-svg
+    pageCategories:
+      - Plugins
+    npm:
+      - vite-solid-svg
+    disposition: candidate
+  - title: vitesse-solid
+    url: https://github.com/xbmlz/vitesse-solid
+    pageCategories:
+      - UI
+      - Starters
+      - Build Utilities
+    npm: []
+    disposition: catalog-only
+    reason: starter/template, not a library
