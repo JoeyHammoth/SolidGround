@@ -1,0 +1,9 @@
+name: "@thisbeyond/solid-select"
+category: ui-components
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Select component for Solid.
+attestations: []

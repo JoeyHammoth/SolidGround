@@ -1,0 +1,9 @@
+name: "esbuild-plugin-solid"
+category: build-tools
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: esbuild plugin for compiling Solid JSX.
+attestations: []

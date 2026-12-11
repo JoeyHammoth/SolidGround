@@ -1,0 +1,9 @@
+name: "solid-mdx"
+category: build-tools
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: MDX loader for Solid.
+attestations: []

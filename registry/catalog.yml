@@ -3,9 +3,9 @@ source: https://www.solidjs.com/ecosystem/
 retrievedAt: 2026-12-11
 projects: 156
 counts:
-  candidate: 111
+  candidate: 91
   catalog-only: 27
-  tracked: 10
+  tracked: 30
   out-of-scope: 7
   superseded: 1
 entries:
@@ -70,7 +70,7 @@ entries:
       - Build Utilities
     npm:
       - "@pdfslick/solid"
-    disposition: candidate
+    disposition: tracked
   - title: "@playwright/experimental-ct-solid"
     url: https://github.com/microsoft/playwright
     pageCategories:
@@ -92,7 +92,7 @@ entries:
       - UI
     npm:
       - "@rnwonder/solid-date-picker"
-    disposition: candidate
+    disposition: tracked
   - title: "@sect/solid-hiding-header"
     url: https://github.com/sectsect/solid-hiding-header
     pageCategories:
@@ -165,7 +165,7 @@ entries:
       - UI
     npm:
       - "@ark-ui/solid"
-    disposition: candidate
+    disposition: tracked
   - title: babel-plugin-jsx-dom-expressions
     url: https://github.com/ryansolid/dom-expressions/tree/main/packages/babel-plugin-jsx-dom-expressions
     pageCategories:
@@ -271,7 +271,7 @@ entries:
       - Build Utilities
     npm:
       - esbuild-plugin-solid
-    disposition: candidate
+    disposition: tracked
   - title: eslint-plugin-solid
     url: https://github.com/joshwilsonvu/eslint-plugin-solid
     pageCategories:
@@ -465,7 +465,7 @@ entries:
       - Data Visualization
     npm:
       - solid-apexcharts
-    disposition: candidate
+    disposition: tracked
   - title: solid-apollo
     url: https://github.com/merged-js/solid-apollo
     pageCategories:
@@ -498,7 +498,7 @@ entries:
       - Data Visualization
     npm:
       - solid-chartjs
-    disposition: candidate
+    disposition: tracked
   - title: solid-code-input
     url: https://github.com/srsholmes/solid-code-input
     pageCategories:
@@ -513,7 +513,7 @@ entries:
       - Plugins
     npm:
       - solid-color
-    disposition: candidate
+    disposition: tracked
   - title: solid-compose
     url: https://github.com/mathieuprog/solid-compose
     pageCategories:
@@ -535,7 +535,7 @@ entries:
       - Add Ons
     npm:
       - solid-custom-scrollbars
-    disposition: candidate
+    disposition: tracked
   - title: solid-dismiss
     url: https://aquaductape.github.io/solid-dismiss/
     pageCategories:
@@ -559,7 +559,7 @@ entries:
       - Add Ons
     npm:
       - "@thisbeyond/solid-dnd"
-    disposition: candidate
+    disposition: tracked
   - title: solid-dnd-directive
     url: https://github.com/isaacHagoel/solid-dnd-directive
     pageCategories:
@@ -674,7 +674,7 @@ entries:
       - Add Ons
     npm:
       - solid-icons
-    disposition: candidate
+    disposition: tracked
   - title: solid-imask
     url: https://github.com/uNmAnNeR/imaskjs/tree/master/packages/solid-imask
     pageCategories:
@@ -696,7 +696,7 @@ entries:
       - Build Utilities
     npm:
       - solid-jsx
-    disposition: candidate
+    disposition: tracked
   - title: solid-list
     url: https://corvu.dev/docs/utilities/list/
     pageCategories:
@@ -727,7 +727,7 @@ entries:
       - Plugins
     npm:
       - solid-markdown
-    disposition: candidate
+    disposition: tracked
   - title: solid-marked
     url: https://github.com/LXSMNSYC/solid-marked
     pageCategories:
@@ -755,7 +755,7 @@ entries:
       - Build Utilities
     npm:
       - solid-mdx
-    disposition: candidate
+    disposition: tracked
   - title: solid-meta
     url: https://github.com/solidjs/solid-meta
     pageCategories:
@@ -837,7 +837,7 @@ entries:
       - Plugins
     npm:
       - solid-refresh
-    disposition: candidate
+    disposition: tracked
   - title: solid-register
     url: https://github.com/atk/solid-register
     pageCategories:
@@ -873,7 +873,7 @@ entries:
       - UI
     npm:
       - "@thisbeyond/solid-select"
-    disposition: candidate
+    disposition: tracked
   - title: solid-services
     url: https://github.com/Exelord/solid-services
     pageCategories:
@@ -946,7 +946,7 @@ entries:
       - Add Ons
     npm:
       - solid-styled-components
-    disposition: candidate
+    disposition: tracked
   - title: solid-styled-jsx
     url: https://github.com/solidjs/solid-styled-jsx
     pageCategories:
@@ -990,7 +990,7 @@ entries:
       - Plugins
     npm:
       - solid-tiptap
-    disposition: candidate
+    disposition: tracked
   - title: solid-toast-notify
     url: https://github.com/swise0/solid-toast-notify
     pageCategories:
@@ -1005,7 +1005,7 @@ entries:
       - Add Ons
     npm:
       - solid-transition-group
-    disposition: candidate
+    disposition: tracked
   - title: solid-transition-size
     url: https://corvu.dev/docs/utilities/transition-size/
     pageCategories:
@@ -1080,7 +1080,7 @@ entries:
       - Data
     npm:
       - solid-zustand
-    disposition: candidate
+    disposition: tracked
   - title: solidjs-treeview-component
     url: https://github.com/milahu/solidjs-treeview-component
     pageCategories:
@@ -1133,7 +1133,7 @@ entries:
       - UI
     npm:
       - terracotta
-    disposition: candidate
+    disposition: tracked
   - title: tinymce-solid
     url: https://github.com/thednp/tinymce-solid
     pageCategories:

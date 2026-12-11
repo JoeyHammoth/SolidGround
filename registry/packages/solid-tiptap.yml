@@ -1,0 +1,9 @@
+name: "solid-tiptap"
+category: ui-components
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Tiptap editor bindings for Solid.
+attestations: []
