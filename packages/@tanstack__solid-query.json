@@ -175,14 +175,14 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-10T18:14:50.367Z",
+  "checkedAt": "2026-12-11T19:37:13.696Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 601369,
+  "downloadsWeekly": 596681,
   "links": {
     "npm": "https://www.npmjs.com/package/@tanstack/solid-query",
     "repository": "https://github.com/TanStack/query",
