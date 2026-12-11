@@ -1,5 +1,16 @@
 export * from "./types.js";
 export {
+  CATALOG_SOURCE,
+  DISPOSITIONS,
+  UNLISTED,
+  catalogCounts,
+  catalogProblems,
+  type CatalogDisposition,
+  type CatalogEntry,
+  type CoverageCatalog,
+  type RegistryPackage,
+} from "./catalog.js";
+export {
   EVIDENCE_HOSTS,
   attestationEvidenceUrls,
   checkEvidenceUrls,
