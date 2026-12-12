@@ -63,12 +63,33 @@ Useful flags:
 | Symptom | Likely cause | Action |
 |---|---|---|
 | `parsed N projects, expected at least 100` | Page markup changed or the fetch returned an error page | Inspect the HTML; update the parser and its fixture; do not lower the guard |
-| Fetch returns 403 or a challenge | Cloudflare refused the runner's egress | Run the workflow from a network that can read the page, or save the page and use `--html`; do not silently switch to the upstream `utilities.ts`, which has 228 entries including 72 hidden as unmaintained |
+| Fetch returns 403 or a challenge | Cloudflare refused the client, not the network | The script already retries with browser headers and then with `curl`. If all three fail, save the page and use `--html`; do not silently switch to the upstream `utilities.ts`, which has 228 entries including 72 hidden as unmaintained |
 | `would remove N of 156 projects` | Real page reorganisation or a broken parse | Check the page; rerun with `--allow-large-change` only if the removals are real |
 | `npm search failed` in the report | npm search rate limit or outage | Exact-name matches still resolve; check the unresolved rows manually |
 | Workflow cannot push | `contents: write` missing or branch protection | Restore the job permission; the branch is bot-owned |
 | Workflow cannot open the issue | `issues: write` missing or issues disabled | Restore the permission; the report artifact is still uploaded |
 | Issue is stale after a green run | The page matches the catalog but the old proposal was not merged | Close the issue and delete the automation branch, or merge the proposal |
+
+## Why the fetch falls back to curl
+
+The first real run of this workflow failed with `403` even though the page was
+reachable. A probe from the same runner showed the split plainly: `curl` was
+served the page (200) with the sync's own user agent, at the same moment that
+Node's `fetch` was refused (403) for every header set tried — plain, browser
+user agent, and browser headers including `accept-language` and
+`upgrade-insecure-requests`. That is a TLS-fingerprint block, so no header
+change can fix it; the request has to come from a different client.
+
+`fetchHtml` therefore tries `fetch` with the bot user agent, retries once with
+browser headers, then runs `curl` with the same browser headers. Any other
+status is not retried. A run where all three are refused still fails: a blocked
+page must never be read as "no change".
+
+If the fallback stops working, check it before touching the parser:
+
+```bash
+curl -sS -o /dev/null -w '%{http_code}\n' -A 'Mozilla/5.0' https://www.solidjs.com/ecosystem/
+```
 
 ## Turning on PR creation later
 
