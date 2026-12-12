@@ -1,0 +1,9 @@
+name: "solid-swr"
+category: data-fetching
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: SWR-style data fetching.
+attestations: []

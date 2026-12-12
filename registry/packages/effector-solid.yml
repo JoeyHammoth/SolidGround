@@ -1,0 +1,9 @@
+name: "effector-solid"
+category: state
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Effector store bindings.
+attestations: []

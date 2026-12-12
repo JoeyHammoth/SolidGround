@@ -1,0 +1,9 @@
+name: "@wundergraph/solid-query"
+category: data-fetching
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Query bindings for WunderGraph APIs.
+attestations: []

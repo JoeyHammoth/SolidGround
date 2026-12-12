@@ -1,0 +1,9 @@
+name: "@formisch/solid"
+category: forms
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Schema-validated form library.
+attestations: []

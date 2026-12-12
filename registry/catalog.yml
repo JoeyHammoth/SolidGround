@@ -3,8 +3,8 @@ source: https://www.solidjs.com/ecosystem/
 retrievedAt: 2026-12-11
 projects: 156
 counts:
-  tracked: 85
-  candidate: 35
+  tracked: 105
+  candidate: 15
   superseded: 1
   out-of-scope: 7
   catalog-only: 28
@@ -32,7 +32,7 @@ entries:
       - UI
     npm:
       - "@gapu/formix"
-    disposition: candidate
+    disposition: tracked
   - title: "@gapu/solid-query"
     url: https://github.com/pureliani/solid-query
     pageCategories:
@@ -40,7 +40,7 @@ entries:
       - Data
     npm:
       - "@gapu/solid-query"
-    disposition: candidate
+    disposition: tracked
   - title: "@gotipe/solid"
     url: https://github.com/veniameen/gotipe/tree/main/packages/solid
     pageCategories:
@@ -106,7 +106,7 @@ entries:
       - Data
     npm:
       - "@stitchapi/solid"
-    disposition: candidate
+    disposition: tracked
   - title: "@tanstack/solid-query"
     url: https://tanstack.com/query/v4/docs/adapters/solid-query
     pageCategories:
@@ -150,7 +150,7 @@ entries:
       - Data
     npm:
       - "@wundergraph/solid-query"
-    disposition: candidate
+    disposition: tracked
   - title: ag-grid-solid
     url: https://ag-grid.com/react-data-grid/solidjs/
     pageCategories:
@@ -256,7 +256,7 @@ entries:
       - Add Ons
     npm:
       - effector-solid
-    disposition: candidate
+    disposition: tracked
   - title: emotion-solid
     url: https://github.com/Acidic9/emotion-solid
     pageCategories:
@@ -294,7 +294,7 @@ entries:
       - UI
     npm:
       - "@felte/solid"
-    disposition: candidate
+    disposition: tracked
   - title: Flowbite SolidJS
     url: https://flowbite.com/docs/getting-started/solid-js/
     pageCategories:
@@ -313,7 +313,7 @@ entries:
       - UI
     npm:
       - "@formisch/solid"
-    disposition: candidate
+    disposition: tracked
   - title: jsx-lite
     url: https://github.com/builderio/jsx-lite
     pageCategories:
@@ -376,7 +376,7 @@ entries:
       - UI
     npm:
       - "@modular-forms/solid"
-    disposition: candidate
+    disposition: tracked
   - title: Orval Solid & SolidStart REST Codegen
     url: https://orval.dev/guides/solid-start
     pageCategories:
@@ -506,7 +506,7 @@ entries:
       - UI
     npm:
       - "@srsholmes/solid-code-input"
-    disposition: candidate
+    disposition: tracked
   - title: solid-color
     url: https://github.com/xbmlz/solid-color
     pageCategories:
@@ -521,7 +521,7 @@ entries:
       - Primitives
     npm:
       - solid-compose
-    disposition: candidate
+    disposition: tracked
   - title: solid-confetti-explosion
     url: https://github.com/davedbase/solid-confetti-explosion
     pageCategories:
@@ -544,7 +544,7 @@ entries:
       - Plugins
     npm:
       - solid-dismiss
-    disposition: candidate
+    disposition: tracked
   - title: solid-dismissible
     url: https://corvu.dev/docs/utilities/dismissible/
     pageCategories:
@@ -614,7 +614,7 @@ entries:
       - UI
     npm:
       - solid-focus-trap
-    disposition: candidate
+    disposition: tracked
   - title: solid-fontawesome
     url: https://github.com/gnomical/solid-fontawesome
     pageCategories:
@@ -705,7 +705,7 @@ entries:
       - UI
     npm:
       - solid-list
-    disposition: candidate
+    disposition: tracked
   - title: solid-map-gl
     url: https://github.com/GIShub4/solid-map-gl
     pageCategories:
@@ -793,7 +793,7 @@ entries:
       - Add Ons
     npm:
       - solid-orbit
-    disposition: candidate
+    disposition: tracked
   - title: solid-playground
     url: https://github.com/solidjs/solid-playground
     pageCategories:
@@ -816,7 +816,7 @@ entries:
       - UI
     npm:
       - solid-presence
-    disposition: candidate
+    disposition: tracked
   - title: solid-prevent-scroll
     url: https://corvu.dev/docs/utilities/prevent-scroll/
     pageCategories:
@@ -824,7 +824,7 @@ entries:
       - UI
     npm:
       - solid-prevent-scroll
-    disposition: candidate
+    disposition: tracked
   - title: solid-primitives
     url: https://github.com/solidjs-community/solid-primitives
     pageCategories:
@@ -962,7 +962,7 @@ entries:
       - Data
     npm:
       - solid-swr
-    disposition: candidate
+    disposition: tracked
   - title: solid-testing-library
     url: https://github.com/solidjs/solid-testing-library
     pageCategories:
@@ -1014,7 +1014,7 @@ entries:
       - UI
     npm:
       - solid-transition-size
-    disposition: candidate
+    disposition: tracked
   - title: solid-ts-webpack
     url: https://github.com/ryansolid/solid-ts-webpack
     pageCategories:
@@ -1038,7 +1038,7 @@ entries:
       - Primitives
     npm:
       - solid-undo-redo
-    disposition: candidate
+    disposition: tracked
   - title: solid-uppy
     url: https://github.com/lxsmnsyc/solid-uppy
     pageCategories:
@@ -1102,8 +1102,8 @@ entries:
     pageCategories:
       - Data
     npm:
-      - "@urql/solid"
-    disposition: candidate
+      - "@urql/solid-start"
+    disposition: tracked
   - title: SUID - Material UI
     url: https://suid.dev/
     pageCategories:

@@ -1,0 +1,9 @@
+name: "@stitchapi/solid"
+category: data-fetching
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Fetch bindings for the Stitch API.
+attestations: []
