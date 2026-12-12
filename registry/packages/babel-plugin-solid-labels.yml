@@ -1,0 +1,9 @@
+name: "babel-plugin-solid-labels"
+category: build-tools
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Adds JSX labels so Solid components keep their names.
+attestations: []

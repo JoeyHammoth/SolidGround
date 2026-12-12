@@ -1,0 +1,9 @@
+name: "vite-solid-svg"
+category: build-tools
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Imports SVGs as Solid components.
+attestations: []

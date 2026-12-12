@@ -1,0 +1,9 @@
+name: "babel-plugin-solid-undestructure"
+category: build-tools
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Keeps destructured props reactive at build time.
+attestations: []
