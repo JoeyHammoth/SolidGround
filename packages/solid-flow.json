@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "name": "solid-flow",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/miguelsalesvieira/solid-flow",
+  "lines": [
+    {
+      "version": "1.0.4",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2022-10-02T15:04:32.009Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-09-30T12:37:43.517Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-09-30T12:23:54.367Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": null,
+  "links": {
+    "npm": "https://www.npmjs.com/package/solid-flow",
+    "repository": "https://github.com/miguelsalesvieira/solid-flow",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "unmaintained",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "No release has been published for 50 months."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}

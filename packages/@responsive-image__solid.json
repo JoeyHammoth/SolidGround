@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "name": "@responsive-image/solid",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/simonihmig/responsive-image",
+  "lines": [
+    {
+      "version": "2.1.1",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0 || ^2.0.0-rc.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": false,
+      "publishedAt": "2026-11-22T11:43:06.510Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.1.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0 || ^2.0.0-rc.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-10-26T21:13:20.309Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.5",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-04-06T17:02:40.886Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.4",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2025-11-06T21:06:11.430Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2025-10-07T21:36:51.665Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2025-09-15T18:24:18.779Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2025-08-24T22:11:16.070Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2025-06-06T17:11:55.234Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.1.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2025-03-18T19:29:48.572Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.1.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2025-02-13T17:32:10.710Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 110,
+  "links": {
+    "npm": "https://www.npmjs.com/package/@responsive-image/solid",
+    "repository": "https://github.com/simonihmig/responsive-image",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "ready",
+  "confidence": [
+    "D"
+  ],
+  "verified": false,
+  "reasons": [
+    "Stable release 2.1.0 admits Solid 2 (`^1.6.0 || ^2.0.0-rc.0`).",
+    "The published code has not been statically scanned yet."
+  ],
+  "recommendedVersion": "2.1.1",
+  "solid2Version": "2.1.1",
+  "solid2Tag": "latest"
+}

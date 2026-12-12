@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "name": "solid-textarea-autosize",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/bigmistqke/solid-textarea-autosize",
+  "lines": [
+    {
+      "version": "0.0.5",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": false,
+      "publishedAt": "2023-01-14T15:52:53.712Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.4",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-01-09T21:51:03.369Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-01-09T17:57:19.627Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-01-09T16:56:50.387Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-01-08T23:40:15.115Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-01-08T22:53:11.124Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": null,
+  "links": {
+    "npm": "https://www.npmjs.com/package/solid-textarea-autosize",
+    "repository": "https://github.com/bigmistqke/solid-textarea-autosize",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "ready",
+  "confidence": [
+    "D"
+  ],
+  "verified": false,
+  "reasons": [
+    "Stable release 0.0.4 admits Solid 2 (`>=1.0.0`).",
+    "The published code has not been statically scanned yet."
+  ],
+  "recommendedVersion": "0.0.5",
+  "solid2Version": "0.0.5",
+  "solid2Tag": "latest"
+}

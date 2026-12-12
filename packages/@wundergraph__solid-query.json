@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "name": "@wundergraph/solid-query",
+  "family": null,
+  "category": "data-fetching",
+  "repository": "https://github.com/wundergraph/wundergraph",
+  "lines": [
+    {
+      "version": "0.5.33",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2024-05-15T10:33:34.208Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.32",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-04-19T11:24:48.826Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.31",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-03-08T09:28:50.562Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.30",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-02-28T21:26:40.863Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.29",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-01-12T18:06:11.572Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.28",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-01-05T18:03:56.055Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.27",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-12-13T09:47:23.944Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.26",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-12-07T16:02:03.749Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.25",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-12-01T13:28:47.217Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.24",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-11-24T10:39:09.082Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": null,
+  "links": {
+    "npm": "https://www.npmjs.com/package/@wundergraph/solid-query",
+    "repository": "https://github.com/wundergraph/wundergraph",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "unmaintained",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "No release has been published for 30 months."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}

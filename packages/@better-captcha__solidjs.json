@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "name": "@better-captcha/solidjs",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/LuggaPugga/better-captcha",
+  "lines": [
+    {
+      "version": "0.8.0",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2026-08-14T14:47:20.029Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.7.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-03-30T18:49:16.744Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.6.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-03-18T21:26:23.732Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.6",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-02-22T14:11:54.215Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.5",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-02-22T13:23:01.156Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.4",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-01-15T22:53:58.152Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-01-07T08:23:33.351Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-01-05T17:56:19.486Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-01-05T17:51:25.881Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2025-12-26T10:38:51.013Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 24,
+  "links": {
+    "npm": "https://www.npmjs.com/package/@better-captcha/solidjs",
+    "repository": "https://github.com/LuggaPugga/better-captcha",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "blocked",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "The newest stable release 0.8.0 declares `^1.5.0` and does not admit Solid 2.",
+    "Published code in 0.8.0 imports APIs that Solid 2 removed (see static findings)."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}

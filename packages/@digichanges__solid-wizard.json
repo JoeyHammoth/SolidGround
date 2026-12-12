@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "name": "@digichanges/solid-wizard",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/DigiChanges/solid-wizard",
+  "lines": [
+    {
+      "version": "2.0.1",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.10",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-09-18T13:12:55.964Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.10",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-09-06T19:43:16.237Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.1.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.10",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-08-08T19:44:08.401Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.1.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.10",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-08-08T15:18:36.052Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.1.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.10",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-08-08T14:23:51.998Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.1.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.10",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-08-07T19:19:22.841Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.10",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-06T19:08:04.553Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.10",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-06T18:50:49.730Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": false,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 22,
+  "links": {
+    "npm": "https://www.npmjs.com/package/@digichanges/solid-wizard",
+    "repository": "https://github.com/DigiChanges/solid-wizard",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "unmaintained",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "No release has been published for 38 months."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}

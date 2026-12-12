@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "name": "@srsholmes/solid-code-input",
+  "family": null,
+  "category": "forms",
+  "repository": "https://github.com/srsholmes/solid-code-input",
+  "lines": [
+    {
+      "version": "0.0.18",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.10",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2023-03-07T17:00:56.089Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.17",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.10",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-02T23:24:40.438Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.16",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.10",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-02T22:15:32.609Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.15",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.10",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-02T12:03:20.708Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.14",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.10",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-02T11:26:36.144Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.13",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.10",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-01T10:33:30.174Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.12",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.10",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-01T00:14:15.711Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.11",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.10",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-02-28T23:31:44.503Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.10",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-02-28T23:29:49.868Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 270,
+  "links": {
+    "npm": "https://www.npmjs.com/package/@srsholmes/solid-code-input",
+    "repository": "https://github.com/srsholmes/solid-code-input",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "unmaintained",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "No release has been published for 45 months."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}

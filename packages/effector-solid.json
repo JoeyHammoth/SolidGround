@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "name": "effector-solid",
+  "family": null,
+  "category": "state",
+  "repository": "https://github.com/effector/effector",
+  "lines": [
+    {
+      "version": "0.23.0",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= 1.3.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": false,
+      "publishedAt": "2023-11-28T13:03:15.463Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.23.0-rc.6",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "rc",
+      "solidRange": ">= 1.3.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-11-22T08:55:45.735Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.23.0-rc.5",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "rc",
+      "solidRange": ">= 1.3.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-11-18T08:46:55.294Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.23.0-rc.4",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "rc",
+      "solidRange": ">= 1.3.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-10-18T06:34:33.157Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.23.0-rc.3",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "rc",
+      "solidRange": ">= 1.3.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-10-10T14:48:10.039Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.23.0-rc.2",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "rc",
+      "solidRange": ">= 1.3.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-10-10T04:25:57.856Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.23.0-rc.1",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "rc",
+      "solidRange": ">= 1.3.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-10-04T14:16:13.844Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.22.7",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= 1.3.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2022-12-17T13:55:13.587Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.22.6",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= 1.3.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2022-09-16T06:05:27.406Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.22.5",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= 1.3.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2022-09-16T05:53:02.894Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": null,
+  "links": {
+    "npm": "https://www.npmjs.com/package/effector-solid",
+    "repository": "https://github.com/effector/effector",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "ready",
+  "confidence": [
+    "D"
+  ],
+  "verified": false,
+  "reasons": [
+    "Stable release 0.22.7 admits Solid 2 (`>= 1.3.0`).",
+    "The published code has not been statically scanned yet."
+  ],
+  "recommendedVersion": "0.23.0",
+  "solid2Version": "0.23.0",
+  "solid2Tag": "latest"
+}

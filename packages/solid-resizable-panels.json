@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "name": "solid-resizable-panels",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/elite174/solid-panels",
+  "lines": [
+    {
+      "version": "0.5.4",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2024-04-03T03:14:24.684Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "1.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-03-29T09:47:32.729Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-03-20T13:48:58.456Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-03-20T10:57:18.414Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.1-beta.0",
+      "tag": "beta",
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-03-20T10:56:08.700Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-03-17T13:46:37.221Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.4.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-03-04T01:23:38.842Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.4.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-04-18T12:11:44.335Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.4.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-04-06T09:50:25.469Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.3.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-04-05T08:27:18.062Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": null,
+  "links": {
+    "npm": "https://www.npmjs.com/package/solid-resizable-panels",
+    "repository": "https://github.com/elite174/solid-panels",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "unmaintained",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "No release has been published for 32 months."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}

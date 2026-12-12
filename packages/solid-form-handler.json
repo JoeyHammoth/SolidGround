@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "name": "solid-form-handler",
+  "family": null,
+  "category": "forms",
+  "repository": "https://github.com/webblocksapp/solid-form-handler",
+  "lines": [
+    {
+      "version": "1.2.3",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2024-03-26T04:03:35.105Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-02-21T18:15:34.946Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-10-23T17:33:22.379Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-05-01T18:01:53.706Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.0-alpha.6",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "alpha",
+      "solidRange": "^1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-04-29T06:16:31.120Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.0-alpha.5",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "alpha",
+      "solidRange": "^1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-04-16T03:48:39.752Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.0-alpha.4",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "alpha",
+      "solidRange": "^1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-19T19:50:39.051Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.0-alpha.3",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "alpha",
+      "solidRange": "^1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-18T20:21:10.171Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.0-alpha.2",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "alpha",
+      "solidRange": "^1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-17T23:34:00.047Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.0-alpha.1",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "alpha",
+      "solidRange": "^1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-15T20:13:26.558Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": null,
+  "links": {
+    "npm": "https://www.npmjs.com/package/solid-form-handler",
+    "repository": "https://github.com/webblocksapp/solid-form-handler",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "unmaintained",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "No release has been published for 32 months."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}

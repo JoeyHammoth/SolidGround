@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "name": "solid-fontawesome",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/gnomical/solid-fontawesome",
+  "lines": [
+    {
+      "version": "0.3.0",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2026-03-13T20:00:54.751Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.11",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-03-07T16:00:57.813Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.11",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-03-07T04:23:37.145Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.1.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.11",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-03-07T00:28:08.684Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.1.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.2",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-01-28T03:00:10.726Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": null,
+  "links": {
+    "npm": "https://www.npmjs.com/package/solid-fontawesome",
+    "repository": "https://github.com/gnomical/solid-fontawesome",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "blocked",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "The newest stable release 0.3.0 declares `^1.9.0` and does not admit Solid 2.",
+    "Published code in 0.3.0 imports APIs that Solid 2 removed (see static findings)."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}

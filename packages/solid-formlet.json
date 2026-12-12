@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "name": "solid-formlet",
+  "family": null,
+  "category": "forms",
+  "repository": "https://github.com/functorism/solid-formlet",
+  "lines": [
+    {
+      "version": "0.5.6",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": false,
+      "publishedAt": "2023-07-12T14:02:38.796Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.5",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-07-12T13:59:45.537Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.4",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2022-10-13T13:38:57.530Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": null,
+  "links": {
+    "npm": "https://www.npmjs.com/package/solid-formlet",
+    "repository": "https://github.com/functorism/solid-formlet",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "ready",
+  "confidence": [
+    "D"
+  ],
+  "verified": false,
+  "reasons": [
+    "Stable release 0.5.5 admits Solid 2 (`>=1.0.0`).",
+    "The published code has not been statically scanned yet."
+  ],
+  "recommendedVersion": "0.5.6",
+  "solid2Version": "0.5.6",
+  "solid2Tag": "latest"
+}

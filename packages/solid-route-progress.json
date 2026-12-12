@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "name": "solid-route-progress",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/kecan0406/solid-route-progress",
+  "lines": [
+    {
+      "version": "2.0.0",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": true,
+      "publishedAt": "2026-11-20T17:24:42.359Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.1.2",
+      "tag": "latest-1",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-10T00:17:01.609Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.1.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-11-22T07:05:04.051Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.1.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-09-25T19:12:11.441Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.6",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-09-25T16:51:58.331Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.5",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-09-25T13:19:44.680Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.4",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-09-24T01:39:34.672Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-09-24T00:48:34.941Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-09-23T23:13:29.980Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-09-21T07:59:58.514Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": null,
+  "links": {
+    "npm": "https://www.npmjs.com/package/solid-route-progress",
+    "repository": "https://github.com/kecan0406/solid-route-progress",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "ready",
+  "confidence": [
+    "D",
+    "S"
+  ],
+  "verified": false,
+  "reasons": [
+    "Stable release 2.0.0 admits Solid 2 (`^2.0.0`).",
+    "Static scan of the published code found no removed Solid 1 APIs."
+  ],
+  "recommendedVersion": "2.0.0",
+  "solid2Version": "2.0.0",
+  "solid2Tag": "latest"
+}

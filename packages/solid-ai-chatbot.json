@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "name": "solid-ai-chatbot",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/asyntai/solid-ai-chatbot",
+  "lines": [
+    {
+      "version": "1.1.0",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0 || ^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": true,
+      "publishedAt": "2026-11-18T07:41:25.335Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-11-09T15:53:43.341Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.0-stage",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "dev",
+      "solidRange": null,
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-11-09T15:52:25.435Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": null,
+  "links": {
+    "npm": "https://www.npmjs.com/package/solid-ai-chatbot",
+    "repository": "https://github.com/asyntai/solid-ai-chatbot",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "ready",
+  "confidence": [
+    "D",
+    "S"
+  ],
+  "verified": false,
+  "reasons": [
+    "Stable release 1.1.0 admits Solid 2 (`^1.6.0 || ^2.0.0`).",
+    "Static scan of the published code found no removed Solid 1 APIs."
+  ],
+  "recommendedVersion": "1.1.0",
+  "solid2Version": "1.1.0",
+  "solid2Tag": "latest"
+}

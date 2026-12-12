@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "name": "ag-grid-solid",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/ag-grid/ag-grid",
+  "lines": [
+    {
+      "version": "31.1.1",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": false,
+      "publishedAt": "2024-02-22T11:34:08.660Z",
+      "deprecated": false
+    },
+    {
+      "version": "31.1.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2024-02-20T11:49:42.246Z",
+      "deprecated": false
+    },
+    {
+      "version": "31.0.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2024-01-25T16:37:01.818Z",
+      "deprecated": false
+    },
+    {
+      "version": "31.0.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2024-01-16T16:24:17.755Z",
+      "deprecated": false
+    },
+    {
+      "version": "31.0.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-12-11T14:26:02.323Z",
+      "deprecated": false
+    },
+    {
+      "version": "31.0.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-11-29T09:46:21.924Z",
+      "deprecated": false
+    },
+    {
+      "version": "30.2.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-11-02T15:48:41.645Z",
+      "deprecated": false
+    },
+    {
+      "version": "30.2.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-09-26T07:09:20.915Z",
+      "deprecated": false
+    },
+    {
+      "version": "30.1.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-08-22T07:14:08.468Z",
+      "deprecated": false
+    },
+    {
+      "version": "30.0.6",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-07-28T15:08:32.272Z",
+      "deprecated": false
+    },
+    {
+      "version": "29.3.5",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-05-15T13:10:18.222Z",
+      "deprecated": false
+    },
+    {
+      "version": "28.2.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2022-11-02T11:13:39.579Z",
+      "deprecated": false
+    },
+    {
+      "version": "28.1.1-beta.2",
+      "tag": "beta",
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2022-09-27T18:13:49.520Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": null,
+  "links": {
+    "npm": "https://www.npmjs.com/package/ag-grid-solid",
+    "repository": "https://github.com/ag-grid/ag-grid",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "ready",
+  "confidence": [
+    "D"
+  ],
+  "verified": false,
+  "reasons": [
+    "Stable release 31.1.0 admits Solid 2 (`>=1.0.0`).",
+    "The published code has not been statically scanned yet."
+  ],
+  "recommendedVersion": "31.1.1",
+  "solid2Version": "31.1.1",
+  "solid2Tag": "latest"
+}

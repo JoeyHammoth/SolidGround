@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "name": "solid-prevent-scroll",
+  "family": null,
+  "category": "primitives",
+  "repository": "https://github.com/corvudev/corvu",
+  "lines": [
+    {
+      "version": "0.1.11",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2026-07-31T14:33:11.400Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.1.10",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-08-19T21:24:49.650Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.1.9",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-07-04T22:19:33.946Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.1.8",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-06-19T15:20:40.727Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.1.7",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-05-13T16:04:31.993Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.1.6",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-03-17T22:43:29.479Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.1.5",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-02-27T21:04:33.129Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.1.4",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-02-26T21:09:08.634Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.1.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-02-26T16:20:07.038Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.1.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-02-07T16:40:36.681Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": null,
+  "links": {
+    "npm": "https://www.npmjs.com/package/solid-prevent-scroll",
+    "repository": "https://github.com/corvudev/corvu",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "blocked",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "The newest stable release 0.1.11 declares `^1.8` and does not admit Solid 2.",
+    "Published code in 0.1.11 imports APIs that Solid 2 removed (see static findings)."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}

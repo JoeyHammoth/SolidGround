@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "name": "@css-hooks/solid",
+  "family": null,
+  "category": "styling",
+  "repository": "https://github.com/css-hooks/css-hooks",
+  "lines": [
+    {
+      "version": "4.0.1-next.2",
+      "tag": "next",
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": null,
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-09T01:09:37.140Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.1-next.1",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": null,
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-06T13:49:02.733Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.1-next.0",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": null,
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-06T12:34:14.820Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.0",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": null,
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": true,
+      "publishedAt": "2026-12-01T01:42:55.856Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.0-next.113",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": null,
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-11-29T22:49:18.027Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.0-next.112",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": null,
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-11-29T21:05:55.581Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.0-next.111",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": null,
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-11-29T19:48:34.186Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.0-next.110",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": null,
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-11-29T19:10:26.130Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.0-next.109",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": null,
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-11-29T18:45:56.883Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.0-next.108",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": null,
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-11-29T18:16:18.503Z",
+      "deprecated": false
+    },
+    {
+      "version": "3.1.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0 <2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-05-13T17:11:43.116Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.4",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0 <2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2024-04-21T19:33:05.722Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.8.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0 <2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2024-02-01T00:51:40.107Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.8.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0 <2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-09-13T20:38:04.704Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 1435,
+  "links": {
+    "npm": "https://www.npmjs.com/package/@css-hooks/solid",
+    "repository": "https://github.com/css-hooks/css-hooks",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "ready",
+  "confidence": [
+    "D"
+  ],
+  "verified": false,
+  "reasons": [
+    "Stable release 3.1.2 admits Solid 2 (`>=1.0.0 <2.0.0`).",
+    "The published code has not been statically scanned yet."
+  ],
+  "recommendedVersion": "3.1.2",
+  "solid2Version": "3.1.2",
+  "solid2Tag": null
+}

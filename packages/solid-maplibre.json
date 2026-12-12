@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "name": "solid-maplibre",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/shishkin/solid-maplibre",
+  "lines": [
+    {
+      "version": "0.5.0",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "*",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": false,
+      "publishedAt": "2025-03-09T13:28:49.312Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.4.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "*",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-06-05T16:45:52.083Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.4.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "*",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-06-05T16:14:34.071Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.3.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "*",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-06-03T12:00:21.848Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.4",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "*",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2022-12-30T14:11:39.457Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "*",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2022-11-08T19:06:17.955Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "*",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2022-11-08T16:20:11.691Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "*",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2022-11-06T19:53:44.688Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "*",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2022-11-06T19:12:40.936Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.0-dev.1",
+      "tag": "dev",
+      "stability": "prerelease",
+      "phase": "dev",
+      "solidRange": "*",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2022-11-06T18:53:42.626Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": null,
+  "links": {
+    "npm": "https://www.npmjs.com/package/solid-maplibre",
+    "repository": "https://github.com/shishkin/solid-maplibre",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "ready",
+  "confidence": [
+    "D"
+  ],
+  "verified": false,
+  "reasons": [
+    "Stable release 0.4.1 admits Solid 2 (`*`).",
+    "The published code has not been statically scanned yet."
+  ],
+  "recommendedVersion": "0.5.0",
+  "solid2Version": "0.5.0",
+  "solid2Tag": "latest"
+}

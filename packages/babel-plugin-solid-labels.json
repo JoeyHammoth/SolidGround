@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "name": "babel-plugin-solid-labels",
+  "family": null,
+  "category": "build-tools",
+  "repository": "https://github.com/lxsmnsyc/solid-labels",
+  "lines": [
+    {
+      "version": "0.15.1",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.3",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": true,
+      "publishedAt": "2023-10-19T10:34:26.037Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.15.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.3",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-10-11T09:09:53.018Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.14.7",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.3",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-04-15T06:12:23.611Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.14.5",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.3",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-19T08:31:27.477Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.14.4",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.3",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-02-21T10:19:51.370Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.14.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.3",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-02-20T17:15:59.737Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.14.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.3",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-02-18T17:33:46.505Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.14.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.3",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-02-18T17:22:39.580Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.14.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.3",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-02-18T14:30:08.973Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.13.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.3",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-12-04T10:23:07.618Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": null,
+  "links": {
+    "npm": "https://www.npmjs.com/package/babel-plugin-solid-labels",
+    "repository": "https://github.com/lxsmnsyc/solid-labels",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "unmaintained",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "No release has been published for 37 months."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}

@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "name": "@felte/solid",
+  "family": null,
+  "category": "forms",
+  "repository": "https://github.com/pablo-abc/felte",
+  "lines": [
+    {
+      "version": "1.2.14",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": true,
+      "publishedAt": "2024-10-29T20:36:19.967Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.13",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-01-24T18:59:53.270Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.12",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-01-24T01:36:53.407Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.11",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-08-29T22:37:34.778Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.10",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-06-16T18:31:57.845Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.9",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-06-14T21:23:21.693Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.8",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-06-13T19:20:43.583Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.7",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-01-11T23:29:01.896Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.6",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-10-09T18:14:52.059Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.5",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-09-26T21:47:30.260Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0-next.27",
+      "tag": "next",
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "^1.2.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-02-08T03:24:36.892Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.3.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-02-02T14:38:15.893Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 3747,
+  "links": {
+    "npm": "https://www.npmjs.com/package/@felte/solid",
+    "repository": "https://github.com/pablo-abc/felte",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "unmaintained",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "No release has been published for 25 months."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}

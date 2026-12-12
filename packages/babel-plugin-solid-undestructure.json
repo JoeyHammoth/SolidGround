@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "name": "babel-plugin-solid-undestructure",
+  "family": null,
+  "category": "build-tools",
+  "repository": "https://github.com/orenelbaum/babel-plugin-solid-undestructure",
+  "lines": [
+    {
+      "version": "1.1.0",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2.4",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": true,
+      "publishedAt": "2022-12-09T13:51:03.415Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2.4",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-12-06T14:26:41.883Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2.4",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-12-06T14:23:15.094Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.1.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2.4",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-12-06T00:26:22.925Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.15",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2.4",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-02-04T14:13:16.507Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.14",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2.4",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-01-03T13:32:58.993Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.13",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2.4",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-01-03T13:15:14.398Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.12",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2.4",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-01-03T12:46:42.779Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.11",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2.4",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2021-12-23T07:23:01.308Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.10",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2.4",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2021-11-27T09:25:54.206Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": null,
+  "links": {
+    "npm": "https://www.npmjs.com/package/babel-plugin-solid-undestructure",
+    "repository": "https://github.com/orenelbaum/babel-plugin-solid-undestructure",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "unmaintained",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "No release has been published for 48 months."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}

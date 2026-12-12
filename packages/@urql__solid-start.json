@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "name": "@urql/solid-start",
+  "family": null,
+  "category": "data-fetching",
+  "repository": "https://github.com/urql-graphql/urql",
+  "lines": [
+    {
+      "version": "0.2.0",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.9.10",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2026-04-01T18:38:45.833Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.0-canary-773cae7c91590be49011a10bcf93aeb1dde12bc8",
+      "tag": "canary",
+      "stability": "prerelease",
+      "phase": "dev",
+      "solidRange": "^1.9.10",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-04-01T18:33:31.351Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.0-canary-71f049c6abbb6de7fd04fa8a74f03c364e09d516",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "dev",
+      "solidRange": "^1.9.10",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-02-26T07:17:38.739Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.0-canary-3396ba704994c8a75a2f00572a9c2206c441735a",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "dev",
+      "solidRange": "^1.9.10",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-02-26T07:15:22.566Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.1.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.9.10",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-01-25T10:17:41.267Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.9.10",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-01-25T10:14:48.447Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": null,
+  "links": {
+    "npm": "https://www.npmjs.com/package/@urql/solid-start",
+    "repository": "https://github.com/urql-graphql/urql",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "blocked",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "The newest stable release 0.2.0 declares `^1.9.10` and does not admit Solid 2.",
+    "Published code in 0.2.0 imports APIs that Solid 2 removed (see static findings)."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}

@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "name": "solid-bootstrap",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/solid-libs/solid-bootstrap.git",
+  "lines": [
+    {
+      "version": "1.0.21",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": false,
+      "publishedAt": "2025-02-24T01:41:42.635Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.20",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2024-05-10T23:37:58.007Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.19",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-10-23T23:16:24.525Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.18",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-10-11T06:28:57.767Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.17",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-10-10T23:10:30.248Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.16",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-10-09T22:44:31.405Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.15",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-10-02T00:49:16.606Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.14",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-07-10T21:58:56.940Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.13",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2022-12-22T02:29:32.199Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.12",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2022-12-21T20:21:04.752Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.7",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2.5",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-01-07T23:29:10.271Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": null,
+  "links": {
+    "npm": "https://www.npmjs.com/package/solid-bootstrap",
+    "repository": "https://github.com/solid-libs/solid-bootstrap.git",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "ready",
+  "confidence": [
+    "D"
+  ],
+  "verified": false,
+  "reasons": [
+    "Stable release 1.0.20 admits Solid 2 (`>=1.6.0`).",
+    "The published code has not been statically scanned yet."
+  ],
+  "recommendedVersion": "1.0.21",
+  "solid2Version": "1.0.21",
+  "solid2Tag": "latest"
+}

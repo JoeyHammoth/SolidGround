@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "name": "@formisch/solid",
+  "family": null,
+  "category": "forms",
+  "repository": "https://github.com/open-circle/formisch",
+  "lines": [
+    {
+      "version": "1.3.0",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6 <2 || >=2.0.0-0 <3",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": false,
+      "publishedAt": "2026-10-31T23:57:59.297Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6 <2 || >=2.0.0-0 <3",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-10-26T04:30:27.445Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.1.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6 <2",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-09-08T01:19:33.789Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6 <2",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-08-20T06:22:05.517Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0-rc.1",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "rc",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-08-20T04:41:27.607Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0-rc.0",
+      "tag": "rc",
+      "stability": "prerelease",
+      "phase": "rc",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-06-23T13:59:01.009Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.13.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-06-22T05:57:21.315Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.12.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-06-21T04:42:29.411Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.11.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-06-15T20:25:50.889Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.10.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-05-25T02:25:44.171Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 8233,
+  "links": {
+    "npm": "https://www.npmjs.com/package/@formisch/solid",
+    "repository": "https://github.com/open-circle/formisch",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "ready",
+  "confidence": [
+    "D"
+  ],
+  "verified": false,
+  "reasons": [
+    "Stable release 1.2.0 admits Solid 2 (`>=1.6 <2 || >=2.0.0-0 <3`).",
+    "The published code has not been statically scanned yet."
+  ],
+  "recommendedVersion": "1.3.0",
+  "solid2Version": "1.3.0",
+  "solid2Tag": "latest"
+}

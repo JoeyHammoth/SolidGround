@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "name": "solid-simple-datepicker",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/elite174/solid-simple-datepicker",
+  "lines": [
+    {
+      "version": "1.1.1",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2023-09-28T10:33:33.002Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.1.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-08-27T07:23:08.349Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.1.0-beta.2",
+      "tag": "beta",
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-08-27T07:09:28.500Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.1.0-beta.1",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-08-27T06:56:07.232Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.1.0-beta.0",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-08-27T06:38:13.797Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-06-16T18:16:27.961Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-04-18T04:05:36.857Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-04-16T11:15:30.478Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": null,
+  "links": {
+    "npm": "https://www.npmjs.com/package/solid-simple-datepicker",
+    "repository": "https://github.com/elite174/solid-simple-datepicker",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "unmaintained",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "No release has been published for 38 months."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}

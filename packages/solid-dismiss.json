@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "name": "solid-dismiss",
+  "family": null,
+  "category": "primitives",
+  "repository": "https://github.com/aquaductape/solid-dismiss",
+  "lines": [
+    {
+      "version": "1.8.2",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2024-05-24T03:22:52.555Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.8.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-04-10T15:54:28.138Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.8.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-04-10T06:40:20.196Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.7.122",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-01-12T10:16:56.511Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.7.121",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-04-14T02:57:21.847Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.7.12",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-04-14T02:39:24.741Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.7.11",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-31T08:45:00.201Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.7.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-31T08:10:39.395Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.7.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-30T09:19:09.669Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.6.75",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-01T04:13:48.972Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": null,
+  "links": {
+    "npm": "https://www.npmjs.com/package/solid-dismiss",
+    "repository": "https://github.com/aquaductape/solid-dismiss",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "unmaintained",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "No release has been published for 30 months."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}

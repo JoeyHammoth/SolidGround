@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "name": "uplot-solid",
+  "family": null,
+  "category": "ui-components",
+  "repository": null,
+  "lines": [
+    {
+      "version": "1.0.0",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.8.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": false,
+      "publishedAt": "2024-09-30T04:47:02.059Z",
+      "deprecated": true
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": null,
+  "links": {
+    "npm": "https://www.npmjs.com/package/uplot-solid",
+    "repository": null,
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "unmaintained",
+  "confidence": [
+    "D"
+  ],
+  "verified": false,
+  "reasons": [
+    "The package is deprecated on npm.",
+    "No release has been published for 26 months."
+  ],
+  "recommendedVersion": "1.0.0",
+  "solid2Version": "1.0.0",
+  "solid2Tag": "latest"
+}

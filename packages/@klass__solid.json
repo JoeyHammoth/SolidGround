@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "name": "@klass/solid",
+  "family": null,
+  "category": "primitives",
+  "repository": "https://github.com/flamrdevs/klass",
+  "lines": [
+    {
+      "version": "4.0.0-next.30",
+      "tag": "next",
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "^1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2025-04-30T10:03:18.123Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.0-next.28",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "1.8.0 - 2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2024-04-19T10:11:22.672Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.0-next.27",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "1.8.0 - 2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2024-03-24T11:25:14.165Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.0-next.26",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "1.8.0 - 2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2024-03-16T23:14:38.912Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.0-next.25",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "1.8.0 - 2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2024-03-15T16:16:41.602Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.0-next.24",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "1.8.0 - 2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2024-03-11T19:09:39.221Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.0-next.23",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "1.8.0 - 2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2024-03-11T09:17:10.709Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.0-next.22",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "1.8.0 - 2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2024-03-07T17:28:27.663Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.0-next.21",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "^1.8.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-03-05T13:22:40.795Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.0-next.20",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "^1.8.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-03-01T22:19:08.758Z",
+      "deprecated": false
+    },
+    {
+      "version": "3.4.11",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2023-12-27T12:25:31.139Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.6",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.0.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-09-06T05:17:59.388Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.4.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.0.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-07-26T23:07:53.203Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.8.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.15",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-22T05:26:49.565Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 198,
+  "links": {
+    "npm": "https://www.npmjs.com/package/@klass/solid",
+    "repository": "https://github.com/flamrdevs/klass",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "prerelease",
+  "confidence": [
+    "D"
+  ],
+  "verified": false,
+  "reasons": [
+    "Only a prerelease line admits Solid 2: 4.0.0-next.28.",
+    "The newest stable release is 3.4.11 with `^1.8.0`, which does not admit Solid 2."
+  ],
+  "recommendedVersion": "4.0.0-next.28",
+  "solid2Version": "4.0.0-next.28",
+  "solid2Tag": null
+}

@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "name": "ew-solid-ui",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/eveningwater/ew-solid-ui",
+  "lines": [
+    {
+      "version": "0.0.12",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2026-12-10T08:51:15.148Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.12-nightly.20261210",
+      "tag": "nightly",
+      "stability": "prerelease",
+      "phase": "dev",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-10T07:27:48.885Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.12-nightly.20261209",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "dev",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-09T03:24:03.831Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.12-beta.24",
+      "tag": "beta",
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-10T05:21:48.908Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.12-beta.23",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-10T04:19:57.829Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.12-beta.22",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-10T01:53:59.900Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.12-beta.21",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-09T13:08:28.799Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.12-beta.20",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-09T10:18:33.785Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.12-beta.19",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-09T07:39:40.985Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.12-beta.18",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-09T06:38:39.366Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": null,
+  "links": {
+    "npm": "https://www.npmjs.com/package/ew-solid-ui",
+    "repository": "https://github.com/eveningwater/ew-solid-ui",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "blocked",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "The newest stable release 0.0.12 declares `^1.9.0` and does not admit Solid 2.",
+    "Published code in 0.0.12 imports APIs that Solid 2 removed (see static findings)."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}

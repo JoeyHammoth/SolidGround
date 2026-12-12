@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "name": "@solidjs/start-devtools",
+  "family": null,
+  "category": "devtools",
+  "repository": "https://github.com/solidjs/solid-start-devtools",
+  "lines": [
+    {
+      "version": "1.0.1",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": true,
+      "publishedAt": "2026-11-20T07:55:35.833Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-11-17T15:39:48.449Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0-next.9",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "^2.0.0-rc.13",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-11-10T12:22:12.358Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0-next.8",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "^2.0.0-rc.13",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-11-01T13:14:59.062Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0-next.7",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "^2.0.0-rc.13",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-10-27T09:10:52.313Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0-next.6",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "^2.0.0-rc.13",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-10-25T06:38:40.812Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0-next.5",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "^2.0.0-rc.13",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-09-30T09:24:04.346Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0-next.4",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "^2.0.0-rc.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-08-24T09:26:23.901Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0-next.3",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "^2.0.0-rc.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-08-20T00:51:21.736Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0-next.2",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "^2.0.0-rc.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-08-20T00:11:10.474Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0-next.0",
+      "tag": "next",
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "^2.0.0-rc.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-08-19T21:24:05.889Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 5586,
+  "links": {
+    "npm": "https://www.npmjs.com/package/@solidjs/start-devtools",
+    "repository": "https://github.com/solidjs/solid-start-devtools",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "ready",
+  "confidence": [
+    "D",
+    "S"
+  ],
+  "verified": false,
+  "reasons": [
+    "Stable release 1.0.1 admits Solid 2 (`^2.0.0`).",
+    "Static scan of the published code found no removed Solid 1 APIs."
+  ],
+  "recommendedVersion": "1.0.1",
+  "solid2Version": "1.0.1",
+  "solid2Tag": "latest"
+}

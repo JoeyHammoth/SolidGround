@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "name": "@gapu/solid-query",
+  "family": null,
+  "category": "data-fetching",
+  "repository": "https://github.com/pureliani/solid-query",
+  "lines": [
+    {
+      "version": "0.8.0",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "*",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": true,
+      "publishedAt": "2024-04-14T13:06:39.566Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.7.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "*",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-11-01T09:52:15.092Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 10,
+  "links": {
+    "npm": "https://www.npmjs.com/package/@gapu/solid-query",
+    "repository": "https://github.com/pureliani/solid-query",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "ready",
+  "confidence": [
+    "D",
+    "S"
+  ],
+  "verified": false,
+  "reasons": [
+    "Stable release 0.8.0 admits Solid 2 (`*`).",
+    "Static scan of the published code found no removed Solid 1 APIs."
+  ],
+  "recommendedVersion": "0.8.0",
+  "solid2Version": "0.8.0",
+  "solid2Tag": "latest"
+}

@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "name": "@stitchapi/solid",
+  "family": null,
+  "category": "data-fetching",
+  "repository": "https://github.com/rejifald/StitchAPI",
+  "lines": [
+    {
+      "version": "1.0.0-rc.9",
+      "tag": "rc",
+      "stability": "prerelease",
+      "phase": "rc",
+      "solidRange": "^1.9.15",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2026-10-22T09:52:03.186Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0-rc.7",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "rc",
+      "solidRange": "^1.9.14",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-08-01T18:45:09.611Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0-rc.6",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "rc",
+      "solidRange": "^1.8.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-07-23T10:55:11.130Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0-rc.5",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "rc",
+      "solidRange": "^1.8.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-07-08T08:19:57.324Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0-rc.4",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "rc",
+      "solidRange": "^1.8.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-06-29T08:17:47.796Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0-rc.3",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "rc",
+      "solidRange": "^1.8.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-06-21T20:59:15.679Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0-rc.2",
+      "tag": "latest",
+      "stability": "prerelease",
+      "phase": "rc",
+      "solidRange": "^1.8.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-06-21T17:45:25.343Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 30,
+  "links": {
+    "npm": "https://www.npmjs.com/package/@stitchapi/solid",
+    "repository": "https://github.com/rejifald/StitchAPI",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "blocked",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "Published code in 1.0.0-rc.9 imports APIs that Solid 2 removed (see static findings)."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}
