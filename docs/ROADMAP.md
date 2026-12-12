@@ -14,27 +14,28 @@ what is planned.
 | **M5 Check my app + CLI** | Lockfile parsers, browser tool, CLI (`pnpm check:app`; publish waits on npm org + token in #127) | npm/pnpm/yarn lockfiles parse; blockers match the dataset | ✅ CLI and `/check/`: npm, pnpm and Yarn lockfiles |
 | **M6 Community + push model** | Attestation flow, reusable Action, needs-help view | 3 maintainers have attested or corrected entries | 🚧 needs-help live; reusable workflow self-tested; evidence hosts and reachability checked; 3 attestations outstanding |
 | **M7 Sustain** | Quarterly rules review, dependency hygiene, succession | Second maintainer onboarded; runbook exercised | ⬜ owner: #10 |
-| **M8 Full ecosystem coverage** | Catalogue every project on the official Solid ecosystem page; track every npm package in scope; scale collect, API and smoke; keep the catalog current | 156/156 dispositions; 125 tracked packages; budgets measured and re-based; all 156 visible on the site; weekly sync proposes changes for review | 🚧 catalog, plan and weekly sync ready; 0 of 111 candidates added |
+| **M8 Full ecosystem coverage** | Catalogue every project on the official Solid ecosystem page; track every npm package in scope; scale collect, API and smoke; keep the catalog current | 156/156 dispositions; 124 tracked packages; budgets measured and re-based; all 156 visible on the site; weekly sync proposes changes for review | 🚧 156 dispositions done, 124 packages tracked, budgets measured; site and sync shipped |
 
-## Status snapshot (2026-12-11)
+## Status snapshot (2026-12-12)
 
 - **Ecosystem coverage.** The official Solid ecosystem page lists 156 projects.
-  [`registry/catalog.yml`](../registry/catalog.yml) now records a disposition
-  for every one: 10 tracked, 111 candidates, 27 catalog-only, 7 out-of-scope
-  and 1 superseded. Reaching 125 tracked packages is M8. The built API is
-  16.4 KiB gzip at 14 records (about 1.0 KiB per record), so the 150 KiB total
-  budget has roughly 14 KiB left at 125; the plan re-bases it at 100 tracked
-  packages. Nightly Verify plans 20 cells, so a full pass takes about 7 nights;
-  the rotation tests never-tested packages first, then the longest wait.
+  [`registry/catalog.yml`](../registry/catalog.yml) records a disposition for
+  every one: 120 tracked, 28 catalog-only, 7 out-of-scope, 1 superseded and no
+  candidates left, which is 124 registry packages. The one page card that is
+  not tracked is `Flowbite SolidJS`, a setup guide for a Tailwind plugin. The
+  built API is 105.3 KiB gzip at 124 records (133 endpoints, largest 2.3 KiB),
+  inside the 150 KiB budget, so no re-base was needed; collect takes 49 s of the
+  30-minute timeout and does not shard. Nightly Verify plans 20 cells, so a full
+  pass takes about 7 nights; the rotation tests never-tested packages first,
+  then the longest wait. See [ADR 0009](adr/0009-pipeline-scale-at-124.md).
   `pnpm catalog:check` enforces the ledger in CI. A weekly `Catalog sync`
   workflow now parses the rendered page (156 projects, 236 cards), resolves new
   entries by exact name or repository match, and pushes a proposal to
   `automation/catalog-sync` plus one issue. It never merges or promotes, and it
   does not need the disabled Actions PR setting; see
   [the automation research](research/2026-12-ecosystem-automation.md).
-- Published edition: 14 tracked packages — 9 `ready`, 1 `prerelease`, 4
-  `blocked` — checked against Solid `2.0.5`; `@astrojs/solid-js` 8.0.0 moved to
-  `ready` in the 2026-12-05 edition.
+- Published edition: 124 tracked packages — 50 `ready`, 3 `prerelease`, 18
+  `blocked`, 53 `unmaintained` — checked against Solid `2.0.5`.
 - Publish gate: 10 of 14 clean control days after the 2026-12-07 run, so four
   remain. `publish` stays off until 14; the design's `--skip-audit` bootstrap
   exists but CI never passes it. The recording lag that made the nightly API

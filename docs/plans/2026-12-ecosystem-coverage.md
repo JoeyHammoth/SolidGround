@@ -194,11 +194,13 @@ Order: `ui-components` (largest), then `primitives`, `data-fetching`, `state`,
 `forms`, `styling`, `build-tools`, `testing`, `devtools`, `other`. Within a
 category, order by weekly downloads and leave nulls last.
 
-- [ ] After each batch: `pnpm catalog:check && pnpm validate registry fixtures &&
+- [x] After each batch: `pnpm catalog:check && pnpm validate registry fixtures &&
   pnpm typecheck && pnpm test`.
-- [ ] After the final batch: `pnpm catalog:check` reports `125 registry packages
-  covered` and zero candidates.
-- [ ] Do not add the 27 catalog-only projects or the 7 out-of-scope packages as
+- [x] After the final batch: `pnpm catalog:check` reports `124 registry packages
+  covered` and zero candidates. The plan projected 125; `Flowbite SolidJS` is
+  the one page card with no Solid package of its own (a Tailwind plugin's setup
+  guide), so it is `catalog-only` with that reason instead.
+- [x] Do not add the 28 catalog-only projects or the 7 out-of-scope packages as
   registry entries. Their disposition and reason are the deliverable.
 
 ### Task 8: Optional npm-only packages
@@ -217,13 +219,13 @@ decision with the same evidence path. They are not part of M8's exit criteria.
   only if the measurement demands it.
 - Modify: `.github/workflows/collect.yml` only with the same evidence.
 
-- [ ] Measure one full run at 50 and at 125 packages; record minutes, npm
+- [x] Measure one full run at 50 and at 125 packages; record minutes, npm
   response sizes, and peak memory in the PR.
 - [ ] If the 125-package run exceeds 20 minutes, add a `--shard i/n` input that
   partitions registry entries by name hash, and a matrix job that uploads
   partial datasets merged by the existing publish job. Keep the merge
   deterministic and schema-validated.
-- [ ] If it stays under 20 minutes, change nothing and record the number in
+- [x] If it stays under 20 minutes, change nothing and record the number in
   `docs/runbooks/collect.md`.
 
 ### Task 10: Re-base the API budget with a measurement
@@ -232,15 +234,16 @@ At 125 records the projected API total is about 136 KiB gzip (measured 16.4 KiB
 at 14, about 1.0 KiB per record, plus index growth). That leaves roughly 14 KiB
 of the 150 KiB budget.
 
-- [ ] Measure the built total at 100 tracked packages.
+- [x] Measure the built total at 100 tracked packages.
 - [ ] If the total exceeds 120 KiB, raise the total budget in `scripts/size.ts`
   to 256 KiB in its own PR. Report the measured value, the projected value at
   125, and the new headroom. Do not raise the 25 KiB per-endpoint ceiling.
-- [ ] Record the decision in an ADR under `docs/adr/`.
+- [x] Record the decision in an ADR under `docs/adr/` —
+  [ADR 0009](../adr/0009-pipeline-scale-at-124.md).
 
 ### Task 11: Define smoke rotation
 
-The matrix runs 3 cells a night by default. At 125 packages that is 42 nights
+The matrix ran 3 cells a night by default. At 125 packages that was 42 nights
 for one pass; at 20 it is 7 nights.
 
 - [x] Change the Verify input default and the scheduled plan cap to 20 cells.
@@ -248,7 +251,39 @@ for one pass; at 20 it is 7 nights.
   weekly downloads. The existing `planBatch` already skips fresh cells; add the
   ordering as a tested comparator (`compareRotation`).
 - [x] Keep the 256-cell ceiling, the control gate and the manual publish.
-- [ ] Run one 20-cell scheduled batch and confirm the report and history jobs.
+- [x] Run one 20-cell scheduled batch and confirm the report and history jobs.
+
+### Recorded results (2026-12-12, Phases 3–4)
+
+- **Batches.** 75 candidates landed in four PRs of 19, 20, 20 and 15 registry
+  files (#178–#182). Each ran `catalog:check`, `validate registry fixtures`,
+  `typecheck` and the full `test` suite before review, and CI was green on each.
+  Two npm mappings were corrected on the way: `solidstart-urql` →
+  `@urql/solid-start` and `Solid Devtools` → `@solidjs/start-devtools`.
+- **Catalog.** `156 projects (120 tracked, 0 candidate, 1 superseded, 7
+  out-of-scope, 28 catalog-only); 124 registry packages covered.` The 124 is the
+  plan's 125 minus `Flowbite SolidJS`, whose page card is a Tailwind plugin's
+  setup guide rather than a Solid package.
+- **Collect at 124.** 49.3 s and 124 validated records (was 23.5 s at 50), well
+  inside the 30-minute timeout, so no sharding ([ADR
+  0009](../adr/0009-pipeline-scale-at-124.md)).
+- **Site at 124.** 133 pages; API 133 endpoints and **105.3 KiB gzip** total,
+  largest endpoint 2.3 KiB; landing JS 0.0 KiB, CSS 8.9 KiB. Below the 120 KiB
+  trigger, so the 150 KiB budget and the 25 KiB per-endpoint ceiling stand.
+- **Smoke rotation.** One batch with the default cap and no `packages` input:
+  20 package cells plus the 3 controls, `23 results, controls passed`, and the
+  report and control-history jobs green. The batch led with never-tested
+  packages from the new batches, which is the rotation working.
+- **Pilot re-check.** 8 of the 20 pilot packages still have no
+  `recommendedVersion` after the 124-package collect: `solid-transition-group`
+  (`^1.6.12`), `@thisbeyond/solid-dnd` (`^1.5`), `solid-chartjs` (`^1.7.5`),
+  `solid-styled-components` (`^1.4.4`), `solid-mdx` (`^1.2.6`),
+  `solid-custom-scrollbars` (`^1.4.1`), `solid-markdown` (`^1.6.0`) and
+  `@thisbeyond/solid-select` (`^1.8`). None has published a version that names
+  Solid 2, so no cell can be planned for them; the other 12 are planned.
+- **README.** It carries no package count, so Task 13's "README scope sentence"
+  had nothing to update; the counts live in the ROADMAP snapshot, this plan and
+  `registry/catalog.yml`.
 
 ## Phase 5 — the catalogue surface
 

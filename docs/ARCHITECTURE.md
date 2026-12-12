@@ -117,15 +117,16 @@ official page (236 cards / 156 projects)
         └── count / removal guard      └── human PR review ──► registry/catalog.yml
 ```
 
-The 2026-12-11 catalogue has 156 projects: 10 tracked, 111 candidates, 27
-catalog-only, 7 out-of-scope and 1 superseded. Completing the candidates takes
-the registry from 14 to 125 packages. Three limits scale with that number and
-are measured in the [coverage plan](plans/2026-12-ecosystem-coverage.md):
+The 2026-12-12 catalogue has 156 projects: 120 tracked, 28 catalog-only, 7
+out-of-scope, 1 superseded and no candidates, which is 124 registry packages.
+Three limits scale with that number and are measured in the
+[coverage plan](plans/2026-12-ecosystem-coverage.md) and
+[ADR 0009](adr/0009-pipeline-scale-at-124.md):
 
-| Limit | Today | At 125 packages |
+| Limit | Measured at 124 packages | Decision |
 |---|---|---|
-| Collect timeout | 30 minutes for 14 packages | Measure before changing; shard above 20 minutes |
-| API gzip budget | 16.4 KiB of 150 KiB for 14 records | About 136 KiB projected; re-base at 100 tracked |
+| Collect timeout | 49.3 s of 30 minutes | No sharding; revisit above 20 minutes |
+| API gzip budget | 105.3 KiB of 150 KiB, largest endpoint 2.3 KiB | Budget unchanged; re-base at a measured 120 KiB |
 | Verify batch | 20 cells a night, 256 ceiling | About 7 nights per pass; rotation is never-tested first |
 | Catalog sync | Weekly page fetch; 100-project floor, 20% removal guard | Same guards; a markup change fails the run instead of truncating scope |
 
