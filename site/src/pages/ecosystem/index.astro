@@ -1,0 +1,106 @@
+---
+import Base from "../../layouts/Base.astro";
+import { records } from "../../lib/data";
+import {
+  CATALOG_DISPOSITION_LABELS,
+  catalog,
+  catalogCountsByDisposition,
+  catalogGroups,
+  packageSlug,
+} from "../../lib/catalog";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const groups = catalogGroups();
+const counts = catalogCountsByDisposition;
+const trackedNames = new Set(records.map((record) => record.name));
+const linkOnly = counts["catalog-only"] + counts["out-of-scope"] + counts.superseded;
+---
+
+<Base
+  title="Ecosystem"
+  description="All 156 projects on the official SolidJS ecosystem page: what Solid Ground tracks with evidence, and which projects are catalogue links only."
+>
+  <h1>Every project on the Solid page</h1>
+  <p class="lede">
+    The official SolidJS ecosystem page lists 156 projects. This catalog records
+    one disposition for each of them, so the coverage claim has a ledger rather
+    than a sample.
+  </p>
+
+  <div class="grid cols-3">
+    <div class="card">
+      <div class="stat">{catalog.entries.length}</div>
+      <div class="stat-label">Projects catalogued</div>
+    </div>
+    <div class="card">
+      <div class="stat">{counts.tracked}</div>
+      <div class="stat-label">Tracked with evidence</div>
+    </div>
+    <div class="card">
+      <div class="stat">{counts.candidate}</div>
+      <div class="stat-label">Queued to track</div>
+    </div>
+    <div class="card">
+      <div class="stat">{linkOnly}</div>
+      <div class="stat-label">Catalogue links only</div>
+    </div>
+  </div>
+
+  <p class="small muted">
+    A project can belong to several page categories, so rows add up to more than
+    156. “Tracked” means a registry entry exists and the collector derives a
+    dated record from npm, the scanner and smoke. “Candidate” is queued for that
+    process. Everything else is a link and a reason: no compatibility status,
+    badge or percentage is shown for it, because scope is not evidence.
+  </p>
+
+  {groups.map(({ category, entries }) => (
+    <section>
+      <h2>{category}</h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="small muted" style="text-align:left;padding:10px 12px">
+            {entries.length} project(s) filed under {category}.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Project</th>
+              <th scope="col">Disposition</th>
+              <th scope="col">Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            {entries.map((entry) => {
+              const trackedName = entry.npm.find((name) => trackedNames.has(name));
+              return (
+                <tr>
+                  <td>
+                    <a href={entry.url}>{entry.title}</a>
+                  </td>
+                  <td>
+                    <span class="pill">{CATALOG_DISPOSITION_LABELS[entry.disposition]}</span>
+                  </td>
+                  <td class="small">
+                    {entry.disposition === "tracked" && trackedName ? (
+                      <a href={`${base}/packages/${packageSlug(trackedName)}/`}>{trackedName}</a>
+                    ) : entry.disposition === "tracked" ? (
+                      <span class="muted">{entry.npm.join(", ") || "Tracked as part of a family."}</span>
+                    ) : entry.disposition === "candidate" ? (
+                      <span class="muted">
+                        {entry.npm.join(", ")} — queued for an evidence record.
+                      </span>
+                    ) : entry.disposition === "superseded" ? (
+                      <span class="muted">Use {entry.replacement} instead.</span>
+                    ) : (
+                      <span class="muted">{entry.reason}</span>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ))}
+</Base>
