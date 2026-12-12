@@ -1,0 +1,9 @@
+name: "solid-marked"
+category: build-tools
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Compiles Markdown to Solid JSX at build time.
+attestations: []

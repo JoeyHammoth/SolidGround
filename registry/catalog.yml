@@ -3,8 +3,8 @@ source: https://www.solidjs.com/ecosystem/
 retrievedAt: 2026-12-11
 projects: 156
 counts:
-  tracked: 105
-  candidate: 15
+  tracked: 120
+  candidate: 0
   superseded: 1
   out-of-scope: 7
   catalog-only: 28
@@ -23,7 +23,7 @@ entries:
       - Add Ons
     npm:
       - "@css-hooks/solid"
-    disposition: candidate
+    disposition: tracked
   - title: "@gapu/formix"
     url: https://github.com/pureliani/formix
     pageCategories:
@@ -47,7 +47,7 @@ entries:
       - Add Ons
     npm:
       - "@gotipe/solid"
-    disposition: candidate
+    disposition: tracked
   - title: "@klass/solid"
     url: https://github.com/flamrdevs/klass
     pageCategories:
@@ -181,7 +181,7 @@ entries:
       - Build Utilities
     npm:
       - babel-plugin-solid-labels
-    disposition: candidate
+    disposition: tracked
   - title: babel-plugin-solid-undestructure
     url: https://github.com/orenelbaum/babel-plugin-solid-undestructure
     pageCategories:
@@ -189,7 +189,7 @@ entries:
       - Build Utilities
     npm:
       - babel-plugin-solid-undestructure
-    disposition: candidate
+    disposition: tracked
   - title: bat
     url: https://github.com/olgam4/bat
     pageCategories:
@@ -264,7 +264,7 @@ entries:
       - Add Ons
     npm:
       - emotion-solid
-    disposition: candidate
+    disposition: tracked
   - title: esbuild-plugin-solid
     url: https://github.com/amoutonbrady/esbuild-plugin-solid
     pageCategories:
@@ -422,7 +422,7 @@ entries:
       - Add Ons
     npm:
       - react-solid-state
-    disposition: candidate
+    disposition: tracked
   - title: refo
     url: https://github.com/kireerik/refo
     pageCategories:
@@ -443,8 +443,8 @@ entries:
     pageCategories:
       - Build Utilities
     npm:
-      - solid-devtools
-    disposition: candidate
+      - "@solidjs/start-devtools"
+    disposition: tracked
   - title: solid-ai-chatbot
     url: https://asyntai.com/documentation/integrations/solid/
     pageCategories:
@@ -459,7 +459,7 @@ entries:
       - Add Ons
     npm:
       - solid-algo-wallets
-    disposition: candidate
+    disposition: tracked
   - title: solid-apexcharts
     url: https://github.com/wobsoriano/solid-apexcharts
     pageCategories:
@@ -629,7 +629,7 @@ entries:
       - Plugins
     npm:
       - solid-form-handler
-    disposition: candidate
+    disposition: tracked
   - title: solid-formlet
     url: https://github.com/functorism/solid-formlet
     pageCategories:
@@ -637,7 +637,7 @@ entries:
       - UI
     npm:
       - solid-formlet
-    disposition: candidate
+    disposition: tracked
   - title: solid-giphy
     url: https://github.com/lxsmnsyc/solid-giphy
     pageCategories:
@@ -667,7 +667,7 @@ entries:
       - Plugins
     npm:
       - solid-i18n
-    disposition: candidate
+    disposition: tracked
   - title: solid-icons
     url: https://github.com/x64Bits/solid-icons
     pageCategories:
@@ -682,7 +682,7 @@ entries:
       - UI
     npm:
       - solid-imask
-    disposition: candidate
+    disposition: tracked
   - title: solid-js-form
     url: https://github.com/niliadu/solid-js-form
     pageCategories:
@@ -690,7 +690,7 @@ entries:
       - Plugins
     npm:
       - solid-js-form
-    disposition: candidate
+    disposition: tracked
   - title: solid-jsx
     url: https://github.com/high1/solid-jsx
     pageCategories:
@@ -735,7 +735,7 @@ entries:
       - Build Utilities
     npm:
       - solid-marked
-    disposition: candidate
+    disposition: tracked
   - title: solid-marquee
     url: https://github.com/Jcanotorr06/solid-marquee
     pageCategories:
@@ -1180,7 +1180,7 @@ entries:
       - Plugins
     npm:
       - vite-solid-svg
-    disposition: candidate
+    disposition: tracked
   - title: vitesse-solid
     url: https://github.com/xbmlz/vitesse-solid
     pageCategories:

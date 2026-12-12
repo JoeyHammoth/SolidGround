@@ -1,0 +1,9 @@
+name: "@css-hooks/solid"
+category: styling
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Typed, build-time CSS hooks for Solid.
+attestations: []

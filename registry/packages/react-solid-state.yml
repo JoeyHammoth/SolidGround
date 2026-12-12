@@ -1,0 +1,9 @@
+name: "react-solid-state"
+category: other
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Runs React components inside Solid with shared state.
+attestations: []
