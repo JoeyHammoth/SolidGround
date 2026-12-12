@@ -3,11 +3,11 @@ source: https://www.solidjs.com/ecosystem/
 retrievedAt: 2026-12-11
 projects: 156
 counts:
-  candidate: 91
-  catalog-only: 27
-  tracked: 30
-  out-of-scope: 7
+  tracked: 46
+  candidate: 75
   superseded: 1
+  out-of-scope: 7
+  catalog-only: 27
 entries:
   - title: "@comvi/solid"
     url: https://github.com/comvi-io/comvi-js/tree/main/packages/solid
@@ -16,7 +16,7 @@ entries:
       - UI
     npm:
       - "@comvi/solid"
-    disposition: candidate
+    disposition: tracked
   - title: "@css-hooks/solid"
     url: https://css-hooks.com/
     pageCategories:
@@ -62,7 +62,7 @@ entries:
       - UI
     npm:
       - "@motionone/solid"
-    disposition: candidate
+    disposition: tracked
   - title: "@pdfslick/solid"
     url: https://github.com/pdfslick/pdfslick
     pageCategories:
@@ -143,7 +143,7 @@ entries:
       - Add Ons
     npm:
       - "@tsparticles/solid"
-    disposition: candidate
+    disposition: tracked
   - title: "@wundergraph/solid-query"
     url: https://github.com/wundergraph/wundergraph/tree/main/packages/solid-query
     pageCategories:
@@ -211,7 +211,7 @@ entries:
       - Plugins
     npm:
       - classy-solid
-    disposition: candidate
+    disposition: tracked
   - title: corvu
     url: https://corvu.dev/
     pageCategories:
@@ -398,7 +398,7 @@ entries:
       - Add Ons
     npm:
       - phosphor-solid
-    disposition: candidate
+    disposition: tracked
   - title: piying-view
     url: https://github.com/piying-org/piying-view
     pageCategories:
@@ -527,7 +527,7 @@ entries:
       - UI
     npm:
       - solid-confetti-explosion
-    disposition: candidate
+    disposition: tracked
   - title: solid-custom-scrollbars
     url: https://github.com/diragb/solid-custom-scrollbars
     pageCategories:
@@ -567,7 +567,7 @@ entries:
       - Plugins
     npm:
       - solid-dnd-directive
-    disposition: candidate
+    disposition: tracked
   - title: solid-dzone
     url: https://github.com/Jcanotorr06/solid-dzone
     pageCategories:
@@ -598,7 +598,7 @@ entries:
       - Data
     npm:
       - solid-firebase
-    disposition: candidate
+    disposition: tracked
   - title: solid-flow
     url: https://github.com/miguelsalesvieira/solid-flow
     pageCategories:
@@ -650,7 +650,7 @@ entries:
       - Plugins
     npm:
       - solid-hcaptcha
-    disposition: candidate
+    disposition: tracked
   - title: solid-heroicons
     url: https://github.com/amoutonbrady/solid-heroicons
     pageCategories:
@@ -658,7 +658,7 @@ entries:
       - Add Ons
     npm:
       - solid-heroicons
-    disposition: candidate
+    disposition: tracked
   - title: solid-i18n
     url: https://github.com/SanichKotikov/solid-i18n
     pageCategories:
@@ -712,7 +712,7 @@ entries:
       - Plugins
     npm:
       - solid-map-gl
-    disposition: candidate
+    disposition: tracked
   - title: solid-maplibre
     url: https://github.com/shishkin/solid-maplibre
     pageCategories:
@@ -881,7 +881,7 @@ entries:
       - Plugins
     npm:
       - solid-services
-    disposition: candidate
+    disposition: tracked
   - title: solid-simple-datepicker
     url: https://github.com/elite174/solid-simple-datepicker
     pageCategories:
@@ -896,14 +896,14 @@ entries:
       - UI
     npm:
       - solid-simple-popover
-    disposition: candidate
+    disposition: tracked
   - title: solid-slider
     url: https://github.com/davedbase/solid-slider
     pageCategories:
       - UI
     npm:
       - solid-slider
-    disposition: candidate
+    disposition: tracked
   - title: solid-social
     url: https://github.com/high1/solid-social#readme
     pageCategories:
@@ -953,7 +953,7 @@ entries:
       - Routers
     npm:
       - solid-styled-jsx
-    disposition: candidate
+    disposition: tracked
   - title: solid-swr
     url: https://github.com/Tronikelis/solid-swr
     pageCategories:
@@ -1059,7 +1059,7 @@ entries:
       - UI
     npm:
       - "@minht11/solid-virtual-container"
-    disposition: candidate
+    disposition: tracked
   - title: solid-virtual-list
     url: https://github.com/nchudleigh/solid-virtual-list
     pageCategories:

@@ -1,0 +1,9 @@
+name: solid-map-gl
+category: ui-components
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: SolidJS Component Library for Mapbox GL JS & MapLibre GL JS
+attestations: []

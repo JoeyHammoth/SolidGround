@@ -163,10 +163,26 @@ The 16 not in the pilot: `solid-heroicons`, `solid-confetti-explosion`, `@tspart
 `solid-styled-jsx`, `@comvi/solid`, `classy-solid`, `solid-services`,
 `solid-firebase`, `solid-simple-popover`.
 
-- [ ] Repeat Task 3 in one batch, including the catalog flips.
-- [ ] Repeat Task 4. Gate: at 50 packages, collect stays under 20 minutes and
+- [x] Repeat Task 3 in one batch, including the catalog flips.
+- [x] Repeat Task 4. Gate: at 50 packages, collect stays under 20 minutes and
   the API stays under 150 KiB gzip. If either fails, stop and do Phase 4's
   measurement task before adding more.
+
+### Recorded results (2026-12-12)
+
+- **Collect.** 34 records in 19.7s (pilot); 50 records in 23.5s (this batch).
+  `pnpm validate` passed on both outputs. The gate is 20 minutes.
+- **Site at 50 packages.** 58 pages built; API 59 endpoints, **46.2 KiB gzip**
+  total, largest endpoint 1.7 KiB; landing JS 0.0 KiB, CSS 8.9 KiB. `a11y` is
+  clean on 58 pages and 1027 internal links resolve. The gate is 150 KiB.
+- **Smoke (Task 5).** Verify planned **9** package cells, not 20, and the run
+  was green. That is the planner working as designed: a cell is only planned
+  when the record has a `recommendedVersion`, and 11 of the 20 pilot packages
+  are `blocked` or `unmaintained` on Solid 2 and so have none. The pilot's
+  cells are recorded; the 20-cell pass needs those 11 to publish a version that
+  admits `solid-js@2` first. The `max-cells=20` cap was never hit.
+- **Catalog.** 46 tracked, 75 candidate, 1 superseded, 7 out-of-scope, 27
+  catalog-only; 50 registry packages covered.
 
 ## Phase 3 — Tier 2 and the full page (75 remaining candidates)
 

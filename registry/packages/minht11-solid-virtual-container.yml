@@ -1,0 +1,9 @@
+name: "@minht11/solid-virtual-container"
+category: ui-components
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Virtual list/grid for Solid-js.
+attestations: []

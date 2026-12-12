@@ -1,0 +1,9 @@
+name: solid-dnd-directive
+category: ui-components
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: An awesome drag and drop container for solid js, a port of the battle tested, production ready svelte-dnd-action
+attestations: []
