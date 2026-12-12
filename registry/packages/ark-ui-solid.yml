@@ -1,0 +1,9 @@
+name: "@ark-ui/solid"
+category: ui-components
+tracked: true
+family: "ark-ui"
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Headless UI components for Solid.
+attestations: []

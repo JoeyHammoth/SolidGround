@@ -1,0 +1,9 @@
+name: "@rnwonder/solid-date-picker"
+category: ui-components
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Date picker component for Solid.
+attestations: []

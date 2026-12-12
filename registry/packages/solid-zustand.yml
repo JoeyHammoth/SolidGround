@@ -1,0 +1,9 @@
+name: "solid-zustand"
+category: state
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Zustand bindings for Solid.
+attestations: []

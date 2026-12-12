@@ -1,0 +1,9 @@
+name: "solid-chartjs"
+category: ui-components
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Chart.js wrapper for Solid.
+attestations: []

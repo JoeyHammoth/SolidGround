@@ -1,0 +1,9 @@
+name: "@thisbeyond/solid-dnd"
+category: ui-components
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Drag-and-drop primitives for Solid.
+attestations: []

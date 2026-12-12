@@ -1,0 +1,9 @@
+name: "solid-refresh"
+category: build-tools
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: HMR refresh runtime for Solid components.
+attestations: []
