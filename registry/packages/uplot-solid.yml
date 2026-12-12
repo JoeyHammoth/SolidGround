@@ -1,0 +1,9 @@
+name: "uplot-solid"
+category: ui-components
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: uPlot chart bindings.
+attestations: []

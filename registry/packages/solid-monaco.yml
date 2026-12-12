@@ -1,0 +1,9 @@
+name: "solid-monaco"
+category: ui-components
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Monaco editor bindings.
+attestations: []

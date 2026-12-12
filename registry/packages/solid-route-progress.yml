@@ -1,0 +1,9 @@
+name: "solid-route-progress"
+category: ui-components
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Progress bar for route changes.
+attestations: []
