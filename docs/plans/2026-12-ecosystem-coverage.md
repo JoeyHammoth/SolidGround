@@ -243,11 +243,11 @@ of the 150 KiB budget.
 The matrix runs 3 cells a night by default. At 125 packages that is 42 nights
 for one pass; at 20 it is 7 nights.
 
-- [ ] Change the Verify input default and the scheduled plan cap to 20 cells.
-- [ ] Order cells: never-tested first, then the oldest `smokeAt`, then highest
+- [x] Change the Verify input default and the scheduled plan cap to 20 cells.
+- [x] Order cells: never-tested first, then the oldest `smokeAt`, then highest
   weekly downloads. The existing `planBatch` already skips fresh cells; add the
-  ordering as a tested comparator.
-- [ ] Keep the 256-cell ceiling, the control gate and the manual publish.
+  ordering as a tested comparator (`compareRotation`).
+- [x] Keep the 256-cell ceiling, the control gate and the manual publish.
 - [ ] Run one 20-cell scheduled batch and confirm the report and history jobs.
 
 ## Phase 5 — the catalogue surface

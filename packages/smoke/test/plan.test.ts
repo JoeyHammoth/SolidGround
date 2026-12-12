@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import type { PackageRecord, SmokeResult, SolidState } from "@solid-ground/schema";
-import { cellId, MAX_CELLS_PER_RUN, planBatch, shardOf } from "../src/index.js";
+import {
+  cellId,
+  compareRotation,
+  MAX_CELLS_PER_RUN,
+  planBatch,
+  shardOf,
+} from "../src/index.js";
 
 function record(overrides: Partial<PackageRecord> = {}): PackageRecord {
   return {
@@ -173,5 +179,80 @@ describe("planBatch", () => {
       planBatch({ records: [record()], solid: SOLID, shard: { index: 4, count: 4 }, now: NOW }),
     ).toThrow(/shard index/);
     expect(() => shardOf("pkg", 0)).toThrow(/positive integer/);
+  });
+
+  it("plans never-tested records first, then the longest wait", () => {
+    const cells = planBatch({
+      records: [
+        record({ name: "tested-recently", downloadsWeekly: 90_000 }),
+        record({ name: "never-tested", downloadsWeekly: 1 }),
+        record({ name: "tested-long-ago", downloadsWeekly: 50 }),
+      ],
+      solid: SOLID,
+      known: [
+        result({ name: "tested-recently", at: "2026-11-26T00:00:00Z" }),
+        result({ name: "tested-long-ago", at: "2026-11-20T00:00:00Z" }),
+      ],
+      staleAfterDays: 0,
+      now: NOW,
+    });
+    expect(cells.map((cell) => cell.name)).toEqual([
+      "never-tested",
+      "tested-long-ago",
+      "tested-recently",
+    ]);
+  });
+
+  it("breaks a wait tie on weekly downloads and puts unknown downloads last", () => {
+    const records = [
+      record({ name: "small", downloadsWeekly: 10 }),
+      record({ name: "unknown", downloadsWeekly: null }),
+      record({ name: "large", downloadsWeekly: 40_000 }),
+    ];
+    const known = records.map((entry) =>
+      result({ name: entry.name, at: "2026-11-25T00:00:00Z" }),
+    );
+    const cells = planBatch({ records, solid: SOLID, known, staleAfterDays: 0, now: NOW });
+    expect(cells.map((cell) => cell.name)).toEqual(["large", "small", "unknown"]);
+  });
+
+  it("fills a capped batch from the rotation, not from the alphabet", () => {
+    const cells = planBatch({
+      records: [
+        record({ name: "a-tested", downloadsWeekly: 5_000 }),
+        record({ name: "b-never" }),
+        record({ name: "c-never" }),
+      ],
+      solid: SOLID,
+      known: [result({ name: "a-tested", at: "2026-11-26T00:00:00Z" })],
+      staleAfterDays: 30,
+      maxCells: 2,
+      now: NOW,
+    });
+    expect(cells.map((cell) => cell.name)).toEqual(["b-never", "c-never"]);
+  });
+});
+
+describe("compareRotation", () => {
+  it("sorts never-tested first, then the oldest test, then downloads", () => {
+    const entries = [
+      { name: "fresh", downloadsWeekly: 1_000, lastTestedAt: "2026-11-26T00:00:00Z" },
+      { name: "never", downloadsWeekly: null, lastTestedAt: null },
+      { name: "old", downloadsWeekly: 10, lastTestedAt: "2026-11-01T00:00:00Z" },
+    ];
+    expect(entries.sort(compareRotation).map((entry) => entry.name)).toEqual([
+      "never",
+      "old",
+      "fresh",
+    ]);
+  });
+
+  it("treats an unparseable timestamp as the oldest test, so it is retested", () => {
+    expect(
+      compareRotation(
+        { name: "bad", downloadsWeekly: 1, lastTestedAt: "not-a-date" },
+        { name: "good", downloadsWeekly: 1, lastTestedAt: "2026-11-01T00:00:00Z" },
+      ),
+    ).toBeLessThan(0);
   });
 });

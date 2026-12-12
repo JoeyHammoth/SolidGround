@@ -1,12 +1,13 @@
 name: Verify
 
-# Phase 0 of the sandboxed matrix (issue #4): harness plus controls, three
-# hand-picked packages. Harden-Runner runs in block mode with the allowlist
-# `harden-egress-trial.yml` proves against a full import/build/types cell; an
-# endpoint missing there would discard a control day and break the publish
-# gate, so the trial is the gate for this file. A scheduled run cannot change a
-# record: folding a batch into the dataset needs the manual `publish` input,
-# and only after the controls have run clean for two weeks.
+# The sandboxed matrix (issue #4): harness plus controls, and a rotating batch
+# of the packages least recently tested. Harden-Runner runs in block mode with
+# the allowlist `harden-egress-trial.yml` proves against a full
+# import/build/types cell; an endpoint missing there would discard a control
+# day and break the publish gate, so the trial is the gate for this file. A
+# scheduled run cannot change a record: folding a batch into the dataset needs
+# the manual `publish` input, and only after the controls have run clean for two
+# weeks.
 
 on:
   workflow_dispatch:
@@ -22,7 +23,7 @@ on:
       max-cells:
         description: Cap on package cells per batch
         type: string
-        default: "3"
+        default: "20"
       shard:
         description: 'Shard as <index>/<count>, e.g. 0/4. Empty runs the whole plan.'
         type: string
@@ -75,8 +76,10 @@ jobs:
       - name: Plan the batch
         id: plan
         env:
-          PACKAGES: ${{ inputs.packages || '@solid-primitives/storage,@solidjs/meta,@kobalte/core' }}
-          MAX_CELLS: ${{ inputs.max-cells || '3' }}
+          # Empty selects the whole dataset, which the planner visits in rotation
+          # order: never tested, then longest wait, then highest downloads.
+          PACKAGES: ${{ inputs.packages }}
+          MAX_CELLS: ${{ inputs.max-cells || '20' }}
           FORCE: ${{ inputs.force || 'false' }}
           SHARD: ${{ inputs.shard || '' }}
         run: |
