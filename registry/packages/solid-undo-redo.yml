@@ -1,0 +1,9 @@
+name: "solid-undo-redo"
+category: primitives
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Undo and redo history signal.
+attestations: []

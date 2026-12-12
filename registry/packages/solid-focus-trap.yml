@@ -1,0 +1,9 @@
+name: "solid-focus-trap"
+category: primitives
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Focus trapping utility.
+attestations: []

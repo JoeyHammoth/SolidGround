@@ -1,0 +1,9 @@
+name: "solid-list"
+category: primitives
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: List navigation and selection utility.
+attestations: []

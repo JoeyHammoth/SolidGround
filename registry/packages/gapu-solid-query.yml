@@ -1,0 +1,9 @@
+name: "@gapu/solid-query"
+category: data-fetching
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: A query client modelled on TanStack Query.
+attestations: []

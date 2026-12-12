@@ -1,0 +1,9 @@
+name: "solid-presence"
+category: primitives
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Keeps an element mounted while it animates out.
+attestations: []

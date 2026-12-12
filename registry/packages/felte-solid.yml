@@ -1,0 +1,9 @@
+name: "@felte/solid"
+category: forms
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Form library with pluggable validation.
+attestations: []

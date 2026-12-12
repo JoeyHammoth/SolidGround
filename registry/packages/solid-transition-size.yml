@@ -1,0 +1,9 @@
+name: "solid-transition-size"
+category: primitives
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Animates an element between content sizes.
+attestations: []
