@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "name": "solid-heroicons",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/amoutonbrady/solid-heroicons",
+  "lines": [
+    {
+      "version": "3.2.4",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= ^1.2.5",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2023-06-17T09:07:13.255Z",
+      "deprecated": false
+    },
+    {
+      "version": "3.2.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= ^1.2.5",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-05-18T08:16:03.852Z",
+      "deprecated": false
+    },
+    {
+      "version": "3.2.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= ^1.2.5",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-05-18T08:11:54.221Z",
+      "deprecated": false
+    },
+    {
+      "version": "3.2.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= ^1.2.5",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-05-18T08:09:39.918Z",
+      "deprecated": false
+    },
+    {
+      "version": "3.2.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= ^1.2.5",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-05-18T08:06:49.566Z",
+      "deprecated": false
+    },
+    {
+      "version": "3.1.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= ^1.2.5",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-11-11T12:17:31.141Z",
+      "deprecated": false
+    },
+    {
+      "version": "3.1.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= ^1.2.5",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-09-10T11:59:33.886Z",
+      "deprecated": false
+    },
+    {
+      "version": "3.0.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= ^1.2.5",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-08-27T09:03:52.771Z",
+      "deprecated": false
+    },
+    {
+      "version": "3.0.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= ^1.2.5",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-08-27T08:21:59.993Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= ^1.2.5",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-03-15T11:03:56.460Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= ^1.2.5",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-02-27T00:21:32.064Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T03:32:58.197Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 3652,
+  "links": {
+    "npm": "https://www.npmjs.com/package/solid-heroicons",
+    "repository": "https://github.com/amoutonbrady/solid-heroicons",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "unmaintained",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "No release has been published for 41 months."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}

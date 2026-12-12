@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "name": "classy-solid",
+  "family": null,
+  "category": "primitives",
+  "repository": "https://github.com/lume/classy-solid",
+  "lines": [
+    {
+      "version": "0.5.2",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.3.13",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2026-01-04T18:00:52.900Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.3.13",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2025-12-31T10:00:34.040Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.3.13",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2025-12-14T09:19:52.160Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.4.4",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.3.13",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2025-11-24T18:52:57.936Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.4.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.3.13",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-10-16T19:30:56.177Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.4.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.3.13",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-09-27T03:25:39.974Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.4.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.3.13",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-09-25T22:26:08.821Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.4.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.3.13",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-09-25T22:20:49.287Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.3.9",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.3.13",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-09-17T18:37:56.760Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.3.8",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.3.13",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-09-12T02:07:11.297Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T03:32:58.197Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 655,
+  "links": {
+    "npm": "https://www.npmjs.com/package/classy-solid",
+    "repository": "https://github.com/lume/classy-solid",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "blocked",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "The newest stable release 0.5.2 declares `^1.3.13` and does not admit Solid 2.",
+    "Published code in 0.5.2 imports APIs that Solid 2 removed (see static findings)."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}

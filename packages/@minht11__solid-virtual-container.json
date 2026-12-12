@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "name": "@minht11/solid-virtual-container",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/minht11/solid-virtual-container",
+  "lines": [
+    {
+      "version": "0.2.1",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= 1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": false,
+      "publishedAt": "2021-08-06T19:29:24.829Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= 1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2021-07-17T19:01:57.311Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.1.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= 1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2021-07-04T06:08:24.558Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.1.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= 1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2021-07-04T05:42:43.385Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.1.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= 1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2021-07-04T05:30:50.608Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T03:32:58.197Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 2335,
+  "links": {
+    "npm": "https://www.npmjs.com/package/@minht11/solid-virtual-container",
+    "repository": "https://github.com/minht11/solid-virtual-container",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "ready",
+  "confidence": [
+    "D"
+  ],
+  "verified": false,
+  "reasons": [
+    "Stable release 0.2.0 admits Solid 2 (`>= 1.0.0`).",
+    "The published code has not been statically scanned yet."
+  ],
+  "recommendedVersion": "0.2.1",
+  "solid2Version": "0.2.1",
+  "solid2Tag": "latest"
+}

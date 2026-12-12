@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "name": "solid-services",
+  "family": null,
+  "category": "state",
+  "repository": "https://github.com/exelord/solid-services",
+  "lines": [
+    {
+      "version": "4.3.2",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.0.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": true,
+      "publishedAt": "2023-05-10T16:53:51.426Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.3.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.0.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-05-10T11:08:11.077Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.2.4",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.0.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-04-02T14:50:42.193Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.2.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.0.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-05T11:03:17.988Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.2.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.0.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-02-16T09:59:23.199Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.2.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.0.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-02-16T09:07:15.395Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.2.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.0.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-02-03T17:38:06.982Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.1.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.0.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-12-31T09:55:27.053Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.1.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.0.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-11-20T13:33:25.849Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.0.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-11-20T13:11:41.207Z",
+      "deprecated": false
+    },
+    {
+      "version": "3.2.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.0.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-08-05T17:26:21.270Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.1.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.3.14",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-04-10T09:30:55.101Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.3.1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-01-08T18:27:34.816Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.3.1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-01-08T17:35:09.997Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T03:32:58.197Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 961,
+  "links": {
+    "npm": "https://www.npmjs.com/package/solid-services",
+    "repository": "https://github.com/exelord/solid-services",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "unmaintained",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "No release has been published for 43 months."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}

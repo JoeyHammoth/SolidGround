@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "name": "solid-confetti-explosion",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/davedbase/solid-confetti-explosion",
+  "lines": [
+    {
+      "version": "1.2.4",
+      "tag": "beta",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.16",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2024-04-08T16:33:17.072Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.16",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-04-08T16:10:05.206Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.16",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-04-08T15:34:18.334Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.16",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-04-08T15:32:46.162Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.16",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-04-08T02:06:49.049Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.1.8",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.9",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-09-28T15:09:42.290Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.1.7",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.9",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-09-28T15:07:12.199Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.1.6",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.9",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-01-21T16:16:20.036Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.1.5",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.9",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-01-14T18:58:48.351Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.1.4",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.9",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-01-14T18:56:12.272Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T03:32:58.197Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 3146,
+  "links": {
+    "npm": "https://www.npmjs.com/package/solid-confetti-explosion",
+    "repository": "https://github.com/davedbase/solid-confetti-explosion",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "unmaintained",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "No release has been published for 32 months."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}

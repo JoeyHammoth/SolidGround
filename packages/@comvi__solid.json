@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "name": "@comvi/solid",
+  "family": null,
+  "category": "other",
+  "repository": "https://github.com/comvi-io/comvi-js",
+  "lines": [
+    {
+      "version": "0.8.0",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2026-12-11T09:01:18.008Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.8.0-rc.4",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "rc",
+      "solidRange": "^1.8.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-09T10:01:48.113Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.8.0-rc.3",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "rc",
+      "solidRange": "^1.8.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-09T03:52:02.407Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.8.0-rc.2",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "rc",
+      "solidRange": "^1.8.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-08T09:54:01.536Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.8.0-rc.1",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "rc",
+      "solidRange": "^1.8.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-07T17:15:45.967Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.8.0-rc.0",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "rc",
+      "solidRange": "^1.8.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-07T09:32:43.005Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.7.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-10-26T06:33:14.397Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.7.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-10-24T05:56:01.845Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.6.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-10-20T04:27:03.718Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-10-10T06:38:49.037Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T03:32:58.197Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 962,
+  "links": {
+    "npm": "https://www.npmjs.com/package/@comvi/solid",
+    "repository": "https://github.com/comvi-io/comvi-js",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "blocked",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "The newest stable release 0.8.0 declares `^1.8.0` and does not admit Solid 2.",
+    "Published code in 0.8.0 imports APIs that Solid 2 removed (see static findings)."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}

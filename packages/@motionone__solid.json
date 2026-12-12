@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "name": "@motionone/solid",
+  "family": null,
+  "category": "ui-components",
+  "repository": null,
+  "lines": [
+    {
+      "version": "10.16.4",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2023-09-21T13:33:28.722Z",
+      "deprecated": true
+    },
+    {
+      "version": "10.16.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-09-21T09:45:06.986Z",
+      "deprecated": true
+    },
+    {
+      "version": "10.16.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-05-16T08:05:08.793Z",
+      "deprecated": true
+    },
+    {
+      "version": "10.16.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-23T08:18:41.841Z",
+      "deprecated": true
+    },
+    {
+      "version": "10.15.5",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-01-11T10:07:00.692Z",
+      "deprecated": true
+    },
+    {
+      "version": "10.15.4",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-12-18T16:17:48.085Z",
+      "deprecated": true
+    },
+    {
+      "version": "10.15.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.4.1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-12-06T11:04:08.631Z",
+      "deprecated": true
+    },
+    {
+      "version": "10.15.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.4.1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-12-06T10:59:40.516Z",
+      "deprecated": true
+    },
+    {
+      "version": "10.15.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.4.1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-12-06T10:36:09.931Z",
+      "deprecated": true
+    },
+    {
+      "version": "10.15.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.4.1",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-12-05T15:43:10.989Z",
+      "deprecated": true
+    },
+    {
+      "version": "10.8.0-beta.4",
+      "tag": "canary",
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.3.13",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-04-28T08:20:01.785Z",
+      "deprecated": true
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T03:32:58.197Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 2938,
+  "links": {
+    "npm": "https://www.npmjs.com/package/@motionone/solid",
+    "repository": null,
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "unmaintained",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "The package is deprecated on npm.",
+    "No release has been published for 38 months."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}

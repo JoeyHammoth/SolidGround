@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "name": "solid-map-gl",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/GIShub4/solid-map-gl",
+  "lines": [
+    {
+      "version": "2.3.16",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.0 <2.0.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2026-12-06T15:26:26.241Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.3.15",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.0 <2.0.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-06T02:03:42.609Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.3.14",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.0 <2.0.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-11-29T15:30:10.483Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.3.13",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.0 <2.0.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-11-22T15:28:16.192Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.3.12",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.0 <2.0.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-11-15T15:33:19.581Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.3.11",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.0 <2.0.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-11-15T15:29:21.983Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.3.10",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.0 <2.0.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-11-15T15:26:33.950Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.3.9",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.0 <2.0.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-11-08T15:30:13.065Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.3.8",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.0 <2.0.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-11-01T15:26:30.173Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.3.7",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.0 <2.0.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-10-25T15:33:29.008Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.13.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "*",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2025-08-22T04:27:02.806Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T03:32:58.197Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 1060,
+  "links": {
+    "npm": "https://www.npmjs.com/package/solid-map-gl",
+    "repository": "https://github.com/GIShub4/solid-map-gl",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "ready",
+  "confidence": [
+    "D"
+  ],
+  "verified": false,
+  "reasons": [
+    "Stable release 1.13.0 admits Solid 2 (`*`).",
+    "The published code has not been statically scanned yet."
+  ],
+  "recommendedVersion": "1.13.0",
+  "solid2Version": "1.13.0",
+  "solid2Tag": null
+}

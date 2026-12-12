@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "name": "solid-hcaptcha",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/Vexcited/solid-hcaptcha",
+  "lines": [
+    {
+      "version": "1.1.0",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0 || ^1.7.0 || ^1.8.0 || ^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2025-02-28T23:05:24.148Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0 || ^1.7.0 || ^1.8.0 || ^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-10-12T22:21:09.119Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.4.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.15 || ^1.7.12",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-10-05T09:48:36.030Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.3.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.15 || ^1.7.11",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-09-02T14:19:24.969Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.6",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.5",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-12-16T15:43:34.618Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.5",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.4.2",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-06-04T17:53:20.701Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.4",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.4.2",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-05-26T18:04:23.952Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.4.2",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-05-26T17:48:15.921Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.4.2",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-05-26T15:44:24.381Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.4.2",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-05-26T12:10:22.995Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T03:32:58.197Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 2569,
+  "links": {
+    "npm": "https://www.npmjs.com/package/solid-hcaptcha",
+    "repository": "https://github.com/Vexcited/solid-hcaptcha",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "unmaintained",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "No release has been published for 21 months."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}

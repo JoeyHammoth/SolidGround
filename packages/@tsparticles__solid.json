@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "name": "@tsparticles/solid",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/tsparticles/tsparticles",
+  "lines": [
+    {
+      "version": "4.6.0",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": false,
+      "publishedAt": "2026-11-13T19:10:41.955Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.5.4",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-11-11T09:50:41.629Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.5.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-11-06T15:56:04.711Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.5.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-11-05T23:52:58.487Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.5.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-11-02T18:12:34.968Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.5.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-10-25T22:27:51.987Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.4.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-08-31T00:26:38.037Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.3.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-07-10T10:34:29.502Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.3.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-07-01T11:17:56.608Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.3.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-06-27T19:26:17.520Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.0-beta.17",
+      "tag": "beta",
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-05-15T01:03:02.363Z",
+      "deprecated": true
+    },
+    {
+      "version": "3.0.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-12-29T00:56:21.866Z",
+      "deprecated": true
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T03:32:58.197Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 3358,
+  "links": {
+    "npm": "https://www.npmjs.com/package/@tsparticles/solid",
+    "repository": "https://github.com/tsparticles/tsparticles",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "ready",
+  "confidence": [
+    "D"
+  ],
+  "verified": false,
+  "reasons": [
+    "Stable release 4.5.4 admits Solid 2 (`>=1.0.0`).",
+    "The published code has not been statically scanned yet."
+  ],
+  "recommendedVersion": "4.6.0",
+  "solid2Version": "4.6.0",
+  "solid2Tag": "latest"
+}
