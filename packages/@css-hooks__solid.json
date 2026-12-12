@@ -6,8 +6,20 @@
   "repository": "https://github.com/css-hooks/css-hooks",
   "lines": [
     {
-      "version": "4.0.1-next.2",
+      "version": "4.0.1-next.3",
       "tag": "next",
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": null,
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-12T13:35:23.609Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.1-next.2",
+      "tag": null,
       "stability": "prerelease",
       "phase": "next",
       "solidRange": null,
@@ -114,18 +126,6 @@
       "deprecated": false
     },
     {
-      "version": "4.0.0-next.108",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "next",
-      "solidRange": null,
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-11-29T18:16:18.503Z",
-      "deprecated": false
-    },
-    {
       "version": "3.1.2",
       "tag": null,
       "stability": "stable",
@@ -187,7 +187,7 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-12T11:10:38.785Z",
+  "checkedAt": "2026-12-12T18:16:53.391Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
