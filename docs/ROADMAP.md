@@ -24,8 +24,8 @@ what is planned.
   and 1 superseded. Reaching 125 tracked packages is M8. The built API is
   16.4 KiB gzip at 14 records (about 1.0 KiB per record), so the 150 KiB total
   budget has roughly 14 KiB left at 125; the plan re-bases it at 100 tracked
-  packages. Nightly Verify plans 3 cells, so a full pass would take 42 nights;
-  the plan raises the batch to 20 and tests never-tested packages first.
+  packages. Nightly Verify plans 20 cells, so a full pass takes about 7 nights;
+  the rotation tests never-tested packages first, then the longest wait.
   `pnpm catalog:check` enforces the ledger in CI. A weekly `Catalog sync`
   workflow now parses the rendered page (156 projects, 236 cards), resolves new
   entries by exact name or repository match, and pushes a proposal to

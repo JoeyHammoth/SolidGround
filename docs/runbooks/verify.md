@@ -43,10 +43,26 @@ night. The issue closes when the two editions agree again. Refreshing a record
 is the same procedure as the fixture refresh above: copy the published record,
 its index row, and `meta.json`/`solid.json` when the counts move.
 
+## Rotation order
+
+A scheduled run passes no `packages` input, so the plan covers the whole
+dataset and stops at `max-cells` (20 by default). The planner visits records in
+this order, so a truncated batch is the least recently covered packages rather
+than an alphabetical prefix:
+
+1. never tested (no published smoke result at all),
+2. then the longest wait since the newest result for that package,
+3. then the highest `downloadsWeekly`, with an unknown figure last,
+4. then the name, so the order is stable between runs.
+
+Fresh cells are still skipped (`staleAfterDays`, 7 by default), so the tail of
+the rotation is what fills a short batch. A dispatch with `packages` set keeps
+the old behaviour: only those names are planned.
+
 ## Sharding a large plan
 
-One plan never exceeds GitHub's 256-job limit, and a batch is normally three
-cells. When the tracked set is larger than one batch should cover, dispatch the
+One plan never exceeds GitHub's 256-job limit, and a batch is 20 cells by
+default. When the tracked set is larger than one batch should cover, dispatch the
 workflow once per shard with `shard: 0/4`, `1/4`, `2/4`, `3/4` (and a matching
 `max-cells`, for example `256`). Packages are assigned by a stable hash of the
 name, so each package stays in the same slice across dispatches and the slices

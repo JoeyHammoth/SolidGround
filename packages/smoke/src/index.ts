@@ -4,10 +4,12 @@ export {
   MAX_CELLS_PER_RUN,
   artifactId,
   cellId,
+  compareRotation,
   planBatch,
   shardOf,
   type CellSource,
   type PlanOptions,
+  type RotationEntry,
   type SmokeCell,
   type SmokeSteps,
 } from "./plan.js";

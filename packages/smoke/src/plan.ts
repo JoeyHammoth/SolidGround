@@ -93,6 +93,38 @@ export function artifactId(cell: Pick<SmokeCell, "name" | "version" | "solid">):
     .slice(0, 120);
 }
 
+/** The ranking inputs for one record in the nightly rotation. */
+export interface RotationEntry {
+  name: string;
+  downloadsWeekly: number | null;
+  /** The newest result for the package, across versions and channels. */
+  lastTestedAt: string | null;
+}
+
+/**
+ * Rotation order: never tested first, then the longest wait since a test, then
+ * the most-downloaded package, then the name. Without the first rule a package
+ * with no result would starve behind fresh high-download ones; without the
+ * second, a stale low-download package would never come up. A null download
+ * figure sorts last because it is missing evidence, not zero use.
+ */
+export function compareRotation(a: RotationEntry, b: RotationEntry): number {
+  if ((a.lastTestedAt === null) !== (b.lastTestedAt === null)) {
+    return a.lastTestedAt === null ? -1 : 1;
+  }
+  if (a.lastTestedAt !== null && b.lastTestedAt !== null) {
+    const at = Date.parse(a.lastTestedAt);
+    const bt = Date.parse(b.lastTestedAt);
+    // An unparseable timestamp is treated as the oldest test, so a bad record
+    // fails safe into being retested rather than parked forever.
+    if (Number.isNaN(at) !== Number.isNaN(bt)) return Number.isNaN(at) ? -1 : 1;
+    if (!Number.isNaN(at) && at !== bt) return at - bt;
+  }
+  const downloads = (b.downloadsWeekly ?? -1) - (a.downloadsWeekly ?? -1);
+  if (downloads !== 0) return downloads;
+  return a.name.localeCompare(b.name);
+}
+
 /**
  * Choose the cells worth running. Pure: it reads only its arguments.
  *
@@ -100,6 +132,9 @@ export function artifactId(cell: Pick<SmokeCell, "name" | "version" | "solid">):
  * the version a fold would apply to — testing anything else produces a result
  * with nowhere to go. Fresh results are skipped unless `force` is set, and the
  * batch stops at `maxCells` so the matrix rotates instead of growing.
+ *
+ * Records are visited in `compareRotation` order, so a truncated batch is the
+ * least recently covered packages rather than an alphabetical prefix.
  */
 export function planBatch(options: PlanOptions): SmokeCell[] {
   const now = options.now ?? new Date();
@@ -128,9 +163,24 @@ export function planBatch(options: PlanOptions): SmokeCell[] {
   }
 
   const cells: SmokeCell[] = [];
-  const records = [...options.records].sort((a, b) =>
-    a.name.localeCompare(b.name),
-  );
+  const lastTested = new Map<string, string>();
+  for (const result of options.known ?? []) {
+    const previous = lastTested.get(result.name);
+    if (previous === undefined || Date.parse(result.at) > Date.parse(previous)) {
+      lastTested.set(result.name, result.at);
+    }
+  }
+  const records = options.records
+    .map((record) => ({
+      record,
+      entry: {
+        name: record.name,
+        downloadsWeekly: record.downloadsWeekly ?? null,
+        lastTestedAt: lastTested.get(record.name) ?? null,
+      },
+    }))
+    .sort((a, b) => compareRotation(a.entry, b.entry))
+    .map(({ record }) => record);
   for (const record of records) {
     const version = record.recommendedVersion;
     if (version === null) continue;

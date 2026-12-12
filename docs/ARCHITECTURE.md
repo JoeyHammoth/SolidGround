@@ -126,7 +126,7 @@ are measured in the [coverage plan](plans/2026-12-ecosystem-coverage.md):
 |---|---|---|
 | Collect timeout | 30 minutes for 14 packages | Measure before changing; shard above 20 minutes |
 | API gzip budget | 16.4 KiB of 150 KiB for 14 records | About 136 KiB projected; re-base at 100 tracked |
-| Verify batch | 3 cells a night, 256 ceiling | 42 nights per pass; plan raises the batch to 20 |
+| Verify batch | 20 cells a night, 256 ceiling | About 7 nights per pass; rotation is never-tested first |
 | Catalog sync | Weekly page fetch; 100-project floor, 20% removal guard | Same guards; a markup change fails the run instead of truncating scope |
 
 ## Public outputs
