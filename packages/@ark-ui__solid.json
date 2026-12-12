@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "name": "@ark-ui/solid",
+  "family": "ark-ui",
+  "category": "ui-components",
+  "repository": "https://github.com/chakra-ui/ark",
+  "lines": [
+    {
+      "version": "6.0.0-next.0",
+      "tag": "next",
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-10-06T14:13:57.098Z",
+      "deprecated": false
+    },
+    {
+      "version": "5.40.3",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": false,
+      "publishedAt": "2026-12-10T18:19:41.537Z",
+      "deprecated": false
+    },
+    {
+      "version": "5.40.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-12-10T09:55:37.416Z",
+      "deprecated": false
+    },
+    {
+      "version": "5.40.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-11-23T10:33:52.959Z",
+      "deprecated": false
+    },
+    {
+      "version": "5.40.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-10-29T17:25:28.842Z",
+      "deprecated": false
+    },
+    {
+      "version": "5.39.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-10-05T23:09:32.521Z",
+      "deprecated": false
+    },
+    {
+      "version": "5.39.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-09-13T21:16:47.694Z",
+      "deprecated": false
+    },
+    {
+      "version": "5.39.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-08-28T10:19:11.744Z",
+      "deprecated": false
+    },
+    {
+      "version": "5.39.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-08-22T09:25:05.831Z",
+      "deprecated": false
+    },
+    {
+      "version": "5.38.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-08-17T18:04:53.829Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.10.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2025-02-21T15:26:34.660Z",
+      "deprecated": false
+    },
+    {
+      "version": "3.13.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2024-09-24T14:15:19.600Z",
+      "deprecated": false
+    },
+    {
+      "version": "3.0.0-7",
+      "tag": "rc",
+      "stability": "prerelease",
+      "phase": "dev",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2024-05-22T09:50:45.701Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.2.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2024-02-27T11:06:13.890Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.3.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2024-01-17T18:06:54.202Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0-beta.3",
+      "tag": "beta",
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-10-31T10:42:27.225Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.11.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.6.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-09-08T23:05:04.859Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": false,
+  "checkedAt": "2026-12-12T03:11:14.814Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 123389,
+  "links": {
+    "npm": "https://www.npmjs.com/package/@ark-ui/solid",
+    "repository": "https://github.com/chakra-ui/ark",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "ready",
+  "confidence": [
+    "D"
+  ],
+  "verified": false,
+  "reasons": [
+    "Stable release 5.40.2 admits Solid 2 (`>=1.6.0`).",
+    "The published code has not been statically scanned yet."
+  ],
+  "recommendedVersion": "5.40.3",
+  "solid2Version": "5.40.3",
+  "solid2Tag": "latest"
+}

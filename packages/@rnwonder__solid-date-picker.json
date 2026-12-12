@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "name": "@rnwonder/solid-date-picker",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/rnwonder/solid-date-picker",
+  "lines": [
+    {
+      "version": "2.0.4",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": true,
+      "publishedAt": "2026-12-11T16:22:52.984Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-12-10T23:17:38.711Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-12-10T22:31:23.671Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-12-10T02:01:35.520Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-12-10T01:00:00.931Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.5.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.12",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2025-08-16T15:19:16.294Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.4.9",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.12",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2025-08-16T09:15:44.939Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.4.8",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.12",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2025-07-31T16:46:16.844Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.4.7",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.12",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2025-06-11T18:04:54.733Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.4.6",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.12",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2025-06-11T03:21:15.994Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.9.5",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.12",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-02-01T20:38:25.296Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T03:11:14.814Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 8213,
+  "links": {
+    "npm": "https://www.npmjs.com/package/@rnwonder/solid-date-picker",
+    "repository": "https://github.com/rnwonder/solid-date-picker",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "ready",
+  "confidence": [
+    "D",
+    "S"
+  ],
+  "verified": false,
+  "reasons": [
+    "Stable release 2.0.4 admits Solid 2 (`^2.0.0`).",
+    "Static scan of the published code found no removed Solid 1 APIs."
+  ],
+  "recommendedVersion": "2.0.4",
+  "solid2Version": "2.0.4",
+  "solid2Tag": "latest"
+}

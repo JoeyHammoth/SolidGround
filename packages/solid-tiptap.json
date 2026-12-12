@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "name": "solid-tiptap",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/lxsmnsyc/solid-tiptap",
+  "lines": [
+    {
+      "version": "1.0.0",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": true,
+      "publishedAt": "2026-11-17T17:53:46.158Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.9.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-10-30T05:49:45.351Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.8.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2025-08-06T17:16:13.129Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.7.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-01-28T04:28:14.832Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.6.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-04-10T13:58:12.681Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-03T09:48:05.645Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-03T09:45:51.390Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.4.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-10-13T09:59:37.071Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.3.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2022-01-06T07:40:18.496Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.3.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.1.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2021-10-31T00:08:08.550Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": false,
+  "checkedAt": "2026-12-12T03:11:14.814Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 7508,
+  "links": {
+    "npm": "https://www.npmjs.com/package/solid-tiptap",
+    "repository": "https://github.com/lxsmnsyc/solid-tiptap",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "ready",
+  "confidence": [
+    "D",
+    "S"
+  ],
+  "verified": false,
+  "reasons": [
+    "Stable release 1.0.0 admits Solid 2 (`^2.0.0`).",
+    "Static scan of the published code found no removed Solid 1 APIs."
+  ],
+  "recommendedVersion": "1.0.0",
+  "solid2Version": "1.0.0",
+  "solid2Tag": "latest"
+}

@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "name": "solid-zustand",
+  "family": null,
+  "category": "state",
+  "repository": "https://github.com/wobsoriano/solid-zustand",
+  "lines": [
+    {
+      "version": "2.0.0",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2025-12-10T03:24:01.536Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.8.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-05-13T19:49:19.003Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.8.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-02-07T04:04:41.144Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.7.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-11-05T06:05:46.726Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.7.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-05-29T15:41:26.655Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.5.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-05-29T15:36:40.052Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.5.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.4.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2022-10-21T03:50:42.247Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.4.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.4.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2022-07-30T21:57:35.422Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.4.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.4.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2022-07-05T05:00:31.155Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.4.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.4.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2022-05-13T22:55:00.633Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": false,
+  "checkedAt": "2026-12-12T03:11:14.814Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 5944,
+  "links": {
+    "npm": "https://www.npmjs.com/package/solid-zustand",
+    "repository": "https://github.com/wobsoriano/solid-zustand",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "ready",
+  "confidence": [
+    "D"
+  ],
+  "verified": false,
+  "reasons": [
+    "Stable release 1.5.0 admits Solid 2 (`>=1.4.0`).",
+    "The published code has not been statically scanned yet."
+  ],
+  "recommendedVersion": "1.5.0",
+  "solid2Version": "1.5.0",
+  "solid2Tag": null
+}

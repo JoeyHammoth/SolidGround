@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "name": "terracotta",
+  "family": null,
+  "category": "build-tools",
+  "repository": "https://github.com/lxsmnsyc/terracotta",
+  "lines": [
+    {
+      "version": "2.0.1",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": true,
+      "publishedAt": "2026-12-07T12:31:43.686Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-11-17T17:37:52.653Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.0-next.12",
+      "tag": "next",
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "^2.0.0-rc.13",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-11-10T00:47:26.677Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.0-next.11",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "^2.0.0-rc.13",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-10-30T05:35:08.165Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.0-next.10",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "^2.0.0-rc.13",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-10-14T07:48:50.073Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.0-next.9",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "^2.0.0-rc.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-09-02T13:28:58.772Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.0-next.8",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "^2.0.0-rc.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-08-21T11:35:59.352Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.0-next.7",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "^2.0.0-rc.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-08-21T06:56:38.804Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.0-next.6",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "^2.0.0-beta.15",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-07-07T19:09:40.553Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.0-next.5",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": "^2.0.0-beta.15",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-07-07T19:06:10.473Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.3.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-11-10T03:20:10.357Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.13.2-alpha.212",
+      "tag": "canary",
+      "stability": "prerelease",
+      "phase": "alpha",
+      "solidRange": "^1.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-04-08T03:39:35.844Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": false,
+  "checkedAt": "2026-12-12T03:11:14.814Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 519263,
+  "links": {
+    "npm": "https://www.npmjs.com/package/terracotta",
+    "repository": "https://github.com/lxsmnsyc/terracotta",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "ready",
+  "confidence": [
+    "D",
+    "S"
+  ],
+  "verified": false,
+  "reasons": [
+    "Stable release 2.0.1 admits Solid 2 (`^2.0.0`).",
+    "Static scan of the published code found no removed Solid 1 APIs."
+  ],
+  "recommendedVersion": "2.0.1",
+  "solid2Version": "2.0.1",
+  "solid2Tag": "latest"
+}

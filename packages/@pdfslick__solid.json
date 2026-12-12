@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "name": "@pdfslick/solid",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/pdfslick/pdfslick",
+  "lines": [
+    {
+      "version": "4.0.3",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.5.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": false,
+      "publishedAt": "2026-10-09T14:04:28.050Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.5.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-08-09T21:49:46.568Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.5.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-08-01T17:06:02.303Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.5.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-06-07T13:20:30.899Z",
+      "deprecated": false
+    },
+    {
+      "version": "3.1.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.5.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2025-11-18T15:48:21.348Z",
+      "deprecated": false
+    },
+    {
+      "version": "3.0.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.5.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2025-05-01T23:09:44.010Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.3.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.5.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2025-03-11T23:41:57.289Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.2.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.5.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2025-02-27T11:12:36.069Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.1.4-next.0",
+      "tag": "next",
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": ">=1.5.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2025-02-25T00:08:49.648Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.1.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.5.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2025-02-14T18:58:01.332Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.5.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.5.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2024-09-15T19:09:13.672Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T03:11:14.814Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 4754,
+  "links": {
+    "npm": "https://www.npmjs.com/package/@pdfslick/solid",
+    "repository": "https://github.com/pdfslick/pdfslick",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "ready",
+  "confidence": [
+    "D"
+  ],
+  "verified": false,
+  "reasons": [
+    "Stable release 4.0.2 admits Solid 2 (`>=1.5.0`).",
+    "The published code has not been statically scanned yet."
+  ],
+  "recommendedVersion": "4.0.3",
+  "solid2Version": "4.0.3",
+  "solid2Tag": "latest"
+}

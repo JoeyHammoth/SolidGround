@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T19:37:13.696Z",
-  "lastSuccessfulCollect": "2026-12-11T19:37:13.696Z",
+  "generatedAt": "2026-12-12T03:11:14.814Z",
+  "lastSuccessfulCollect": "2026-12-12T03:11:14.814Z",
   "lastSuccessfulVerify": null,
   "solid": {
     "stable2": "2.0.5",
     "next": "2.0.0-rc.23",
-    "observedAt": "2026-12-11T19:37:13.695Z"
+    "observedAt": "2026-12-12T03:11:14.813Z"
   },
   "counts": {
-    "ready": 9,
-    "prerelease": 1,
+    "ready": 20,
+    "prerelease": 2,
     "in-progress": 0,
-    "blocked": 4,
-    "unmaintained": 0,
+    "blocked": 6,
+    "unmaintained": 6,
     "agnostic": 0,
     "unknown": 0,
-    "total": 14
+    "total": 34
   },
   "versions": {
     "rules": "2026.11.1",
@@ -24,8 +24,8 @@
     "schema": 1
   },
   "coverage": {
-    "tracked": 14,
-    "curated": 14,
+    "tracked": 34,
+    "curated": 34,
     "candidates": 0
   },
   "anomaly": {

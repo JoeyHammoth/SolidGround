@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "name": "solid-transition-group",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/solidjs/solid-transition-group",
+  "lines": [
+    {
+      "version": "0.3.0",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.12",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": true,
+      "publishedAt": "2025-01-29T16:31:03.276Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.12",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-08-04T13:30:59.626Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.12",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-23T11:55:33.624Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.12",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-23T11:53:46.460Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-20T21:17:54.852Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.0-beta.0",
+      "tag": "beta",
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.5.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-19T09:25:58.809Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.1.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-19T09:16:44.364Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.1.1-beta.0",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.5.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-18T09:03:26.891Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.1.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.5.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-16T16:36:50.479Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.1.0-beta.0",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.5.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-03-13T18:26:34.429Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T03:11:14.814Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 7054280,
+  "links": {
+    "npm": "https://www.npmjs.com/package/solid-transition-group",
+    "repository": "https://github.com/solidjs/solid-transition-group",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "unmaintained",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "No release has been published for 22 months."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}

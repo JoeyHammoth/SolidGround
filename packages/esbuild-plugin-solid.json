@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "name": "esbuild-plugin-solid",
+  "family": null,
+  "category": "build-tools",
+  "repository": "https://github.com/amoutonbrady/esbuild-plugin-solid",
+  "lines": [
+    {
+      "version": "0.6.0",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= 1.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": true,
+      "publishedAt": "2024-05-05T10:53:52.360Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.5.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= 1.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2023-01-22T22:10:32.628Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.4.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= 1.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2021-12-24T21:53:37.146Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.4.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= 1.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2021-11-22T08:17:56.988Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.4.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= 0.26",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2021-09-08T11:43:53.366Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.3.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= 0.26",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2021-08-01T19:47:55.979Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.3.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= 0.26",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2021-06-30T11:56:07.824Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.2.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= 0.26",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2021-05-13T11:41:47.534Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.1.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">= 0.26",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2021-04-10T15:52:12.100Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^0.23",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2020-12-31T23:05:28.224Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T03:11:14.814Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 165721,
+  "links": {
+    "npm": "https://www.npmjs.com/package/esbuild-plugin-solid",
+    "repository": "https://github.com/amoutonbrady/esbuild-plugin-solid",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "ready",
+  "confidence": [
+    "D",
+    "S"
+  ],
+  "verified": false,
+  "reasons": [
+    "Stable release 0.6.0 admits Solid 2 (`>= 1.0`).",
+    "Static scan of the published code found no removed Solid 1 APIs."
+  ],
+  "recommendedVersion": "0.6.0",
+  "solid2Version": "0.6.0",
+  "solid2Tag": "latest"
+}

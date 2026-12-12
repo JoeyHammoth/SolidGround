@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "name": "solid-markdown",
+  "family": null,
+  "category": "ui-components",
+  "repository": "https://github.com/andi23rosca/solid-markdown",
+  "lines": [
+    {
+      "version": "2.1.1",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2025-11-29T10:40:22.803Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.1.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2025-11-28T20:37:48.845Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.14",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-11-27T20:23:12.481Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.13",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-06-03T13:14:18.287Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.12",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-06-03T13:03:52.562Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.11",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-06-03T12:55:06.074Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.10",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-06-03T12:31:58.700Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.9",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-06-03T11:34:48.740Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.8",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-06-03T11:21:48.639Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.7",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2024-06-03T10:55:48.793Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.2.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.2.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2023-04-10T11:17:04.370Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-12T03:11:14.814Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 8654,
+  "links": {
+    "npm": "https://www.npmjs.com/package/solid-markdown",
+    "repository": "https://github.com/andi23rosca/solid-markdown",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "blocked",
+  "confidence": [],
+  "verified": false,
+  "reasons": [
+    "The newest stable release 2.1.1 declares `^1.6.0` and does not admit Solid 2.",
+    "Published code in 2.1.1 imports APIs that Solid 2 removed (see static findings)."
+  ],
+  "recommendedVersion": null,
+  "solid2Version": null,
+  "solid2Tag": null
+}
