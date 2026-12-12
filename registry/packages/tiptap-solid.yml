@@ -1,0 +1,9 @@
+name: "tiptap-solid"
+category: ui-components
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Community TipTap bindings.
+attestations: []

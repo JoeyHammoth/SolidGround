@@ -1,0 +1,9 @@
+name: "@klass/solid"
+category: primitives
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Reactive class instances as Solid primitives.
+attestations: []

@@ -1,0 +1,9 @@
+name: "@digichanges/solid-wizard"
+category: ui-components
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Multi-step wizard component.
+attestations: []

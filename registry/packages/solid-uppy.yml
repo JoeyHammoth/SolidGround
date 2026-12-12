@@ -1,0 +1,9 @@
+name: "solid-uppy"
+category: ui-components
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Uppy file-upload bindings.
+attestations: []

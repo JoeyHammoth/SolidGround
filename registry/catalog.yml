@@ -3,8 +3,8 @@ source: https://www.solidjs.com/ecosystem/
 retrievedAt: 2026-12-11
 projects: 156
 counts:
-  tracked: 65
-  candidate: 55
+  tracked: 85
+  candidate: 35
   superseded: 1
   out-of-scope: 7
   catalog-only: 28
@@ -55,7 +55,7 @@ entries:
       - UI
     npm:
       - "@klass/solid"
-    disposition: candidate
+    disposition: tracked
   - title: "@motionone/solid"
     url: https://github.com/solidjs-community/solid-motionone
     pageCategories:
@@ -720,7 +720,7 @@ entries:
       - UI
     npm:
       - solid-maplibre
-    disposition: candidate
+    disposition: tracked
   - title: solid-markdown
     url: https://github.com/andi23rosca/solid-markdown
     pageCategories:
@@ -742,14 +742,14 @@ entries:
       - UI
     npm:
       - solid-marquee
-    disposition: candidate
+    disposition: tracked
   - title: solid-mason
     url: https://github.com/lxsmnsyc/solid-mason
     pageCategories:
       - UI
     npm:
       - solid-mason
-    disposition: candidate
+    disposition: tracked
   - title: solid-mdx
     url: https://www.npmjs.com/package/solid-mdx/v/0.0.6
     pageCategories:
@@ -771,21 +771,21 @@ entries:
       - Plugins
     npm:
       - solid-monaco
-    disposition: candidate
+    disposition: tracked
   - title: solid-multiselect
     url: https://github.com/DigiChanges/solid-multiselect
     pageCategories:
       - UI
     npm:
       - "@digichanges/solid-multiselect"
-    disposition: candidate
+    disposition: tracked
   - title: solid-notifications
     url: https://solid-notifications.vercel.app/
     pageCategories:
       - UI
     npm:
       - solid-notifications
-    disposition: candidate
+    disposition: tracked
   - title: solid-orbit
     url: https://github.com/andgate/solid-orbit
     pageCategories:
@@ -808,7 +808,7 @@ entries:
       - Plugins
     npm:
       - solid-popper
-    disposition: candidate
+    disposition: tracked
   - title: solid-presence
     url: https://corvu.dev/docs/utilities/presence/
     pageCategories:
@@ -852,7 +852,7 @@ entries:
       - UI
     npm:
       - solid-resizable-panels
-    disposition: candidate
+    disposition: tracked
   - title: solid-route-progress
     url: https://solid-route-progress.vercel.app/
     pageCategories:
@@ -860,7 +860,7 @@ entries:
       - Add Ons
     npm:
       - solid-route-progress
-    disposition: candidate
+    disposition: tracked
   - title: solid-router
     url: https://github.com/solidjs/solid-router
     pageCategories:
@@ -889,7 +889,7 @@ entries:
       - UI
     npm:
       - solid-simple-datepicker
-    disposition: candidate
+    disposition: tracked
   - title: solid-simple-popover
     url: https://github.com/elite174/solid-simple-popover
     pageCategories:
@@ -911,7 +911,7 @@ entries:
       - UI
     npm:
       - solid-social
-    disposition: candidate
+    disposition: tracked
   - title: solid-spotify-embed
     url: https://github.com/jessyhq/solid-spotify-embed
     pageCategories:
@@ -919,7 +919,7 @@ entries:
       - Plugins
     npm:
       - solid-spotify-embed
-    disposition: candidate
+    disposition: tracked
   - title: solid-start
     url: https://github.com/solidjs/solid-start
     pageCategories:
@@ -976,14 +976,14 @@ entries:
       - UI
     npm:
       - solid-textarea-autosize
-    disposition: candidate
+    disposition: tracked
   - title: solid-theme-provider
     url: https://github.com/gnomical/solid-theme-provider
     pageCategories:
       - UI
     npm:
       - solid-theme-provider
-    disposition: candidate
+    disposition: tracked
   - title: solid-tiptap
     url: https://github.com/LXSMNSYC/solid-tiptap
     pageCategories:
@@ -1045,7 +1045,7 @@ entries:
       - UI
     npm:
       - solid-uppy
-    disposition: candidate
+    disposition: tracked
   - title: solid-validation
     url: https://github.com/odama626/solid-validation
     pageCategories:
@@ -1074,7 +1074,7 @@ entries:
       - UI
     npm:
       - "@digichanges/solid-wizard"
-    disposition: candidate
+    disposition: tracked
   - title: solid-zustand
     url: https://github.com/wobsoriano/solid-zustand/
     pageCategories:
@@ -1141,7 +1141,7 @@ entries:
       - UI
     npm:
       - tinymce-solid
-    disposition: candidate
+    disposition: tracked
   - title: tiptap-solid
     url: https://github.com/andi23rosca/tiptap-solid
     pageCategories:
@@ -1149,7 +1149,7 @@ entries:
       - Plugins
     npm:
       - tiptap-solid
-    disposition: candidate
+    disposition: tracked
   - title: unplugin-icons
     url: https://github.com/unplugin/unplugin-icons
     pageCategories:
@@ -1165,7 +1165,7 @@ entries:
       - Data Visualization
     npm:
       - uplot-solid
-    disposition: candidate
+    disposition: tracked
   - title: vite-plugin-solid
     url: https://github.com/solidjs/vite-plugin-solid
     pageCategories:
