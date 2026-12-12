@@ -1,0 +1,9 @@
+name: classy-solid
+category: primitives
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Solid.js reactivity patterns for classes, and class components.
+attestations: []

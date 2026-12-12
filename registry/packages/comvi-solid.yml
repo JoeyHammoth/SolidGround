@@ -1,0 +1,9 @@
+name: "@comvi/solid"
+category: other
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: "SolidJS binding for Comvi i18n: provider, useI18n(), <T> and useFormat()"
+attestations: []
