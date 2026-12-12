@@ -1,0 +1,9 @@
+name: "solid-dismissible"
+category: ui-components
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Wrapper that dismisses its content.
+attestations: []

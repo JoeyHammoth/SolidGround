@@ -1,0 +1,9 @@
+name: "solid-flow"
+category: ui-components
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Node-based flow editor.
+attestations: []

@@ -1,0 +1,9 @@
+name: "@tanstack/solid-table"
+category: ui-components
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Headless table and data-grid logic.
+attestations: []

@@ -1,0 +1,9 @@
+name: "@piying/view-solid"
+category: ui-components
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Schema-driven view and form rendering.
+attestations: []

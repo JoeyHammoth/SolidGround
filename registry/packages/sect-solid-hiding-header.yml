@@ -1,0 +1,9 @@
+name: "@sect/solid-hiding-header"
+category: ui-components
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Header that hides itself on scroll.
+attestations: []
