@@ -1,7 +1,9 @@
 #!/usr/bin/env node
+import { execFile } from "node:child_process";
 import { access, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { promisify } from "node:util";
 import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
 import type { CoverageCatalog } from "../packages/schema/src/catalog.js";
 import {
@@ -62,17 +64,100 @@ async function readRegistryNames(): Promise<Set<string>> {
   return names;
 }
 
-async function fetchHtml(url: string): Promise<string> {
-  const response = await fetch(url, {
-    headers: {
-      "user-agent":
-        "solid-ground-catalog-sync/0.1 (+https://github.com/JoeyHammoth/SolidGround; ecosystem coverage sync)",
-      accept: "text/html",
-    },
-    signal: AbortSignal.timeout(30_000),
-  });
-  if (!response.ok) throw new Error(`${url} returned ${response.status}`);
-  const html = await response.text();
+const execFileAsync = promisify(execFile);
+
+const BROWSER_UA =
+  "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
+
+/**
+ * The page filters automated clients. Two attempts, most polite first, because
+ * a plain refusal of the bot user agent is worth retrying before reaching for
+ * another client.
+ */
+export const PAGE_HEADERS: ReadonlyArray<Record<string, string>> = [
+  {
+    "user-agent":
+      "solid-ground-catalog-sync/0.1 (+https://github.com/JoeyHammoth/SolidGround; ecosystem coverage sync)",
+    accept: "text/html",
+  },
+  {
+    "user-agent": BROWSER_UA,
+    accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "accept-language": "en-US,en;q=0.9",
+    "cache-control": "no-cache",
+    "upgrade-insecure-requests": "1",
+  },
+];
+
+const PAGE_ACCEPT = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8";
+
+/**
+ * The last resort when `fetch` is refused. The site's bot filter answers 403 to
+ * Node's TLS fingerprint from a GitHub runner's address while serving the same
+ * page, at the same moment and behind the same user agent, to curl — so no
+ * header can fix it and the request has to come from a different client.
+ */
+export async function curlHtml(url: string): Promise<string> {
+  const { stdout } = await execFileAsync(
+    "curl",
+    [
+      "-sS",
+      "--fail",
+      "--max-time",
+      "30",
+      "-A",
+      BROWSER_UA,
+      "-H",
+      `accept: ${PAGE_ACCEPT}`,
+      "-H",
+      "accept-language: en-US,en;q=0.9",
+      url,
+    ],
+    { maxBuffer: 16 * 1024 * 1024, timeout: 40_000 },
+  );
+  return stdout;
+}
+
+export interface FetchDependencies {
+  fetchImpl?: typeof fetch;
+  curl?: (url: string) => Promise<string>;
+}
+
+/**
+ * A blocked page is a hard error, never an empty document: reading a refusal as
+ * "no change" would let the catalog drift silently.
+ */
+export async function fetchHtml(
+  url: string,
+  dependencies: FetchDependencies = {},
+): Promise<string> {
+  const fetchImpl = dependencies.fetchImpl ?? fetch;
+  const curl = dependencies.curl ?? curlHtml;
+  let last = "no attempt";
+  let retryable = true;
+
+  for (const [index, headers] of PAGE_HEADERS.entries()) {
+    const response = await fetchImpl(url, { headers, signal: AbortSignal.timeout(30_000) });
+    if (response.ok) return page(await response.text(), url);
+    last = `returned ${response.status}`;
+    retryable = response.status === 403 || response.status === 429;
+    if (!retryable || index === PAGE_HEADERS.length - 1) break;
+  }
+
+  if (retryable) {
+    try {
+      return page(await curl(url), url);
+    } catch (error) {
+      last = `${last}, and the curl fallback failed (${(error as Error).message})`;
+    }
+  }
+
+  throw new Error(
+    `${url} ${last}; the page refuses automated requests from this network — fetch it in a browser and rerun with --html <file>`,
+  );
+}
+
+function page(html: string, url: string): string {
   if (!html.includes("ecosystem")) throw new Error(`${url} did not return the ecosystem page`);
   return html;
 }

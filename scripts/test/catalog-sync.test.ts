@@ -1,9 +1,10 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   catalogProblems,
   type CoverageCatalog,
 } from "../../packages/schema/src/catalog.js";
+import { PAGE_HEADERS, curlHtml, fetchHtml } from "../catalog-sync.js";
 import {
   applyResolutions,
   avoidDuplicateCatalogPackages,
@@ -353,5 +354,85 @@ describe("registry proposals", () => {
     expect(normalizeRepository("https://github.com/example/lib/tree/main/packages/solid")).toBe(
       "https://github.com/example/lib",
     );
+  });
+});
+
+describe("the page fetch", () => {
+  const url = "https://www.solidjs.com/ecosystem/";
+  const page = '<html><body id="ecosystem">ok</body></html>';
+  const noCurl = async (): Promise<string> => {
+    throw new Error("curl should not be needed");
+  };
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("retries with browser headers when the bot user agent is refused", async () => {
+    const agents: string[] = [];
+    const fetchImpl = (async (_url: string, init: RequestInit) => {
+      agents.push(String((init.headers as Record<string, string>)["user-agent"]));
+      return agents.length === 1
+        ? new Response("forbidden", { status: 403 })
+        : new Response(page, { status: 200 });
+    }) as unknown as typeof fetch;
+
+    await expect(fetchHtml(url, { fetchImpl, curl: noCurl })).resolves.toBe(page);
+    expect(agents).toEqual(PAGE_HEADERS.map((headers) => headers["user-agent"]));
+    expect(agents[1]).toMatch(/^Mozilla\/5\.0/);
+  });
+
+  it("falls back to curl when fetch is refused outright", async () => {
+    const fetchMock = vi.fn(async () => new Response("forbidden", { status: 403 }));
+    const curl = vi.fn(async () => page);
+
+    await expect(
+      fetchHtml(url, { fetchImpl: fetchMock as unknown as typeof fetch, curl }),
+    ).resolves.toBe(page);
+    expect(fetchMock).toHaveBeenCalledTimes(PAGE_HEADERS.length);
+    expect(curl).toHaveBeenCalledWith(url);
+  });
+
+  it("fails loudly when curl is blocked too", async () => {
+    const fetchMock = vi.fn(async () => new Response("forbidden", { status: 403 }));
+    const curl = vi.fn(async () => {
+      throw new Error("curl: (22) The requested URL returned error: 403");
+    });
+
+    await expect(
+      fetchHtml(url, { fetchImpl: fetchMock as unknown as typeof fetch, curl }),
+    ).rejects.toThrow(/returned 403, and the curl fallback failed[\s\S]*--html/);
+  });
+
+  it("does not retry or fall back on an error that is not a refusal", async () => {
+    const fetchMock = vi.fn(async () => new Response("gone", { status: 410 }));
+    const curl = vi.fn(async () => page);
+
+    await expect(
+      fetchHtml(url, { fetchImpl: fetchMock as unknown as typeof fetch, curl }),
+    ).rejects.toThrow(/returned 410/);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(curl).not.toHaveBeenCalled();
+  });
+});
+
+describe("the curl fallback", () => {
+  it("returns the body of a served page", async () => {
+    const { createServer } = await import("node:http");
+    const server = createServer((_request, response) => {
+      response.writeHead(200, { "content-type": "text/html" });
+      response.end('<html><body id="ecosystem">from curl</body></html>');
+    });
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    const address = server.address();
+    if (typeof address === "string" || address === null) throw new Error("no port");
+
+    try {
+      await expect(curlHtml(`http://127.0.0.1:${address.port}/ecosystem/`)).resolves.toContain(
+        "from curl",
+      );
+    } finally {
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
   });
 });
