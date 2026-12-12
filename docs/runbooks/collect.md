@@ -20,11 +20,11 @@ Only `publish` can write, and only to `data`. `main` stays reviewable.
 
 ## What a run costs
 
-The registry's 50 packages today, no download-statistics endpoint when
-`--no-downloads` is used, one tarball per package for the scan. A normal run is
-a few minutes. [M8](../plans/2026-12-ecosystem-coverage.md) takes the registry to
-125 packages; measure the run before raising the 30-minute timeout or adding a
-shard.
+The registry's 124 packages today, no download-statistics endpoint when
+`--no-downloads` is used, one tarball per package for the scan. A normal run is a
+minute, not a few minutes: [M8](../plans/2026-12-ecosystem-coverage.md) closed
+at 124 packages and the run does not need the 30-minute timeout raised or a
+shard added ([ADR 0009](../adr/0009-pipeline-scale-at-124.md)).
 
 Measured locally with `--scan` on 2026-12-12, warm pnpm store, 200 Mbit/s link:
 
@@ -32,10 +32,12 @@ Measured locally with `--scan` on 2026-12-12, warm pnpm store, 200 Mbit/s link:
 |---|---|---|
 | 34 packages | 34 | 19.7s |
 | 50 packages | 50 | 23.5s |
+| 124 packages | 124 | 49.3s |
 
-About 2 records a second, so the 30-minute timeout is not the binding
-constraint. The 125-package number is still unmeasured and is Task 9's remaining
-half.
+About 2.5 records a second, and the cost per package falls as the run gets
+longer (the first record pays the cold-cache cost). At this rate the 30-minute
+timeout would not bind until roughly 4,500 packages, so Collect only needs
+sharding if npm starts rate-limiting rather than for wall clock.
 
 ## When it looks broken
 
