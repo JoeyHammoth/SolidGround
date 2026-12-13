@@ -86,6 +86,9 @@ const correctionUrl =
                 </td>
                 <td>
                   <span class={`status status-${record.status}`}>{record.status}</span>
+                  {record.upstream.isArchived && (
+                    <span class="pill" style="margin-left:6px">archived</span>
+                  )}
                 </td>
                 <td class="small">
                   {record.reasons[0] ?? "No reason recorded."}

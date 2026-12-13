@@ -16,11 +16,16 @@ All notable changes to this project are documented here. The format follows
   `GITHUB_TOKEN`; the weekly `Repository audit` workflow runs it against the
   published edition, puts the report on the run page, opens or updates an
   issue when a repository stops resolving, and closes it once they all resolve
-  again.
+  again. `--write-known` regenerates the site's `known-missing.json` from the
+  report, and `--check-known` fails the run when that file disagrees, naming a
+  repository that appeared or came back so the entry is added or dropped.
 - Package pages show a banner when the upstream repository is archived on
   GitHub, alongside the archive reason the engine already records. The package
   list shows an `archived` pill, and `index.json` rows carry `isArchived`, so
   the JSON API exposes it without a full record fetch.
+- The needs-help table marks an archived upstream, and `/llms.txt` explains
+  that `upstream.isArchived` and an index row's `isArchived` are repository
+  state, not a status, so a `ready` package can still be archived.
 - The CLI's `check` report marks an archived upstream in its status column
   (`unmaintained (archived)`), and package pages do not present a repository
   URL the weekly audit found missing as a working link.

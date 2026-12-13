@@ -21,6 +21,14 @@ describe("GET /llms.txt", () => {
     expect(text).toContain("`$schema`");
   });
 
+  it("explains the archive flag without inventing a status", async () => {
+    const text = await (await GET({} as never)).text();
+    expect(text).toContain("## Repository state");
+    expect(text).toContain("`upstream.isArchived`");
+    expect(text).toContain("`isArchived`");
+    expect(text).toContain("no further releases are expected");
+  });
+
   it("names the recorded fixture the gate was computed from", async () => {
     const text = await (await GET({} as never)).text();
     // The golden dataset carries no api-check.json; the data edition does, and
