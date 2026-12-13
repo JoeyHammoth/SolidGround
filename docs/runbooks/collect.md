@@ -27,6 +27,54 @@ is fail-soft: a 404 from a renamed or deleted repository, a timeout or a rate
 limit leaves the record as it was. A local `pnpm run dataset` without a token
 prints that it skipped the archive signals.
 
+## Repository audit and `known-missing.json`
+
+The collector has to treat a failed repository lookup as unknown, so a renamed
+or deleted repository never reaches a record. `repo-audit.yml` looks for that
+rot separately: weekly, Mondays at 06:43 UTC (or by dispatch), it checks out
+the published `data` branch, runs `pnpm audit:repos --data data` and puts the
+Markdown report on the run page and in the `repo-status` artifact. It writes
+nothing and needs only `contents: read` plus `issues: write`.
+
+The report separates live, archived, missing (404) and unavailable
+repositories, and calls out archived repositories whose package the edition
+still marks `ready`. That last list should empty out on the next collect: the
+archive flag becomes an `unmaintained` reason there, so a list that survives a
+collect means the edition is behind the repository.
+
+Every report is also compared with the generated allowlist the site reads,
+`site/src/lib/known-missing.json`:
+
+- **A repository stops resolving.** The run fails `--check-known` and the
+  workflow opens or updates one issue, "Repository audit: tracked repositories
+  no longer resolve", naming the URL. A 404 is not proof of abandonment: the
+  repository may have been renamed, deleted or made private. Confirm it before
+  changing anything; if npm still publishes a live repository, fix the
+  registry entry instead.
+- **A repository comes back.** The stored entry is stale, the run reports
+  `resolves again` and fails the same check.
+- **Recovery.** Never hand-edit the allowlist; regenerate it from a fresh
+  `data` checkout, then commit the result:
+
+  ```bash
+  git fetch origin data
+  rm -rf /tmp/sg-data && mkdir -p /tmp/sg-data
+  git archive origin/data | tar -x -C /tmp/sg-data
+  pnpm audit:repos --data /tmp/sg-data --write-known site/src/lib/known-missing.json
+  ```
+
+  Regeneration drops what resolves and adds the new 404s, so the next weekly
+  run matches, goes green and closes the issue. Until then the site stops
+  linking a repository the report calls missing (`repositoryLink`), which
+  changes package pages and `/needs-help/`.
+- **Monitors.** `pnpm audit:repos --data data --json` prints the same audit as
+  a document — counts, one entry per repository with its packages, and
+  `archivedReady` — and, with `--known`, the drift. Exit codes are unchanged:
+  `--check-known` still fails when the allowlist disagrees.
+
+A failed lookup (`unavailable`) is not a 404 and never fails the check: the
+run records the reason and leaves the allowlist alone.
+
 ## When
 
 - The sentinel (`sentinel.yml`) dispatches it when a Solid dist-tag, release or
