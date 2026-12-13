@@ -52,6 +52,7 @@
     "smoke:gate": "tsx packages/smoke/src/cli.ts gate",
     "smoke:run": "tsx packages/smoke/src/runner.ts",
     "audit:blocked": "tsx packages/cli/src/blocked.ts",
+    "audit:repos": "tsx scripts/repo-status.ts",
     "audit:issue": "tsx packages/cli/src/audit-issue.ts",
     "rules:drift": "tsx packages/cli/src/rules-drift.ts",
     "api:issue": "tsx packages/cli/src/api-issue.ts",

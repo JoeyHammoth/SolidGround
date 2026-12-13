@@ -31,17 +31,23 @@ export interface ArchiveLookupOptions {
 }
 
 /**
- * The repository's `archived` flag, or null when it could not be read. A null
- * keeps the collector's last known value (false), so a failed request cannot
- * downgrade a record on its own.
+ * What one repository lookup found. `missing` is a 404: the repository was
+ * renamed, deleted or made private, which is worth naming in an audit even
+ * though the collector must treat it like any other failed lookup.
  */
-export async function fetchRepoArchived(
+export type RepoState =
+  | { status: "ok"; archived: boolean }
+  | { status: "missing" }
+  | { status: "unavailable"; reason: string };
+
+export async function fetchRepoState(
   repository: string | null | undefined,
   options: ArchiveLookupOptions = {},
-): Promise<boolean | null> {
+): Promise<RepoState> {
   const target = githubRepo(repository);
   const token = options.token?.trim();
-  if (!target || !token) return null;
+  if (!target) return { status: "unavailable", reason: "not a GitHub repository" };
+  if (!token) return { status: "unavailable", reason: "no token" };
 
   const fetchImpl = options.fetchImpl ?? fetch;
   const controller = new AbortController();
@@ -56,14 +62,30 @@ export async function fetchRepoArchived(
       },
       signal: controller.signal,
     });
-    if (!response.ok) return null;
+    if (response.status === 404) return { status: "missing" };
+    if (!response.ok) return { status: "unavailable", reason: `HTTP ${response.status}` };
     const body = (await response.json()) as { archived?: unknown };
-    return typeof body.archived === "boolean" ? body.archived : null;
-  } catch {
-    return null;
+    return typeof body.archived === "boolean"
+      ? { status: "ok", archived: body.archived }
+      : { status: "unavailable", reason: "no archived flag" };
+  } catch (error) {
+    return { status: "unavailable", reason: (error as Error).message || "request failed" };
   } finally {
     clearTimeout(timeout);
   }
+}
+
+/**
+ * The repository's `archived` flag, or null when it could not be read. A null
+ * keeps the collector's last known value (false), so a failed request cannot
+ * downgrade a record on its own.
+ */
+export async function fetchRepoArchived(
+  repository: string | null | undefined,
+  options: ArchiveLookupOptions = {},
+): Promise<boolean | null> {
+  const state = await fetchRepoState(repository, options);
+  return state.status === "ok" ? state.archived : null;
 }
 
 export type ArchiveLookup = (repository: string | null) => Promise<boolean | null>;
