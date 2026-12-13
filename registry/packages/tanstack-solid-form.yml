@@ -1,0 +1,9 @@
+name: "@tanstack/solid-form"
+category: forms
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: TanStack Form's Solid adapter; typed form state and validation.
+attestations: []

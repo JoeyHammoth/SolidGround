@@ -210,6 +210,22 @@ category, order by weekly downloads and leave nulls last.
 not page projects. Add them only after the 156 are complete, as a separate
 decision with the same evidence path. They are not part of M8's exit criteria.
 
+- [x] Added the four that were missing on 2026-12-13. `@tanstack/solid-table`
+  was already a tracked page project, so the batch is router, start, form and
+  db. Each is `family: null` and appears in the catalog's `UNLISTED` allowlist
+  with its reason, because none is on the official page. Registry: 128 files.
+
+| Package | Category | Latest | Weekly downloads | Declared `solid-js` |
+|---|---|---|---|---|
+| `@tanstack/solid-router` | `routing` | `1.170.44` | 283,241 | `^1.9.10` |
+| `@tanstack/solid-start` | `meta-frameworks` | `1.170.1` | 178,605 | `>=1.0.0` |
+| `@tanstack/solid-form` | `forms` | `1.33.6` | 55,438 | `^1.9.9` |
+| `@tanstack/solid-db` | `data-fetching` | `1.0.0-rc.1.8` | 12,625 | `^1.9.0` |
+
+Measured 2026-12-13 from npm packuments and the last-week downloads endpoint.
+All four ranges exclude `solid-js@2`, so the engine reports them `blocked` or
+`prerelease`; being tracked is not an endorsement.
+
 ## Phase 4 — pipeline scale
 
 ### Task 9: Decide whether Collect needs sharding

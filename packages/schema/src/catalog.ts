@@ -49,6 +49,10 @@ export interface RegistryPackage {
 export const UNLISTED = new Map([
   ["@astrojs/solid-js", "framework integration curated outside the Solid page"],
   ["@solidjs/vite-plugin", "the scoped successor; the page still lists vite-plugin-solid"],
+  ["@tanstack/solid-db", "npm-only adapter; the page does not list TanStack DB"],
+  ["@tanstack/solid-form", "npm-only adapter; the page does not list TanStack Form"],
+  ["@tanstack/solid-router", "npm-only adapter; the page does not list TanStack Router"],
+  ["@tanstack/solid-start", "npm-only adapter; the page does not list TanStack Start"],
 ]);
 
 const NAME = /^(@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/;

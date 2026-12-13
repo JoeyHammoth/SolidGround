@@ -8,6 +8,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- The registry tracks four npm-only TanStack Solid adapters:
+  `@tanstack/solid-router`, `@tanstack/solid-start`, `@tanstack/solid-form`
+  and `@tanstack/solid-db`. None is on the official ecosystem page, so each is
+  allowlisted in the catalog's `UNLISTED` list with its reason; the catalog
+  totals are unchanged. Evidence is in Task 8 of the coverage plan.
 - A coverage catalog (`registry/catalog.yml`) records one disposition for each
   of the 156 projects on the official Solid ecosystem page: 10 tracked, 111
   candidates, 27 catalog-only, 7 out-of-scope and 1 superseded. `pnpm

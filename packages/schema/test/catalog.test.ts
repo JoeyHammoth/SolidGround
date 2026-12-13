@@ -72,6 +72,17 @@ describe("catalogProblems", () => {
     ).toEqual([]);
   });
 
+  it("accepts the npm-only TanStack adapters", () => {
+    const value = catalog([entry()]);
+    const registry: RegistryPackage[] = [
+      "@tanstack/solid-db",
+      "@tanstack/solid-form",
+      "@tanstack/solid-router",
+      "@tanstack/solid-start",
+    ].map((name) => ({ name, family: null }));
+    expect(catalogProblems(value, registry)).toEqual([]);
+  });
+
   it("covers a family through one catalog entry", () => {
     const value = catalog([
       entry({ title: "primitives", npm: [], family: "solid-primitives", disposition: "tracked" }),
