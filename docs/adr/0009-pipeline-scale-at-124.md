@@ -51,3 +51,12 @@ One `pnpm dataset --out … --scan` run per size, on the same machine:
 - If npm starts rate-limiting above ~250 packages, the sharding work in Task 9
   becomes a throughput decision rather than a timeout one; the `--shard` input
   already exists on both `planBatch` and the smoke planner.
+
+## Update (2026-12-13)
+
+Four npm-only TanStack adapters (`@tanstack/solid-router`, `solid-start`,
+`solid-form`, `solid-db`) and a fresh collect brought the registry to 128. The
+limits were re-measured rather than projected: collect took **52.3 s** with
+`--scan` and the built API **108.1 KiB gzip** over 137 endpoints, largest
+2.3 KiB. Both remain inside the same budgets, so this decision is unchanged;
+the numbers only move the 120 KiB re-base trigger to roughly 145 records.

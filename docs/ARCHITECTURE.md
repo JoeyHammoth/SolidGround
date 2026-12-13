@@ -133,6 +133,10 @@ Three limits scale with that number and are measured in the
 | Verify batch | 20 cells a night, 256 ceiling | About 7 nights per pass; rotation is never-tested first |
 | Catalog sync | Weekly page fetch; 100-project floor, 20% removal guard | Same guards; a markup change fails the run instead of truncating scope |
 
+A 2026-12-13 refresh added the four npm-only adapters and re-collected at 128:
+52.3 s with `--scan`, and a built API of 108.1 KiB gzip over 137 endpoints,
+largest 2.3 KiB. The table's decisions are unchanged.
+
 ## Public outputs
 
 ```text

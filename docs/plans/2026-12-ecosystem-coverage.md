@@ -290,6 +290,23 @@ for one pass; at 20 it is 7 nights.
   20 package cells plus the 3 controls, `23 results, controls passed`, and the
   report and control-history jobs green. The batch led with never-tested
   packages from the new batches, which is the rotation working.
+
+### Recorded results (2026-12-13, Task 8 and the fixture refresh)
+
+- **Registry.** The four missing npm-only TanStack adapters landed in #186, so
+  `catalog:check` reports `128 registry packages covered`. `@tanstack/solid-table`
+  was already a page project; the four new files are router, start, form and db.
+- **Collect at 128.** 52.3 s with `--scan` and 128 validated records, statuses
+  `53 ready / 4 prerelease / 18 blocked / 53 unmaintained` — the same counts as
+  the edition published at 10:26 UTC. Still far inside the 30-minute timeout.
+- **Site at 128.** 137 pages; API 137 endpoints and **108.1 KiB gzip** total,
+  largest endpoint 2.3 KiB; landing JS 0.0 KiB, CSS 8.9 KiB. Below the 120 KiB
+  re-base trigger, so the budget and the 25 KiB per-endpoint ceiling stand.
+- **Fixture.** `fixtures/dataset` is refreshed to the 128-record published
+  edition; `pnpm fixtures:drift --check` reports `fixture matches ... 128
+  record(s)`. `events.ndjson` deliberately stays the curated seven-kind fixture
+  that `site/test/events.test.ts` needs, because the drift check compares
+  records, statuses, `verified` flags and counts, not events.
 - **Pilot re-check.** 8 of the 20 pilot packages still have no
   `recommendedVersion` after the 124-package collect: `solid-transition-group`
   (`^1.6.12`), `@thisbeyond/solid-dnd` (`^1.5`), `solid-chartjs` (`^1.7.5`),

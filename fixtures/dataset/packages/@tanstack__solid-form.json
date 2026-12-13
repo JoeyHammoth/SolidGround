@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "name": "@tanstack/solid-form",
+  "family": null,
+  "category": "forms",
+  "repository": "https://github.com/TanStack/form",
+  "lines": [
+    {
+      "version": "2.0.0-alpha.3",
+      "tag": "alpha",
+      "stability": "prerelease",
+      "phase": "alpha",
+      "solidRange": ">=1.9.5",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-10-23T07:31:32.677Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.0-alpha.2",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "alpha",
+      "solidRange": ">=1.9.5",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-08-21T15:24:21.889Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.0-alpha.1",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "alpha",
+      "solidRange": ">=1.9.5",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-08-13T17:52:52.831Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.0-alpha.0",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "alpha",
+      "solidRange": ">=1.9.5",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-08-10T13:46:55.544Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.33.6",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.9.9",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": true,
+      "publishedAt": "2026-11-26T13:15:34.772Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.33.5",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.9.9",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-08-11T12:44:36.553Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.33.4",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.9.9",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-08-08T22:30:08.273Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.33.3",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.9.9",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-08-01T09:34:51.185Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.33.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.9.9",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-07-13T04:24:18.187Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.33.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.9.9",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-07-09T10:48:56.216Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.48.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.6.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2025-03-02T01:47:47.230Z",
+      "deprecated": false
+    }
+  ],
+  "upstream": {
+    "hasSolid2Work": false,
+    "isArchived": false,
+    "links": []
+  },
+  "attestations": [],
+  "smoke": {
+    "import": null,
+    "build": null,
+    "types": null
+  },
+  "smokeAt": null,
+  "shipsTypes": true,
+  "checkedAt": "2026-12-13T10:26:27.052Z",
+  "tested": {
+    "solid": "2.0.5",
+    "solidNext": "2.0.0-rc.23",
+    "rules": "2026.11.1",
+    "tool": "0.1.0"
+  },
+  "downloadsWeekly": 55438,
+  "links": {
+    "npm": "https://www.npmjs.com/package/@tanstack/solid-form",
+    "repository": "https://github.com/TanStack/form",
+    "migration": "https://docs.solidjs.com/migration/from-solid-1"
+  },
+  "status": "ready",
+  "confidence": [
+    "D"
+  ],
+  "verified": false,
+  "reasons": [
+    "Stable release 1.33.5 admits Solid 2 (`>=1.9.9`).",
+    "The published code has not been statically scanned yet."
+  ],
+  "recommendedVersion": "1.33.5",
+  "solid2Version": "1.33.5",
+  "solid2Tag": null
+}

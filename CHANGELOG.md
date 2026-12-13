@@ -351,6 +351,14 @@ All notable changes to this project are documented here. The format follows
   detector, with hand adjudication of every disagreement and the result
   published in METHODOLOGY.
 
+### Changed
+
+- `fixtures/dataset` is refreshed to the 128-record published edition, so the
+  site build, link check and accessibility check in CI now run against the data
+  the deploy serves. `events.ndjson` stays the curated seven-kind fixture the
+  events test needs; the drift check compares records, statuses, `verified`
+  flags and counts, not events.
+
 ### Fixed
 
 - `pnpm validate registry` now validates `registry/packages/*.yml` when handed

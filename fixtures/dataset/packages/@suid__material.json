@@ -13,7 +13,7 @@
       "solidRange": "^1.9.7",
       "parsed": true,
       "admitsSolid2": false,
-      "clean": null,
+      "clean": false,
       "publishedAt": "2025-06-14T17:07:18.788Z",
       "deprecated": false
     },
@@ -137,15 +137,16 @@
     "build": null,
     "types": null
   },
+  "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-11-24T16:47:41.644Z",
+  "checkedAt": "2026-12-13T10:26:27.052Z",
   "tested": {
-    "solid": "2.0.3",
+    "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 4060,
+  "downloadsWeekly": 3526,
   "links": {
     "npm": "https://www.npmjs.com/package/@suid/material",
     "repository": "https://github.com/swordev/suid",
@@ -155,7 +156,8 @@
   "confidence": [],
   "verified": false,
   "reasons": [
-    "The newest stable release 0.19.0 declares `^1.9.7` and does not admit Solid 2."
+    "The newest stable release 0.19.0 declares `^1.9.7` and does not admit Solid 2.",
+    "Published code in 0.19.0 imports APIs that Solid 2 removed (see static findings)."
   ],
   "recommendedVersion": null,
   "solid2Version": null,
