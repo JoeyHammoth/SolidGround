@@ -136,7 +136,11 @@ describe("buildIndex", () => {
       downloadsWeekly: null,
       checkedAt: "2026-11-26T00:00:00Z",
     } as unknown as PackageRecord;
-    expect(buildIndex([record])[0]).toMatchObject({ smokeAt: null, smokeTarget: null });
+    expect(buildIndex([record])[0]).toMatchObject({
+      smokeAt: null,
+      smokeTarget: null,
+      isArchived: false,
+    });
   });
 });
 

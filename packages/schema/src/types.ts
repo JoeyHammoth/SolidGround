@@ -216,6 +216,11 @@ export interface IndexRow {
    * pass from no pass.
    */
   smokeAt?: string | null;
+  /**
+   * True when the upstream GitHub repository is archived. Absent on rows
+   * published before the field existed.
+   */
+  isArchived?: boolean;
 }
 
 export interface DatasetMeta {

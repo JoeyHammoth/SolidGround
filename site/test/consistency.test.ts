@@ -55,6 +55,17 @@ describe("dataset consistency", () => {
     );
   });
 
+  it("reports an index row whose archived flag disagrees with its record", () => {
+    const fixture = input();
+    fixture.index = [
+      { name: "@example/a", status: "ready", verified: true, isArchived: true },
+      { name: "@example/b", status: "in-progress", verified: false, isArchived: false },
+    ];
+    expect(datasetConsistencyProblems(fixture)).toContain(
+      "index row @example/a archived flag disagrees with its record",
+    );
+  });
+
   it("reports a record written against another schema", () => {
     const fixture = input();
     fixture.records = [

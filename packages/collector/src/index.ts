@@ -140,6 +140,7 @@ export function buildIndex(records: PackageRecord[]): IndexRow[] {
       checkedAt: record.checkedAt,
       smokeTarget: record.smokeTarget ?? null,
       smokeAt: record.smokeAt ?? null,
+      isArchived: record.upstream?.isArchived === true,
     }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }

@@ -40,6 +40,7 @@
     "downloadsWeekly": { "type": ["number", "null"], "minimum": 0 },
     "checkedAt": { "type": "string", "format": "date-time", "maxLength": 40 },
     "smokeTarget": { "type": ["string", "null"], "maxLength": 500 },
-    "smokeAt": { "type": ["string", "null"], "format": "date-time", "maxLength": 40 }
+    "smokeAt": { "type": ["string", "null"], "format": "date-time", "maxLength": 40 },
+    "isArchived": { "type": "boolean" }
   }
 }

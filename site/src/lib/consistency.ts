@@ -7,12 +7,18 @@
 
 export interface ConsistencyInput {
   meta: { counts: { total: number }; solid: { stable2: string } };
-  index: ReadonlyArray<{ name: string; status: string; verified: boolean }>;
+  index: ReadonlyArray<{
+    name: string;
+    status: string;
+    verified: boolean;
+    isArchived?: boolean;
+  }>;
   records: ReadonlyArray<{
     name: string;
     status: string;
     verified: boolean;
     schemaVersion: number;
+    upstream?: { isArchived: boolean };
   }>;
   solid: { stable2: string };
 }
@@ -35,6 +41,9 @@ export function datasetConsistencyProblems(input: ConsistencyInput): string[] {
     }
     if (record.status !== row.status || record.verified !== row.verified)
       problems.push(`index row ${row.name} disagrees with its record`);
+    const archived = record.upstream?.isArchived === true;
+    if (typeof row.isArchived === "boolean" && row.isArchived !== archived)
+      problems.push(`index row ${row.name} archived flag disagrees with its record`);
   }
 
   for (const record of records) {
