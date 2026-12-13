@@ -13,7 +13,7 @@
       "solidRange": "^2.0.0",
       "parsed": true,
       "admitsSolid2": true,
-      "clean": null,
+      "clean": true,
       "publishedAt": "2026-11-17T20:34:55.263Z",
       "deprecated": false
     },
@@ -149,15 +149,16 @@
     "build": null,
     "types": null
   },
+  "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-11-24T16:47:41.644Z",
+  "checkedAt": "2026-12-13T10:26:27.052Z",
   "tested": {
-    "solid": "2.0.3",
+    "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 348188,
+  "downloadsWeekly": 580408,
   "links": {
     "npm": "https://www.npmjs.com/package/@solidjs/vite-plugin",
     "repository": "https://github.com/solidjs/solid-vite-plugin",
@@ -165,12 +166,13 @@
   },
   "status": "ready",
   "confidence": [
-    "D"
+    "D",
+    "S"
   ],
   "verified": false,
   "reasons": [
     "Stable release 3.0.1 admits Solid 2 (`^2.0.0`).",
-    "The published code has not been statically scanned yet."
+    "Static scan of the published code found no removed Solid 1 APIs."
   ],
   "recommendedVersion": "3.0.1",
   "solid2Version": "3.0.1",

@@ -133,7 +133,7 @@
       "solidRange": "^1.7.2",
       "parsed": true,
       "admitsSolid2": false,
-      "clean": null,
+      "clean": true,
       "publishedAt": "2026-11-18T22:57:21.476Z",
       "deprecated": false
     },
@@ -185,15 +185,16 @@
     "build": null,
     "types": null
   },
+  "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-11-24T16:47:41.644Z",
+  "checkedAt": "2026-12-13T10:26:27.052Z",
   "tested": {
-    "solid": "2.0.3",
+    "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 2012873,
+  "downloadsWeekly": null,
   "links": {
     "npm": "https://www.npmjs.com/package/vite-plugin-solid",
     "repository": "https://github.com/solidjs/solid-vite-plugin",

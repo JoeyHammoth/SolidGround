@@ -22,12 +22,12 @@ what is planned.
   [`registry/catalog.yml`](../registry/catalog.yml) records a disposition for
   every one: 120 tracked, 28 catalog-only, 7 out-of-scope, 1 superseded and no
   candidates left, which is 124 catalogued registry packages. Four npm-only
-  TanStack adapters (router, start, form, db) bring the registry to 128. The one
+    TanStack adapters (router, start, form, db) bring the registry to 128. The one
   page card that is not tracked is `Flowbite SolidJS`, a setup guide for a
-  Tailwind plugin. The
-  built API is 105.3 KiB gzip at 124 records (133 endpoints, largest 2.3 KiB),
-  inside the 150 KiB budget, so no re-base was needed; collect takes 49 s of the
-  30-minute timeout and does not shard. Nightly Verify plans 20 cells, so a full
+  Tailwind plugin. The built API is 108.1 KiB gzip at 128 records (137
+  endpoints, largest 2.3 KiB), inside the 150 KiB budget, so no re-base was
+  needed; collect takes 52 s with `--scan` of the 30-minute timeout and does not
+  shard. Nightly Verify plans 20 cells, so a full
   pass takes about 7 nights; the rotation tests never-tested packages first,
   then the longest wait. See [ADR 0009](adr/0009-pipeline-scale-at-124.md).
   `pnpm catalog:check` enforces the ledger in CI. A weekly `Catalog sync`
@@ -36,7 +36,7 @@ what is planned.
   `automation/catalog-sync` plus one issue. It never merges or promotes, and it
   does not need the disabled Actions PR setting; see
   [the automation research](research/2026-12-ecosystem-automation.md).
-- Published edition: 124 tracked packages — 50 `ready`, 3 `prerelease`, 18
+- Published edition: 128 tracked packages — 53 `ready`, 4 `prerelease`, 18
   `blocked`, 53 `unmaintained` — checked against Solid `2.0.5`.
 - Publish gate: 10 of 14 clean control days after the 2026-12-07 run, so four
   remain. `publish` stays off until 14; the design's `--skip-audit` bootstrap

@@ -13,7 +13,7 @@
       "solidRange": "^2.0.0",
       "parsed": true,
       "admitsSolid2": true,
-      "clean": null,
+      "clean": true,
       "publishedAt": "2026-11-17T17:12:59.050Z",
       "deprecated": false
     },
@@ -126,15 +126,15 @@
       "deprecated": false
     },
     {
-      "version": "2.4.6",
-      "tag": null,
+      "version": "2.4.8",
+      "tag": "solid-1",
       "stability": "stable",
       "phase": "stable",
       "solidRange": "^1.6.12",
       "parsed": true,
       "admitsSolid2": false,
       "clean": null,
-      "publishedAt": "2026-07-04T20:38:29.908Z",
+      "publishedAt": "2026-12-01T03:23:38.696Z",
       "deprecated": false
     },
     {
@@ -185,15 +185,16 @@
     "build": null,
     "types": null
   },
+  "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-11-24T16:47:41.644Z",
+  "checkedAt": "2026-12-13T10:26:27.052Z",
   "tested": {
-    "solid": "2.0.3",
+    "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 9025156,
+  "downloadsWeekly": 10358501,
   "links": {
     "npm": "https://www.npmjs.com/package/@solid-primitives/event-listener",
     "repository": "https://github.com/solidjs-community/solid-primitives",
@@ -201,12 +202,13 @@
   },
   "status": "ready",
   "confidence": [
-    "D"
+    "D",
+    "S"
   ],
   "verified": false,
   "reasons": [
     "Stable release 3.0.0 admits Solid 2 (`^2.0.0`).",
-    "The published code has not been statically scanned yet."
+    "Static scan of the published code found no removed Solid 1 APIs."
   ],
   "recommendedVersion": "3.0.0",
   "solid2Version": "3.0.0",

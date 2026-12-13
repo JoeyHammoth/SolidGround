@@ -6,8 +6,20 @@
   "repository": "https://github.com/solidjs-community/solid-primitives",
   "lines": [
     {
-      "version": "7.0.1",
+      "version": "7.1.0",
       "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": true,
+      "publishedAt": "2026-12-12T12:13:44.448Z",
+      "deprecated": false
+    },
+    {
+      "version": "7.0.1",
+      "tag": null,
       "stability": "stable",
       "phase": "stable",
       "solidRange": "^2.0.0",
@@ -114,15 +126,15 @@
       "deprecated": false
     },
     {
-      "version": "6.4.1",
-      "tag": null,
+      "version": "6.4.3",
+      "tag": "solid-1",
       "stability": "stable",
       "phase": "stable",
       "solidRange": "^1.6.12",
       "parsed": true,
       "admitsSolid2": false,
       "clean": null,
-      "publishedAt": "2026-07-04T20:38:44.135Z",
+      "publishedAt": "2026-12-01T03:25:21.154Z",
       "deprecated": false
     },
     {
@@ -221,15 +233,16 @@
     "build": null,
     "types": null
   },
+  "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-11-24T16:47:41.644Z",
+  "checkedAt": "2026-12-13T10:26:27.052Z",
   "tested": {
-    "solid": "2.0.3",
+    "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 9472212,
+  "downloadsWeekly": 10722182,
   "links": {
     "npm": "https://www.npmjs.com/package/@solid-primitives/utils",
     "repository": "https://github.com/solidjs-community/solid-primitives",
@@ -237,14 +250,15 @@
   },
   "status": "ready",
   "confidence": [
-    "D"
+    "D",
+    "S"
   ],
   "verified": false,
   "reasons": [
-    "Stable release 7.0.1 admits Solid 2 (`^2.0.0`).",
-    "The published code has not been statically scanned yet."
+    "Stable release 7.1.0 admits Solid 2 (`^2.0.0`).",
+    "Static scan of the published code found no removed Solid 1 APIs."
   ],
-  "recommendedVersion": "7.0.1",
-  "solid2Version": "7.0.1",
+  "recommendedVersion": "7.1.0",
+  "solid2Version": "7.1.0",
   "solid2Tag": "latest"
 }
