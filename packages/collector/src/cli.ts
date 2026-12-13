@@ -1,5 +1,6 @@
 import path from "node:path";
 import { buildDataset, detectSolidState, loadPolicy, loadRegistry, writeDataset } from "./index.js";
+import { createArchiveLookup } from "./github.js";
 import { fetchPackument } from "./npm.js";
 import { createScanner } from "./scan.js";
 
@@ -18,6 +19,12 @@ const withScan = process.argv.includes("--scan");
 const [entries, policy] = await Promise.all([loadRegistry(registryDir), loadPolicy(rulesDir)]);
 console.log(`collecting ${entries.length} tracked packages into ${outDir}`);
 
+const githubToken = process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN ?? null;
+if (!githubToken) {
+  console.log("no GITHUB_TOKEN or GH_TOKEN; repository archive signals are skipped");
+}
+const repoArchived = createArchiveLookup(githubToken ? { token: githubToken } : {});
+
 const { packument } = await fetchPackument("solid-js");
 const observedAt = new Date().toISOString();
 const solid = detectSolidState(packument, observedAt);
@@ -28,6 +35,7 @@ const dataset = await buildDataset({
   policy,
   solid: { stable2: solid.stable2, next: solid.next, observedAt },
   includeDownloads: !noDownloads,
+  repoArchived,
   ...(withScan ? { scan: createScanner() } : {}),
   onProgress: (message) => console.log(`  ${message}`),
 });

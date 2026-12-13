@@ -52,7 +52,7 @@ contents never hold a write token.
 | `rules/solid-packages.yml` | Solid core packages watched by the sentinel |
 | `packages/schema/` | Shared types, JSON Schemas, Ajv validator |
 | `packages/engine/` | Pure status engine and golden-fixture tests |
-| `packages/collector/` | npm clients, normalisation, dataset builder |
+| `packages/collector/` | npm and GitHub clients, normalisation, dataset builder |
 | `packages/scanner/` | Static import analysis (planned, M3) |
 | `packages/smoke/` | Batch planning, the sandbox runner, controls, result folding, publish and control history for the verify matrix (M4, phase 0) |
 | `packages/cli/` | `solid-ground check` dependency checker and the generated blocked-package audit; bundled to `dist/index.js` with esbuild so the pending npm package has no runtime workspace dependencies (#127) |

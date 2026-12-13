@@ -22,6 +22,7 @@ import {
   type PackumentCache,
   type RegistryEntry,
 } from "./npm.js";
+import type { ArchiveLookup } from "./github.js";
 
 export const TOOL_VERSION = "0.1.0";
 
@@ -51,6 +52,8 @@ export interface BuildOptions {
   cache?: PackumentCache;
   now?: Date;
   includeDownloads?: boolean;
+  /** Reads the repository archive flag; null means the lookup was unavailable. */
+  repoArchived?: ArchiveLookup;
   concurrency?: number;
   onProgress?: (message: string) => void;
 }
@@ -84,6 +87,7 @@ export async function collectPackage(
     fetchImpl?: typeof fetch;
     now: Date;
     includeDownloads?: boolean;
+    repoArchived?: ArchiveLookup;
     scan?: (name: string, versions: string[]) => Promise<Record<string, boolean>>;
   },
 ): Promise<PackageRecord> {
@@ -93,6 +97,13 @@ export async function collectPackage(
     ? await fetchWeeklyDownloads(entry.name, fetchOptions)
     : null;
   const evidence = toEvidence(entry, packument, downloads);
+  if (options.repoArchived) {
+    const archived = await options.repoArchived(evidence.repository);
+    if (archived === true) {
+      evidence.repoArchived = true;
+      evidence.upstream = { ...evidence.upstream, isArchived: true };
+    }
+  }
   if (options.scan) {
     const stable = evidence.lines.filter((line) => line.stability === "stable");
     const targets = (stable.length > 0 ? stable : evidence.lines).slice(0, 1).map((line) => line.version);
@@ -165,6 +176,7 @@ export async function buildDataset(options: BuildOptions): Promise<Dataset> {
         solid: options.solid,
         now,
         includeDownloads: options.includeDownloads ?? true,
+        ...(options.repoArchived ? { repoArchived: options.repoArchived } : {}),
         ...(options.scan ? { scan: options.scan } : {}),
         ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}),
       });

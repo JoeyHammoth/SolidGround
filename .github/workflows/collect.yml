@@ -44,6 +44,10 @@ jobs:
       - name: Keep the dataset files, not the checkout metadata
         run: rm -rf data/.git
       - name: Collect live evidence and scan published code
+        env:
+          # Public repository metadata is readable with contents: read; the
+          # archive flag is unauthenticated-safe nowhere at 128 packages.
+          GITHUB_TOKEN: ${{ github.token }}
         run: pnpm run dataset -- --out data --scan
       - name: Validate the dataset against the schemas
         run: pnpm run validate data
