@@ -146,6 +146,12 @@ const nextCell = canaryFor(record.name);
   )}
 
   <h2>Upstream</h2>
+  {(record.upstream.isArchived || record.repoArchived) && (
+    <div class="banner" role="status">
+      The upstream repository is archived on GitHub, so no further releases are expected.
+      {record.status !== "unmaintained" && " The status above rests on the published releases, not on the archive flag alone."}
+    </div>
+  )}
   {record.upstream.hasSolid2Work ? (
     <>
       <p>Work toward Solid 2 is visible upstream.</p>
