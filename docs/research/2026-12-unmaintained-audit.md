@@ -73,9 +73,12 @@ lookups:
 
 A 404 is not evidence of abandonment. It usually means the repository was
 renamed or made private, and the two `unmaintained` records here rest on release
-age regardless. The one worth a follow-up is `@gapu/solid-query`: it is `ready`
-because a published release admits Solid 2, but the repository link inherited
-from npm no longer resolves, so a reader cannot inspect the code.
+age regardless. `pureliani/solid-query` was checked directly on 2026-12-14: the
+author's GitHub account exists but the repository was deleted, not renamed, and
+no replacement repository is published. The one worth a follow-up is
+`@gapu/solid-query`: it is `ready` because a published release admits Solid 2,
+but the repository link inherited from npm no longer resolves, so a reader
+cannot inspect the code.
 
 ## Limitations
 
