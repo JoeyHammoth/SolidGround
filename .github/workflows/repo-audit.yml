@@ -65,6 +65,13 @@ jobs:
           if grep -qE '^\| Missing \(404\) \| [1-9]' "$RUNNER_TEMP/repo-status.md"; then
             echo "::warning::At least one tracked repository no longer resolves; see the report in this run's summary."
           fi
+      - name: Warn when an archived repository still carries a ready package
+        run: |
+          # The flag only reaches a record on the next collect, so this is a lag
+          # report: it should be empty once collect has folded the archive in.
+          if grep -qE '^Archived repositories with a ready package: [1-9]' "$RUNNER_TEMP/repo-status.md"; then
+            echo "::warning::An archived repository still has a ready package; the next collect should mark it unmaintained."
+          fi
       - name: Report a missing repository as an issue
         if: always()
         env:

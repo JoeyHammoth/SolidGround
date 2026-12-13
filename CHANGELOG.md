@@ -8,6 +8,15 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- `pnpm audit:repos --json` prints the repository audit as a machine-readable
+  document — counts, one entry per repository with its packages, the archived
+  repositories still carrying a `ready` package, and, with `--known`, the drift
+  against `known-missing.json` — while keeping the Markdown report and exit
+  codes unchanged. The report also names archived repositories whose packages
+  the edition still calls `ready`, and the weekly workflow warns on them: the
+  archive flag only reaches a record on the next collect, so a list that
+  survives one means the edition is behind. `docs/runbooks/collect.md`
+  documents the audit, the regeneration command and the recovery loop.
 - `pnpm audit:repos` resolves every tracked package's repository URL against
   the GitHub REST API and reports archived, missing (404) and unreachable
   repositories, with the packages each one serves. The collector has to treat
