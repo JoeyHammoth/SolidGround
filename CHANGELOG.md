@@ -8,6 +8,14 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- `pnpm audit:repos` resolves every tracked package's repository URL against
+  the GitHub REST API and reports archived, missing (404) and unreachable
+  repositories, with the packages each one serves. The collector has to treat
+  these lookups as optional, which made renamed and deleted repositories
+  invisible; the report names them for the unmaintained audit. It needs
+  `GITHUB_TOKEN` and is not part of CI.
+- Package pages show a banner when the upstream repository is archived on
+  GitHub, alongside the archive reason the engine already records.
 - The collector reads each package repository's GitHub `archived` flag into
   `upstream.isArchived`, so an archived upstream is an `unmaintained` reason
   even when the last release is recent. The lookup needs `GITHUB_TOKEN` (or

@@ -1,5 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
-import { createArchiveLookup, fetchRepoArchived, githubRepo } from "../src/github.js";
+import {
+  createArchiveLookup,
+  fetchRepoArchived,
+  fetchRepoState,
+  githubRepo,
+} from "../src/github.js";
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -69,6 +74,38 @@ describe("fetchRepoArchived", () => {
     const fetchImpl = vi.fn(async () => json({ archived: true }));
     expect(await fetchRepoArchived("https://github.com/example/lib", { fetchImpl })).toBeNull();
     expect(fetchImpl).not.toHaveBeenCalled();
+  });
+});
+
+describe("fetchRepoState", () => {
+  it("names a 404 as missing rather than unavailable", async () => {
+    const notFound = async () => json({ message: "Not Found" }, 404);
+    expect(
+      await fetchRepoState("https://github.com/example/missing", {
+        token: "t",
+        fetchImpl: notFound,
+      }),
+    ).toEqual({ status: "missing" });
+  });
+
+  it("reports the archived flag of a live repository", async () => {
+    const fetchImpl = async () => json({ archived: true });
+    expect(
+      await fetchRepoState("https://github.com/example/lib", { token: "t", fetchImpl }),
+    ).toEqual({ status: "ok", archived: true });
+  });
+
+  it("keeps other failures unavailable, with the reason", async () => {
+    const limited = async () => json({ message: "rate limited" }, 403);
+    expect(
+      await fetchRepoState("https://github.com/example/lib", {
+        token: "t",
+        fetchImpl: limited,
+      }),
+    ).toEqual({ status: "unavailable", reason: "HTTP 403" });
+    expect(
+      await fetchRepoState("https://github.com/example/lib", { fetchImpl: limited }),
+    ).toEqual({ status: "unavailable", reason: "no token" });
   });
 });
 

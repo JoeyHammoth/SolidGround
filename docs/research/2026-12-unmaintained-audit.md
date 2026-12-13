@@ -55,6 +55,28 @@ Only the colour picker is within a month of the window; a single release
 before 2026-06-13 would have kept it out, and one after that point flips it
 back.
 
+## Repository state
+
+The collector treats every failed repository lookup as unknown, so a renamed or
+deleted repository is invisible in the dataset. `pnpm audit:repos --data data`
+resolves all 111 repository URLs against the GitHub REST API and names them. On
+2026-12-13 it reported 106 live, 2 archived and 3 missing (404), with no failed
+lookups:
+
+| Repository | Package | Status |
+|---|---|---|
+| `andgate/solid-orbit` | `solid-orbit` | archived, `unmaintained` |
+| `SilentRhetoric/solid-algo-wallets` | `solid-algo-wallets` | archived, `unmaintained` |
+| `pureliani/solid-query` | `@gapu/solid-query` | missing (404), `ready` |
+| `Vexcited/solid-hcaptcha` | `solid-hcaptcha` | missing (404), `unmaintained` |
+| `wundergraph/wundergraph` | `@wundergraph/solid-query` | missing (404), `unmaintained` |
+
+A 404 is not evidence of abandonment. It usually means the repository was
+renamed or made private, and the two `unmaintained` records here rest on release
+age regardless. The one worth a follow-up is `@gapu/solid-query`: it is `ready`
+because a published release admits Solid 2, but the repository link inherited
+from npm no longer resolves, so a reader cannot inspect the code.
+
 ## Limitations
 
 - **Finished is not abandoned.** The policy is release-based, so small,
@@ -65,9 +87,10 @@ back.
 - **Archive signal.** The collector now records the GitHub `archived` flag
   (`upstream.isArchived`, added 2026-12-13). It needs a `GITHUB_TOKEN`, dedupes
   by repository and fails soft to `false`, so a repository that is renamed or
-  deleted is unknown rather than archived; three of the 111 repositories
-  returned 404 at check time. Two archived repositories are in this set, and
-  both had already crossed the release window.
+  deleted is unknown rather than archived; the three 404 repositories above are
+  listed by `pnpm audit:repos`, which the collector deliberately does not fail
+  on. Two archived repositories are in this set, and both had already crossed
+  the release window.
 - Staleness is evaluated before compatibility, so these 53 are not also
   assessed as `blocked` even when their newest range excludes Solid 2. That is
   the documented order in `docs/METHODOLOGY.md`.
@@ -90,3 +113,8 @@ for(const f of fs.readdirSync("/tmp/sg-data/packages")){
 
 No code or data change follows from this audit. Re-run it when the policy
 window changes or when the collector starts fetching repository state.
+
+```bash
+# Which repositories are archived, gone or unreachable.
+GITHUB_TOKEN=… pnpm audit:repos --data data
+```
