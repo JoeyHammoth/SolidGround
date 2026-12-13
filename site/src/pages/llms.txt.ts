@@ -56,6 +56,16 @@ export const GET: APIRoute = () => {
 - agnostic: no solid-js dependency; exclude from readiness percentages
 - unknown: not enough evidence; the reason is always stated
 
+## Repository state
+
+Archive state is not a status of its own. \`upstream.isArchived\` is true when
+the package's GitHub repository is archived, and an index row carries the same
+flag as \`isArchived\`. A package can be \`ready\` and archived at once: read it
+as "no further releases are expected", not as "this release is broken".
+A \`repository\` URL can also be stale (renamed, deleted or made private): the
+package page says so when the weekly repository audit has found it. That audit
+is not part of the dataset, so \`null\` vs a URL is not evidence either way.
+
 ## Evidence levels
 
 D declared (peer/dependency range), S static scan, B build/import, T types,

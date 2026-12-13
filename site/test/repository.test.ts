@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
+  KNOWN_MISSING_CHECKED_AT,
   KNOWN_MISSING_REPOSITORIES,
   repositoryLink,
 } from "../src/lib/repository.js";
@@ -21,6 +22,14 @@ describe("repository links", () => {
       kind: "missing",
       href: "https://github.com/Vexcited/solid-hcaptcha.git",
     });
+  });
+
+  it("comes from a dated, generated list of GitHub URLs", () => {
+    expect(KNOWN_MISSING_CHECKED_AT).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(KNOWN_MISSING_REPOSITORIES.size).toBeGreaterThan(0);
+    for (const repository of KNOWN_MISSING_REPOSITORIES) {
+      expect(repository).toMatch(/^https:\/\/github\.com\/[^/]+\/[^/]+$/);
+    }
   });
 
   it("leaves a live repository as a link and a missing URL as nothing", () => {
