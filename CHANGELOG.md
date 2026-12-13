@@ -8,6 +8,14 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- The collector reads each package repository's GitHub `archived` flag into
+  `upstream.isArchived`, so an archived upstream is an `unmaintained` reason
+  even when the last release is recent. The lookup needs `GITHUB_TOKEN` (or
+  `GH_TOKEN` locally), deduplicates shared monorepos (128 packages resolve to
+  111 repositories) and fails soft: a missing, renamed or rate-limited
+  repository leaves the record unchanged. Collect passes the workflow token to
+  the step. Two tracked repositories are archived today, and both were already
+  `unmaintained` by release age, so no count moved.
 - The registry tracks four npm-only TanStack Solid adapters:
   `@tanstack/solid-router`, `@tanstack/solid-start`, `@tanstack/solid-form`
   and `@tanstack/solid-db`. None is on the official ecosystem page, so each is

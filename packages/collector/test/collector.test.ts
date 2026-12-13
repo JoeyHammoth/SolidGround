@@ -3,7 +3,8 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import type { DatasetMeta, PackageRecord } from "@solid-ground/schema";
-import { applyScan, buildIndex, writeDataset, type Dataset } from "../src/index.js";
+import { applyScan, buildDataset, buildIndex, writeDataset, type Dataset } from "../src/index.js";
+import { createArchiveLookup } from "../src/github.js";
 import { fileSlug } from "../src/npm.js";
 import {
   detectSolidState,
@@ -277,5 +278,47 @@ describe("Solid state detection", () => {
 
   it("throws when Solid 2 is not published yet", () => {
     expect(() => detectSolidState({ versions: { "1.9.20": {} } }, "2026-01-01")).toThrow();
+  });
+});
+
+describe("repository archive signal", () => {
+  it("marks an archived repository before the verdict is reached", async () => {
+    // No line admits Solid 2, and the last release is recent, so only the
+    // archive flag can explain an `unmaintained` verdict.
+    const archivedPackument = {
+      name: "@example/lib",
+      "dist-tags": { latest: "0.13.14" },
+      versions: { "0.13.14": { peerDependencies: { "solid-js": "^1.9.8" } } },
+      time: { "0.13.14": "2026-10-01T00:00:00Z" },
+      repository: { url: "git+https://github.com/example/lib.git" },
+    };
+    const fetchImpl = async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.startsWith("https://api.github.com/")) {
+        return new Response(JSON.stringify({ archived: true }), { status: 200 });
+      }
+      if (url.startsWith("https://api.npmjs.org/")) {
+        return new Response(JSON.stringify({ downloads: 900 }), { status: 200 });
+      }
+      return new Response(JSON.stringify(archivedPackument), { status: 200 });
+    };
+
+    const dataset = await buildDataset({
+      entries: [entry],
+      policy: {
+        version: "2026.11.1",
+        unmaintainedAfterMonths: 18,
+        staleness: { metadataHours: 48, staticScanDays: 7, smokeDays: 21, attestationDays: 90 },
+      },
+      solid: { stable2: "2.0.5", next: null, observedAt: "2026-12-13T00:00:00Z" },
+      now: new Date("2026-12-13T00:00:00Z"),
+      fetchImpl,
+      repoArchived: createArchiveLookup({ token: "t", fetchImpl }),
+    });
+
+    const record = dataset.records[0];
+    expect(record?.upstream.isArchived).toBe(true);
+    expect(record?.status).toBe("unmaintained");
+    expect(record?.reasons).toContain("The upstream repository is archived.");
   });
 });

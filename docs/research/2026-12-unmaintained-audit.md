@@ -5,9 +5,11 @@
 
 **Answer: no.** Every one has a newest release older than the policy's
 18-month window, and the stated month count agrees with the record's own
-release dates. Two are additionally deprecated on npm. No record is
-`unmaintained` because of an archived repository, because the collector does
-not yet fetch that signal.
+release dates. Two are additionally deprecated on npm. No record was
+`unmaintained` only because of an archived repository. The collector now reads
+that signal: two of the 53 (`solid-orbit` and `solid-algo-wallets`) are archived
+upstream, and both are stale by release age as well, so the archive flag adds a
+reason without changing a verdict.
 
 ## Method
 
@@ -60,10 +62,12 @@ back.
   `solid-transition-size`, `solid-list`) are `unmaintained` even though their
   last release may still work. The site says "no release for 18 months", not
   "abandoned"; changing the rule would need a new policy version.
-- **Archive signal is not collected.** The collector sets `repoArchived` and
-  `upstream.isArchived` to `false`, so no verdict can currently rest on an
-  archived repository. This audit therefore cannot validate archive-based
-  labels; it only validates release-age labels.
+- **Archive signal.** The collector now records the GitHub `archived` flag
+  (`upstream.isArchived`, added 2026-12-13). It needs a `GITHUB_TOKEN`, dedupes
+  by repository and fails soft to `false`, so a repository that is renamed or
+  deleted is unknown rather than archived; three of the 111 repositories
+  returned 404 at check time. Two archived repositories are in this set, and
+  both had already crossed the release window.
 - Staleness is evaluated before compatibility, so these 53 are not also
   assessed as `blocked` even when their newest range excludes Solid 2. That is
   the documented order in `docs/METHODOLOGY.md`.

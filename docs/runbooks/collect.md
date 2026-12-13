@@ -6,10 +6,26 @@
 
 | Job | Token | What it does |
 |---|---|---|
-| `collect` | `contents: read` | Reads `registry/` and `rules/`, fetches npm packuments, scans published tarballs (`--scan`), validates the result against the schemas, uploads it as an artifact. |
+| `collect` | `contents: read` | Reads `registry/` and `rules/`, fetches npm packuments, reads each GitHub repository's archive flag, scans published tarballs (`--scan`), validates the result against the schemas, uploads it as an artifact. |
 | `publish` | `contents: write` | Checks out `data`, replaces everything except `.sentinel/`, and commits the new dataset. |
 
 Only `publish` can write, and only to `data`. `main` stays reviewable.
+
+## Repository archive flag
+
+The collector asks `GET https://api.github.com/repos/<owner>/<repo>` for the
+`archived` flag of each package's repository. Names are derived from the
+normalised npm `repository` URL and deduplicated, so a monorepo shared by a
+family costs one request: 128 packages resolve to 111 repositories today. The
+flag feeds `upstream.isArchived`, and the engine marks an archived repository
+`unmaintained` even when its last release is recent.
+
+A token is required (`GITHUB_TOKEN`, or `GH_TOKEN` locally). Unauthenticated
+GitHub allows 60 requests an hour, so without one the collector skips the
+lookup and leaves the signal false rather than reading a partial set. The flag
+is fail-soft: a 404 from a renamed or deleted repository, a timeout or a rate
+limit leaves the record as it was. A local `pnpm run dataset` without a token
+prints that it skipped the archive signals.
 
 ## When
 
@@ -20,9 +36,9 @@ Only `publish` can write, and only to `data`. `main` stays reviewable.
 
 ## What a run costs
 
-The registry's 128 packages today, no download-statistics endpoint when
-`--no-downloads` is used, one tarball per package for the scan. A normal run is a
-minute, not a few minutes: [M8](../plans/2026-12-ecosystem-coverage.md) closed
+The registry's 128 packages today, plus 111 GitHub repository requests, no
+download-statistics endpoint when `--no-downloads` is used, and one tarball per
+package for the scan. A normal run is a minute, not a few minutes: [M8](../plans/2026-12-ecosystem-coverage.md) closed
 at 128 packages and the run does not need the 30-minute timeout raised or a
 shard added ([ADR 0009](../adr/0009-pipeline-scale-at-124.md)).
 
@@ -45,7 +61,8 @@ sharding if npm starts rate-limiting rather than for wall clock.
 
 - **`collect` fails on one package.** The collector throws on a failed packument
   fetch rather than silently dropping a record. Re-run; npm registry errors are
-  usually transient.
+  usually transient. A failed GitHub archive request is not fatal: it leaves the
+  flag false and the run continues.
 - **`--scan` fails for a package.** The scanner logs `scan skipped` and leaves
   `clean: null`, which downgrades that package to declared evidence. It never
   invents a finding.
