@@ -1,3 +1,7 @@
+{"schemaVersion":1,"name":"@tanstack/solid-db","at":"2026-12-13T10:26:27.052Z","kind":"new","from":null,"to":"ready"}
+{"schemaVersion":1,"name":"@tanstack/solid-form","at":"2026-12-13T10:26:27.052Z","kind":"new","from":null,"to":"ready"}
+{"schemaVersion":1,"name":"@tanstack/solid-router","at":"2026-12-13T10:26:27.052Z","kind":"new","from":null,"to":"prerelease"}
+{"schemaVersion":1,"name":"@tanstack/solid-start","at":"2026-12-13T10:26:27.052Z","kind":"new","from":null,"to":"ready"}
 {"schemaVersion":1,"name":"@solid-primitives/utils","at":"2026-12-12T18:16:53.391Z","kind":"version","from":"7.0.1","to":"7.1.0"}
 {"schemaVersion":1,"name":"@better-captcha/solidjs","at":"2026-12-12T11:10:38.785Z","kind":"new","from":null,"to":"blocked"}
 {"schemaVersion":1,"name":"@css-hooks/solid","at":"2026-12-12T11:10:38.785Z","kind":"new","from":null,"to":"ready"}
