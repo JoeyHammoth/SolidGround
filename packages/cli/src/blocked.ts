@@ -151,7 +151,7 @@ export function renderBlockedReport(input: BlockedReportInput): string {
     "git show origin/data:packages/@astrojs__solid-js.json | jq .reasons",
     "",
     "# Re-run one cell; the artifact names the specifier it probed.",
-    "printf '%s' '{\"name\":\"@kobalte/core\",\"version\":\"2.0.0-alpha.5\",\"solid\":\"2.0.4\",\"channel\":\"stable\",\"steps\":{\"import\":true,\"build\":true,\"types\":true}}' \\",
+    `printf '%s' '{"name":"@kobalte/core","version":"2.0.0-alpha.5","solid":"${input.meta.solid.stable2}","channel":"stable","steps":{"import":true,"build":true,"types":true}}' \\`,
     "  | pnpm smoke:run",
     "```",
     "",
