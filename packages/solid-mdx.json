@@ -79,7 +79,7 @@
   },
   "smokeAt": null,
   "shipsTypes": false,
-  "checkedAt": "2026-12-12T18:16:53.391Z",
+  "checkedAt": "2026-12-13T00:00:10.539Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
