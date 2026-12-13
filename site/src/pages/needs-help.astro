@@ -7,9 +7,13 @@ import {
   relativeAge,
 } from "../lib/data";
 import { needsHelpRows } from "../lib/needs-help";
+import { repositoryLink } from "../lib/repository";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const rows = needsHelpRows(records);
+const rows = needsHelpRows(records).map((record) => ({
+  ...record,
+  repo: repositoryLink(record.repository),
+}));
 const withWork = rows.filter((record) => record.upstream.hasSolid2Work).length;
 const unattested = rows.filter((record) => record.attestations.length === 0).length;
 const maintainerGuide =
@@ -100,8 +104,8 @@ const correctionUrl =
                   ) : (
                     <span class="muted">None found in the last 180 days</span>
                   )}
-                  {record.repository && (
-                    <div><a href={record.repository}>Repository</a></div>
+                  {record.repo.kind === "link" && (
+                    <div><a href={record.repo.href}>Repository</a></div>
                   )}
                 </td>
                 <td class="small">

@@ -25,7 +25,8 @@ function defaultDataDir(): string {
 }
 
 function statusLabel(row: IndexRow | undefined): string {
-  return row ? row.status : "not tracked";
+  if (!row) return "not tracked";
+  return row.isArchived ? `${row.status} (archived)` : row.status;
 }
 
 function markdownRow(name: string, range: string, row: IndexRow | undefined): string {
