@@ -14,15 +14,17 @@ what is planned.
 | **M5 Check my app + CLI** | Lockfile parsers, browser tool, CLI (`pnpm check:app`; publish waits on npm org + token in #127) | npm/pnpm/yarn lockfiles parse; blockers match the dataset | ✅ CLI and `/check/`: npm, pnpm and Yarn lockfiles |
 | **M6 Community + push model** | Attestation flow, reusable Action, needs-help view | 3 maintainers have attested or corrected entries | 🚧 needs-help live; reusable workflow self-tested; evidence hosts and reachability checked; 3 attestations outstanding |
 | **M7 Sustain** | Quarterly rules review, dependency hygiene, succession | Second maintainer onboarded; runbook exercised | ⬜ owner: #10 |
-| **M8 Full ecosystem coverage** | Catalogue every project on the official Solid ecosystem page; track every npm package in scope; scale collect, API and smoke; keep the catalog current | 156/156 dispositions; 124 tracked packages; budgets measured and re-based; all 156 visible on the site; weekly sync proposes changes for review | 🚧 156 dispositions done, 124 packages tracked, budgets measured; site and sync shipped |
+| **M8 Full ecosystem coverage** | Catalogue every project on the official Solid ecosystem page; track every npm package in scope; scale collect, API and smoke; keep the catalog current | 156/156 dispositions; 128 tracked packages; budgets measured and re-based; all 156 visible on the site; weekly sync proposes changes for review | 🚧 156 dispositions done, 128 packages tracked, budgets measured; site and sync shipped |
 
 ## Status snapshot (2026-12-12)
 
 - **Ecosystem coverage.** The official Solid ecosystem page lists 156 projects.
   [`registry/catalog.yml`](../registry/catalog.yml) records a disposition for
   every one: 120 tracked, 28 catalog-only, 7 out-of-scope, 1 superseded and no
-  candidates left, which is 124 registry packages. The one page card that is
-  not tracked is `Flowbite SolidJS`, a setup guide for a Tailwind plugin. The
+  candidates left, which is 124 catalogued registry packages. Four npm-only
+  TanStack adapters (router, start, form, db) bring the registry to 128. The one
+  page card that is not tracked is `Flowbite SolidJS`, a setup guide for a
+  Tailwind plugin. The
   built API is 105.3 KiB gzip at 124 records (133 endpoints, largest 2.3 KiB),
   inside the 150 KiB budget, so no re-base was needed; collect takes 49 s of the
   30-minute timeout and does not shard. Nightly Verify plans 20 cells, so a full

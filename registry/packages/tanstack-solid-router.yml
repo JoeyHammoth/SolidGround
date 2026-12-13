@@ -1,0 +1,9 @@
+name: "@tanstack/solid-router"
+category: routing
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: TanStack Router's Solid adapter; file-based routing with type-safe navigation.
+attestations: []

@@ -1,0 +1,9 @@
+name: "@tanstack/solid-db"
+category: data-fetching
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: TanStack DB's Solid adapter; local-first collections and live queries.
+attestations: []

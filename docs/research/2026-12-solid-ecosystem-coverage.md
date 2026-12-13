@@ -16,6 +16,10 @@ and `@tanstack/solid-virtual` are tracked, but `@tanstack/solid-router`,
 `@tanstack/solid-start`, `@tanstack/solid-table`, `@tanstack/solid-form` and
 `@tanstack/solid-db` are not.
 
+> **Update (2026-12-13):** all five are now tracked. `@tanstack/solid-table`
+> was already a page project; the other four were added as npm-only entries and
+> listed in the catalog's `UNLISTED` allowlist. See Task 8 of the coverage plan.
+
 ## How this was measured
 
 | Source | Read on 2026-12-11 | Used for |

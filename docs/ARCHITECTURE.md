@@ -118,7 +118,10 @@ official page (236 cards / 156 projects)
 ```
 
 The 2026-12-12 catalogue has 156 projects: 120 tracked, 28 catalog-only, 7
-out-of-scope, 1 superseded and no candidates, which is 124 registry packages.
+out-of-scope, 1 superseded and no candidates, which is 124 catalogued registry
+packages. Four npm-only TanStack adapters (`@tanstack/solid-router`,
+`@tanstack/solid-start`, `@tanstack/solid-form` and `@tanstack/solid-db`) were
+added on 2026-12-13 and allowlisted in `UNLISTED`, for 128 registry files.
 Three limits scale with that number and are measured in the
 [coverage plan](plans/2026-12-ecosystem-coverage.md) and
 [ADR 0009](adr/0009-pipeline-scale-at-124.md):

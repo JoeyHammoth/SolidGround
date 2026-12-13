@@ -1,0 +1,9 @@
+name: "@tanstack/solid-start"
+category: meta-frameworks
+tracked: true
+family: null
+aliases: []
+supersededBy: null
+alternatives: []
+notes: Full-stack meta-framework built on TanStack Router and Vite.
+attestations: []
