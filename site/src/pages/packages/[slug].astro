@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { canaryFor, records, relativeAge, formatDownloads } from "../../lib/data";
+import { repositoryLink } from "../../lib/repository";
 import { CANARY_MAX_AGE_HOURS, canaryStale } from "@solid-ground/smoke/status";
 
 export function getStaticPaths() {
@@ -26,6 +27,7 @@ const ranSmoke =
   record.smoke.build !== null ||
   record.smoke.types !== null;
 const nextCell = canaryFor(record.name);
+const repository = repositoryLink(record.repository);
 ---
 
 <Base title={`${record.name} · Solid 2 readiness`} description={`${record.name}: ${record.status}. ${record.reasons[0] ?? ""}`}>
@@ -160,7 +162,14 @@ const nextCell = canaryFor(record.name);
   ) : (
     <p class="muted">No Solid 2 pull request, branch, milestone or release found in the last 180 days.</p>
   )}
-  {record.repository && <p><a href={record.repository}>Repository</a> · <a href={record.links.npm}>npm</a> · <a href={record.links.migration}>Migration guide</a></p>}
+  {repository.kind !== "none" && (
+    <p>
+      {repository.kind === "link"
+        ? <a href={repository.href}>Repository</a>
+        : <span class="muted" title={repository.href}>Repository link no longer resolves</span>}
+      {" · "}<a href={record.links.npm}>npm</a> · <a href={record.links.migration}>Migration guide</a>
+    </p>
+  )}
 
   <h2>Badge</h2>
   <p>Maintainers can embed the current status. It says the status in text, so colour is not the only signal.</p>
