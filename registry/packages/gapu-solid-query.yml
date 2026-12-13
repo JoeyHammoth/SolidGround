@@ -5,5 +5,5 @@ family: null
 aliases: []
 supersededBy: null
 alternatives: []
-notes: A query client modelled on TanStack Query.
+notes: "A query client modelled on TanStack Query. The npm metadata points at pureliani/solid-query, which was deleted rather than renamed (checked 2026-12-14): the author's GitHub account survives, the repository does not, and there is no replacement upstream to link. The record keeps the npm URL; pnpm audit:repos reports it as missing."
 attestations: []

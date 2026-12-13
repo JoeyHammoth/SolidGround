@@ -146,7 +146,7 @@ const nextCell = canaryFor(record.name);
   )}
 
   <h2>Upstream</h2>
-  {(record.upstream.isArchived || record.repoArchived) && (
+  {record.upstream.isArchived && (
     <div class="banner" role="status">
       The upstream repository is archived on GitHub, so no further releases are expected.
       {record.status !== "unmaintained" && " The status above rests on the published releases, not on the archive flag alone."}

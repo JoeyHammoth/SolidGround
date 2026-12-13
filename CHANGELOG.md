@@ -13,9 +13,13 @@ All notable changes to this project are documented here. The format follows
   repositories, with the packages each one serves. The collector has to treat
   these lookups as optional, which made renamed and deleted repositories
   invisible; the report names them for the unmaintained audit. It needs
-  `GITHUB_TOKEN` and is not part of CI.
+  `GITHUB_TOKEN`; the weekly `Repository audit` workflow runs it against the
+  published edition, puts the report on the run page and warns when a
+  repository stops resolving.
 - Package pages show a banner when the upstream repository is archived on
-  GitHub, alongside the archive reason the engine already records.
+  GitHub, alongside the archive reason the engine already records. The package
+  list shows an `archived` pill, and `index.json` rows carry `isArchived`, so
+  the JSON API exposes it without a full record fetch.
 - The collector reads each package repository's GitHub `archived` flag into
   `upstream.isArchived`, so an archived upstream is an `unmaintained` reason
   even when the last release is recent. The lookup needs `GITHUB_TOKEN` (or
