@@ -92,7 +92,7 @@
   ],
   "upstream": {
     "hasSolid2Work": false,
-    "isArchived": false,
+    "isArchived": true,
     "links": []
   },
   "attestations": [],
@@ -103,7 +103,7 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-13T10:26:27.052Z",
+  "checkedAt": "2026-12-13T17:46:09.630Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
@@ -120,6 +120,7 @@
   "confidence": [],
   "verified": false,
   "reasons": [
+    "The upstream repository is archived.",
     "No release has been published for 73 months."
   ],
   "recommendedVersion": null,

@@ -6,6 +6,18 @@
   "repository": "https://github.com/eveningwater/ew-solid-ui",
   "lines": [
     {
+      "version": "0.0.13-beta.1",
+      "tag": "beta",
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-13T11:53:15.337Z",
+      "deprecated": false
+    },
+    {
       "version": "0.0.12",
       "tag": "latest",
       "stability": "stable",
@@ -43,7 +55,7 @@
     },
     {
       "version": "0.0.12-beta.24",
-      "tag": "beta",
+      "tag": null,
       "stability": "prerelease",
       "phase": "beta",
       "solidRange": "^1.9.0",
@@ -112,18 +124,6 @@
       "clean": null,
       "publishedAt": "2026-12-09T07:39:40.985Z",
       "deprecated": false
-    },
-    {
-      "version": "0.0.12-beta.18",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "beta",
-      "solidRange": "^1.9.0",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-12-09T06:38:39.366Z",
-      "deprecated": false
     }
   ],
   "upstream": {
@@ -139,7 +139,7 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-13T10:26:27.052Z",
+  "checkedAt": "2026-12-13T17:46:09.630Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",

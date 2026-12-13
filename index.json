@@ -10,9 +10,10 @@
     "category": "ui-components",
     "family": "ark-ui",
     "downloadsWeekly": 131617,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@astrojs/solid-js",
@@ -26,9 +27,10 @@
     "category": "meta-frameworks",
     "family": null,
     "downloadsWeekly": 398362,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@better-captcha/solidjs",
@@ -39,9 +41,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": 49,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@comvi/solid",
@@ -52,9 +55,10 @@
     "category": "other",
     "family": null,
     "downloadsWeekly": 1202,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@css-hooks/solid",
@@ -67,9 +71,10 @@
     "category": "styling",
     "family": null,
     "downloadsWeekly": 1132,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@digichanges/solid-multiselect",
@@ -80,9 +85,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": 54,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@digichanges/solid-wizard",
@@ -93,9 +99,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": 46,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@felte/solid",
@@ -106,9 +113,10 @@
     "category": "forms",
     "family": null,
     "downloadsWeekly": 3804,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@formisch/solid",
@@ -121,9 +129,10 @@
     "category": "forms",
     "family": null,
     "downloadsWeekly": 7969,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@gapu/formix",
@@ -136,9 +145,10 @@
     "category": "forms",
     "family": null,
     "downloadsWeekly": 43,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@gapu/solid-query",
@@ -152,9 +162,10 @@
     "category": "data-fetching",
     "family": null,
     "downloadsWeekly": 17,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@gotipe/solid",
@@ -167,9 +178,10 @@
     "category": "other",
     "family": null,
     "downloadsWeekly": 40,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@klass/solid",
@@ -182,9 +194,10 @@
     "category": "primitives",
     "family": null,
     "downloadsWeekly": 271,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@kobalte/core",
@@ -198,9 +211,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": 7982711,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@minht11/solid-virtual-container",
@@ -213,9 +227,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": 2440,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@modular-forms/solid",
@@ -226,9 +241,10 @@
     "category": "forms",
     "family": null,
     "downloadsWeekly": 21466,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@motionone/solid",
@@ -239,9 +255,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": 2670,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@pdfslick/solid",
@@ -254,9 +271,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": 4194,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@piying/view-solid",
@@ -267,9 +285,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": 506,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@responsive-image/solid",
@@ -282,9 +301,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": 103,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@rnwonder/solid-date-picker",
@@ -298,9 +318,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": 5825,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@sect/solid-hiding-header",
@@ -313,9 +334,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": 119,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@solid-primitives/event-listener",
@@ -329,9 +351,10 @@
     "category": "primitives",
     "family": "solid-primitives",
     "downloadsWeekly": 10358501,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@solid-primitives/storage",
@@ -345,9 +368,10 @@
     "category": "primitives",
     "family": "solid-primitives",
     "downloadsWeekly": 7389491,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@solid-primitives/utils",
@@ -361,9 +385,10 @@
     "category": "primitives",
     "family": "solid-primitives",
     "downloadsWeekly": 10722182,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@solidjs/meta",
@@ -377,9 +402,10 @@
     "category": "other",
     "family": null,
     "downloadsWeekly": 840477,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@solidjs/router",
@@ -393,9 +419,10 @@
     "category": "routing",
     "family": null,
     "downloadsWeekly": 1133162,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@solidjs/start",
@@ -406,9 +433,10 @@
     "category": "meta-frameworks",
     "family": null,
     "downloadsWeekly": 295331,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@solidjs/start-devtools",
@@ -422,9 +450,10 @@
     "category": "devtools",
     "family": null,
     "downloadsWeekly": 4964,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@solidjs/testing-library",
@@ -437,9 +466,10 @@
     "category": "testing",
     "family": null,
     "downloadsWeekly": 739077,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@solidjs/vite-plugin",
@@ -453,9 +483,10 @@
     "category": "build-tools",
     "family": null,
     "downloadsWeekly": 580408,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@srsholmes/solid-code-input",
@@ -466,9 +497,10 @@
     "category": "forms",
     "family": null,
     "downloadsWeekly": 277,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@stitchapi/solid",
@@ -479,9 +511,10 @@
     "category": "data-fetching",
     "family": null,
     "downloadsWeekly": 21,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@suid/material",
@@ -492,9 +525,10 @@
     "category": "ui-components",
     "family": "suid",
     "downloadsWeekly": 3526,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@tanstack/solid-db",
@@ -508,9 +542,10 @@
     "category": "data-fetching",
     "family": null,
     "downloadsWeekly": 12625,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@tanstack/solid-form",
@@ -523,9 +558,10 @@
     "category": "forms",
     "family": null,
     "downloadsWeekly": 55438,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@tanstack/solid-query",
@@ -538,9 +574,10 @@
     "category": "data-fetching",
     "family": "tanstack",
     "downloadsWeekly": 613415,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@tanstack/solid-router",
@@ -553,9 +590,10 @@
     "category": "routing",
     "family": null,
     "downloadsWeekly": 283241,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@tanstack/solid-start",
@@ -569,9 +607,10 @@
     "category": "meta-frameworks",
     "family": null,
     "downloadsWeekly": 178605,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@tanstack/solid-table",
@@ -584,9 +623,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": 90394,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@tanstack/solid-virtual",
@@ -597,9 +637,10 @@
     "category": "other",
     "family": "tanstack",
     "downloadsWeekly": 4984841,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@thednp/solid-color-picker",
@@ -610,9 +651,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@thisbeyond/solid-dnd",
@@ -623,9 +665,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@thisbeyond/solid-select",
@@ -636,9 +679,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@tsparticles/solid",
@@ -651,9 +695,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@urql/solid-start",
@@ -664,9 +709,10 @@
     "category": "data-fetching",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "@wundergraph/solid-query",
@@ -677,9 +723,10 @@
     "category": "data-fetching",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "ag-grid-solid",
@@ -692,9 +739,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "babel-plugin-solid-labels",
@@ -705,9 +753,10 @@
     "category": "build-tools",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "babel-plugin-solid-undestructure",
@@ -718,9 +767,10 @@
     "category": "build-tools",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "classy-solid",
@@ -731,9 +781,10 @@
     "category": "primitives",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "echarts-solid",
@@ -744,9 +795,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "effector-solid",
@@ -759,9 +811,10 @@
     "category": "state",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "emotion-solid",
@@ -772,9 +825,10 @@
     "category": "styling",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "esbuild-plugin-solid",
@@ -788,9 +842,10 @@
     "category": "build-tools",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "ew-solid-ui",
@@ -801,9 +856,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "lexical-solid",
@@ -814,9 +870,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "lucide-solid",
@@ -827,9 +884,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "phosphor-solid",
@@ -840,9 +898,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "react-solid-state",
@@ -853,9 +912,10 @@
     "category": "other",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-ai-chatbot",
@@ -869,9 +929,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-algo-wallets",
@@ -882,9 +943,10 @@
     "category": "other",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": true
   },
   {
     "name": "solid-apexcharts",
@@ -897,9 +959,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-bootstrap",
@@ -912,9 +975,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-chartjs",
@@ -925,9 +989,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-color",
@@ -940,9 +1005,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-compose",
@@ -953,9 +1019,10 @@
     "category": "primitives",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-confetti-explosion",
@@ -966,9 +1033,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-custom-scrollbars",
@@ -979,9 +1047,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-dismiss",
@@ -992,9 +1061,10 @@
     "category": "primitives",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-dismissible",
@@ -1005,9 +1075,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-dnd-directive",
@@ -1018,9 +1089,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-dzone",
@@ -1031,9 +1103,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-feather-icon",
@@ -1044,9 +1117,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-firebase",
@@ -1059,9 +1133,10 @@
     "category": "data-fetching",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-flow",
@@ -1072,9 +1147,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-focus-trap",
@@ -1085,9 +1161,10 @@
     "category": "primitives",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-fontawesome",
@@ -1098,9 +1175,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-form-handler",
@@ -1111,9 +1189,10 @@
     "category": "forms",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-formlet",
@@ -1126,9 +1205,10 @@
     "category": "forms",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-giphy",
@@ -1139,9 +1219,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-hcaptcha",
@@ -1152,9 +1233,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-heroicons",
@@ -1165,9 +1247,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-i18n",
@@ -1180,9 +1263,10 @@
     "category": "other",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-icons",
@@ -1196,9 +1280,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-imask",
@@ -1211,9 +1296,10 @@
     "category": "forms",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-js-form",
@@ -1224,9 +1310,10 @@
     "category": "forms",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-jsx",
@@ -1239,9 +1326,10 @@
     "category": "build-tools",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-list",
@@ -1252,9 +1340,10 @@
     "category": "primitives",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-map-gl",
@@ -1267,9 +1356,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-maplibre",
@@ -1282,9 +1372,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-markdown",
@@ -1295,9 +1386,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-marked",
@@ -1311,9 +1403,10 @@
     "category": "build-tools",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-marquee",
@@ -1324,9 +1417,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-mason",
@@ -1340,9 +1434,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-mdx",
@@ -1353,9 +1448,10 @@
     "category": "build-tools",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-monaco",
@@ -1366,9 +1462,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-notifications",
@@ -1379,9 +1476,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-orbit",
@@ -1392,9 +1490,10 @@
     "category": "state",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": true
   },
   {
     "name": "solid-popper",
@@ -1408,9 +1507,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-presence",
@@ -1421,9 +1521,10 @@
     "category": "primitives",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-prevent-scroll",
@@ -1434,9 +1535,10 @@
     "category": "primitives",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-refresh",
@@ -1449,9 +1551,10 @@
     "category": "build-tools",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-resizable-panels",
@@ -1462,9 +1565,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-route-progress",
@@ -1478,9 +1582,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-services",
@@ -1491,9 +1596,10 @@
     "category": "state",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-simple-datepicker",
@@ -1504,9 +1610,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-simple-popover",
@@ -1517,9 +1624,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-slider",
@@ -1533,9 +1641,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-social",
@@ -1546,9 +1655,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-spotify-embed",
@@ -1559,9 +1669,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-styled-components",
@@ -1572,9 +1683,10 @@
     "category": "styling",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-styled-jsx",
@@ -1585,9 +1697,10 @@
     "category": "styling",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-swr",
@@ -1600,9 +1713,10 @@
     "category": "data-fetching",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-textarea-autosize",
@@ -1615,9 +1729,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-theme-provider",
@@ -1628,9 +1743,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-tiptap",
@@ -1644,9 +1760,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-transition-group",
@@ -1657,9 +1774,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-transition-size",
@@ -1670,9 +1788,10 @@
     "category": "primitives",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-undo-redo",
@@ -1683,9 +1802,10 @@
     "category": "primitives",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-uppy",
@@ -1696,9 +1816,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "solid-zustand",
@@ -1711,9 +1832,10 @@
     "category": "state",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "terracotta",
@@ -1727,9 +1849,10 @@
     "category": "build-tools",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "tinymce-solid",
@@ -1743,9 +1866,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "tiptap-solid",
@@ -1756,9 +1880,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "uplot-solid",
@@ -1771,9 +1896,10 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "vite-plugin-solid",
@@ -1784,9 +1910,10 @@
     "category": "build-tools",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   },
   {
     "name": "vite-solid-svg",
@@ -1800,8 +1927,9 @@
     "category": "build-tools",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "checkedAt": "2026-12-13T17:46:09.630Z",
     "smokeTarget": null,
-    "smokeAt": null
+    "smokeAt": null,
+    "isArchived": false
   }
 ]

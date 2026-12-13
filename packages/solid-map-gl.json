@@ -6,7 +6,7 @@
   "repository": "https://github.com/GIShub4/solid-map-gl",
   "lines": [
     {
-      "version": "2.3.16",
+      "version": "2.3.17",
       "tag": "latest",
       "stability": "stable",
       "phase": "stable",
@@ -14,6 +14,18 @@
       "parsed": true,
       "admitsSolid2": false,
       "clean": false,
+      "publishedAt": "2026-12-13T15:27:00.123Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.3.16",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.8.0 <2.0.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
       "publishedAt": "2026-12-06T15:26:26.241Z",
       "deprecated": false
     },
@@ -114,18 +126,6 @@
       "deprecated": false
     },
     {
-      "version": "2.3.7",
-      "tag": null,
-      "stability": "stable",
-      "phase": "stable",
-      "solidRange": "^1.8.0 <2.0.0",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-10-25T15:33:29.008Z",
-      "deprecated": false
-    },
-    {
       "version": "1.13.0",
       "tag": null,
       "stability": "stable",
@@ -151,7 +151,7 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-13T10:26:27.052Z",
+  "checkedAt": "2026-12-13T17:46:09.630Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
