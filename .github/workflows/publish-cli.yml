@@ -54,8 +54,13 @@ jobs:
           # npm, not pnpm: 9.15 forwards --no-git-checks as an npm config this
           # npm rejects. The package has no workspace dependencies left to
           # rewrite, so the npm CLI publishes the same tarball.
-          args=(--access public --provenance)
+          #
+          # A stage-only token (E_STAGE_REQUIRED) cannot upload directly, and
+          # `npm stage` only exists from npm 11.15, so the real publish runs the
+          # current CLI through npx and leaves promotion to a maintainer. A dry
+          # run uploads nothing and stays on the bundled npm.
           if [ "${{ inputs.dry_run }}" = "true" ]; then
-            args+=(--dry-run)
+            npm publish --access public --provenance --dry-run
+          else
+            npx --yes npm@latest stage publish --access public --provenance
           fi
-          npm publish "${args[@]}"
