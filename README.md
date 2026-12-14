@@ -145,9 +145,15 @@ choosing any of the four files never uploads it.
 
 > [!IMPORTANT]
 > The unscoped npm name `solid-ground` is already taken by an unrelated
-> package, so `npx solid-ground` is **not** the install command. A scoped
-> release (`@solid-ground/cli`) is planned; until then, run the CLI from a clone
-> as shown above. Tracked in [issue #127](https://github.com/JoeyHammoth/SolidGround/issues/127).
+> package, so `npx solid-ground` is **not** the install command. The scoped
+> package is published as `@solid-ground/cli`:
+>
+> ```bash
+> npx @solid-ground/cli check package.json
+> ```
+>
+> `pnpm check:app package.json` still runs the same code from a clone. The name
+> and release decisions are in [ADR 0007](docs/adr/0007-cli-package-scope.md).
 
 ## Smoke evidence
 
