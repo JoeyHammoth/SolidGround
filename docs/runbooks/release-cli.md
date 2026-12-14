@@ -69,6 +69,21 @@ Approval is the only step that needs 2FA, and a token set to bypass 2FA does not
 bypass it. Once approved, `npm view @solid-ground/cli version dist-tags` must
 report the new version on `latest`.
 
+To inspect what will be published before promoting it, download the staged
+tarball — no 2FA, no upload:
+
+```bash
+npx --yes npm@latest stage download <stage-id>
+tar -xzf solid-ground-cli-<version>-<stage-id>.tgz && cat package/README.md
+```
+
+**Checked 2026-12-14** for `0.1.1` (`2031ca61`): 5 files (`dist/index.js`,
+`dist/index.json`, `LICENSE`, `package.json`, `README.md`), `version: 0.1.1`,
+and the README carries the published install command. Installed from that
+tarball, the bin exits `2` with no arguments, exits `2` with a usage message (no
+stack trace) on an unsupported filename, exits `1` for a blocked dependency and
+`0` for a ready one.
+
 **The first staged publish also creates a placeholder `0.0.0-stage` version**,
 which is publicly visible while the staged version is not. `0.1.0`'s placeholder
 is deprecated; deprecate the next one the same way:
@@ -77,13 +92,34 @@ is deprecated; deprecate the next one the same way:
 npx --yes npm@latest deprecate "@solid-ground/cli@0.0.0-stage" "Placeholder from npm staged publishing; use the latest release."
 ```
 
+## Publish from Actions (needs `NPM_TOKEN`)
+
+The workflow reads `secrets.NPM_TOKEN`, and the repository has no such secret
+today, so a real dispatch fails at authentication while a dry run passes. To
+enable it:
+
+1. npmjs.com → **Access Tokens → Generate New Token → Granular Access Token**.
+   Allow the `solid-ground` organisation and the `@solid-ground/cli` package,
+   read and write, and pick **Read and write (stage only)**: automation can
+   submit a version but cannot promote it.
+2. Give it the shortest expiry that fits the release cadence, and never a
+   classic automation token that bypasses 2FA.
+3. Repository → **Settings → Secrets and variables → Actions** → new secret
+   `NPM_TOKEN`, or the same name on the `npm` environment if the token should be
+   scoped to approved runs only.
+4. Dispatch **Publish CLI** with `dry_run` unchecked, approve the `npm`
+   environment, then promote the resulting stage with a maintainer code.
+
+Because a stage-only token cannot promote, the environment approval is not the
+last gate — the stage approval is.
+
 ## Provenance
 
 A local staged publish carries **no provenance**: attestations need the GitHub
-OIDC token, which only a workflow run has. If a release must be attested,
-publish it from **Actions → Publish CLI** with the `NPM_TOKEN` secret and the
-`npm` environment approval. The workflow's real publish now stages instead of
-uploading directly, so that path also ends in an approval.
+OIDC token, which only a workflow run has. The workflow passes `--provenance` on
+a real publish, but no real dispatch has run yet, so whether the attestation
+attaches to a staged version is unconfirmed until the first one does. Check with
+`npm view @solid-ground/cli --json | jq '.dist.attestations'` after approval.
 
 ## Dry run
 
