@@ -43,6 +43,11 @@ It prints the stage id, which the approval step needs:
 + @solid-ground/cli@0.1.0 (staged with id 9005fb72-faf9-438d-ab97-ba10ca092c2d)
 ```
 
+| Version | Stage id                                | Outcome |
+| ------- | --------------------------------------- | ------- |
+| `0.1.0` | `9005fb72-faf9-438d-ab97-ba10ca092c2d`  | approved 2026-12-13, `latest` |
+| `0.1.1` | `2031ca61-f111-4d35-aa9b-9531192cab36`  | staged 2026-12-14, awaiting 2FA |
+
 Inspect the queue before approving — `status: validating` becomes `staged` once
 the registry has checked the tarball and its metadata:
 
@@ -102,6 +107,15 @@ passed: 5 files, 56.6 kB, `+ @solid-ground/cli@0.1.0`. Its
 expected — a dry run does not authenticate, so it proves the guard, the build
 and the tarball, not the token. A dry run uploads nothing, so it stays on plain
 `npm publish`; only the real publish needs `npm stage`.
+
+**Checked 2026-12-13:** run
+[49277459789](https://github.com/JoeyHammoth/SolidGround/actions/runs/49277459789)
+passed for `0.1.1` from `main` — 5 files, `+ @solid-ground/cli@0.1.1` — after
+the `npm` environment was approved. Because it was a dry run it says nothing
+about the stage step, and the repository has no `NPM_TOKEN` (neither
+repository-level nor on the `npm` environment), so a real dispatch would fail at
+authentication. Until that secret exists, the workflow can only dry-run and
+staging is done locally with the stage-only token.
 
 ## Verify a release
 
