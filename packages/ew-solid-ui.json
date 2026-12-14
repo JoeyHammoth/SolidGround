@@ -6,8 +6,32 @@
   "repository": "https://github.com/eveningwater/ew-solid-ui",
   "lines": [
     {
-      "version": "0.0.13-beta.1",
+      "version": "0.0.13-nightly.20261214",
+      "tag": "nightly",
+      "stability": "prerelease",
+      "phase": "dev",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-14T07:30:20.832Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.13-beta.2",
       "tag": "beta",
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-14T09:14:14.170Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.13-beta.1",
+      "tag": null,
       "stability": "prerelease",
       "phase": "beta",
       "solidRange": "^1.9.0",
@@ -31,7 +55,7 @@
     },
     {
       "version": "0.0.12-nightly.20261210",
-      "tag": "nightly",
+      "tag": null,
       "stability": "prerelease",
       "phase": "dev",
       "solidRange": "^1.9.0",
@@ -100,30 +124,6 @@
       "clean": null,
       "publishedAt": "2026-12-09T13:08:28.799Z",
       "deprecated": false
-    },
-    {
-      "version": "0.0.12-beta.20",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "beta",
-      "solidRange": "^1.9.0",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-12-09T10:18:33.785Z",
-      "deprecated": false
-    },
-    {
-      "version": "0.0.12-beta.19",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "beta",
-      "solidRange": "^1.9.0",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-12-09T07:39:40.985Z",
-      "deprecated": false
     }
   ],
   "upstream": {
@@ -139,7 +139,7 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-13T17:46:09.630Z",
+  "checkedAt": "2026-12-14T19:19:13.384Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
