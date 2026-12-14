@@ -8,6 +8,20 @@ import { parseDependencies, type PackageJson } from "@solid-ground/lockfiles";
 
 const BLOCKING = new Set(["blocked", "in-progress", "prerelease", "unknown"]);
 
+const USAGE =
+  "usage: solid-ground check <package.json|package-lock.json|pnpm-lock.yaml|yarn.lock> [--data <dir>]";
+
+/**
+ * A file the checker cannot read is a usage error, not a crash: exit `2` is
+ * documented for it, and a Node stack trace both hides the reason and reads as
+ * the `1` a blocked dependency returns.
+ */
+function usageError(message: string): never {
+  console.error(`solid-ground: ${message}`);
+  console.error(USAGE);
+  process.exit(2);
+}
+
 function arg(name: string, fallback: string): string {
   const index = process.argv.indexOf(`--${name}`);
   const value = index >= 0 ? process.argv[index + 1] : undefined;
@@ -44,9 +58,7 @@ async function main(): Promise<void> {
   // both invocation styles name the same input.
   const [command, input] = process.argv.slice(2).filter((value) => value !== "--");
   if (command !== "check" || !input) {
-    console.log(
-      "usage: solid-ground check <package.json|package-lock.json|pnpm-lock.yaml|yarn.lock> [--data <dir>]",
-    );
+    console.log(USAGE);
     process.exit(2);
   }
 
@@ -54,8 +66,19 @@ async function main(): Promise<void> {
   const index = await readJson<IndexRow[]>(path.join(dataDir, "index.json"));
   const byName = new Map(index.map((row) => [row.name, row]));
   const file = path.resolve(input);
-  const text = await readFile(file, "utf8");
-  const deps = parseDependencies(file, text);
+  let text: string;
+  try {
+    text = await readFile(file, "utf8");
+  } catch {
+    usageError(`${path.basename(file)} cannot be read; check the path`);
+  }
+  let deps: Map<string, string>;
+  try {
+    deps = parseDependencies(file, text);
+  } catch (error) {
+    if (error instanceof SyntaxError) usageError(`${path.basename(file)} is not valid JSON`);
+    usageError(error instanceof Error ? error.message : String(error));
+  }
   const parsed =
     path.basename(file) === "package.json" ? (JSON.parse(text) as PackageJson) : {};
 
