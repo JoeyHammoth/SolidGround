@@ -40,3 +40,27 @@ the first version, and who may trigger a publish.
   `--data`, and a later release refreshes it.
 - If the `@solid-ground` scope cannot be obtained, this ADR must be superseded
   before the package name changes.
+
+## Update (2026-12-13)
+
+`@solid-ground/cli@0.1.0` is published. The `@solid-ground` organisation exists
+and `JoeyHammoth` is its owner, so the naming half of this decision held. The
+release itself did not go through the workflow: npm's staged publishing is now
+in force, and the account credential is a granular token with *Read and write
+(stage only)*. `npm publish` is rejected with `E_STAGE_REQUIRED` even with a
+bypass-2FA token; `npm stage publish` (npm 12.2.3 via `npx`, staged id
+`9005fb72`) uploaded the tarball and the maintainer approved it with 2FA.
+
+Two consequences above no longer hold as written:
+
+- **The publish path is not workflow-only.** A local staged publish works, and
+  is what shipped `0.1.0`. It carries no provenance, so an attested release
+  still has to come from `publish-cli.yml`, which now stages rather than
+  uploading directly.
+- **The `npm` environment approval is not the only human gate.** A stage-only
+  token cannot promote its own upload, so every release ends in a maintainer
+  approval whether it started on a laptop or in Actions.
+
+The first staged publish also publishes a public `0.0.0-stage` placeholder
+version; `0.1.0`'s is deprecated so an install that picks it up is told to move
+on. See [the release runbook](../runbooks/release-cli.md).

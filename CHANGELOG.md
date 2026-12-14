@@ -399,6 +399,16 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- `solid-ground check` reports an unreadable or unrecognised input as a usage
+  error: it prints `solid-ground: …` and the usage line to stderr and exits `2`,
+  instead of letting the throw escape as a Node stack trace with exit `1` — the
+  code that means a dependency blocks the upgrade. A bad path, a filename the
+  parser does not know and a malformed `package.json` all take that path now,
+  and a test runs the real bin to pin the exit code and the absence of a stack
+  trace. The release runbook and ADR 0007 catch up with the registry: the first
+  publish went out through `npm stage publish` because the token is stage-only,
+  approval needs maintainer 2FA, and a local staged release carries no
+  provenance.
 - `pnpm validate registry` now validates `registry/packages/*.yml` when handed
   the registry directory. It previously looked for a nested `registry/registry`
   and validated nothing, so attestation host and handle rules could not run in
