@@ -2,9 +2,14 @@
 
 ## I want to know whether my app can upgrade
 
-The CLI is not on npm yet: `npx solid-ground` installs an unrelated package.
-Until `@solid-ground/cli` ships ([#127](https://github.com/JoeyHammoth/SolidGround/issues/127)),
-run the checker from a clone:
+Run the published CLI against your manifest or lockfile:
+
+```bash
+npx @solid-ground/cli check package.json
+```
+
+`npx solid-ground`, without the scope, is an unrelated package. To work from
+source instead:
 
 ```bash
 git clone https://github.com/JoeyHammoth/SolidGround.git

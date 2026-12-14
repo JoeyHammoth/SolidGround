@@ -4,14 +4,13 @@ Check a project's Solid-related dependencies against the Solid Ground dataset
 and print what is ready, what blocks a SolidJS 2 upgrade, and what is not
 tracked.
 
-The first npm release is pending
-[#127](https://github.com/JoeyHammoth/SolidGround/issues/127). Once published:
-
 ```bash
 npx @solid-ground/cli check package.json
 ```
 
-From a clone, use `pnpm check:app /path/to/package.json`.
+`npx solid-ground`, without the scope, installs an unrelated package — the
+unscoped name was taken before this project existed. From a clone, use
+`pnpm check:app /path/to/package.json`.
 
 ## Usage
 

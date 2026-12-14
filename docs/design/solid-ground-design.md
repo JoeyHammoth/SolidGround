@@ -71,10 +71,10 @@ Why this name:
 | Item | Proposed value |
 |---|---|
 | Repository | `solid-ground` |
-| CLI | `@solid-ground/cli check` (planned; `pnpm check:app` until published) |
+| CLI | `@solid-ground/cli check` (published; `pnpm check:app` runs it from a clone) |
 | Badge | label `Solid 2`, message = status (alt text: "Solid Ground: Solid 2 readiness") |
 | Site URL | `<owner>.github.io/solid-ground` to start; custom domain optional |
-| npm names | `@solid-ground/cli` (planned). The unscoped `solid-ground` name is taken; publish decision in #127 |
+| npm names | `@solid-ground/cli` (published). The unscoped `solid-ground` name is taken; decision in [ADR 0007](../adr/0007-cli-package-scope.md) |
 
 **Alternatives** if the name turns out to be taken: **Solid Radar** (emphasises monitoring), **Solid Atlas** (a map of the ecosystem), **Is It Solid Yet?** (playful, in the spirit of "are we X yet" trackers), **Firm Footing**.
 
@@ -203,7 +203,7 @@ As reported in public issues on 2026-11-20 (not independently verified by me, be
 1. Static site: overview, filterable table, package pages, methodology, changelog/feed.
 2. Public dataset: `index.json`, per-package JSON, `meta.json`, `events.json`.
 3. Badges: `badges/<pkg>.json` in the Shields endpoint format.
-4. Check-my-app: runs entirely in the browser (paste `package.json` or a lockfile; nothing uploaded) and as `@solid-ground/cli check` (planned; run `pnpm check:app` from a clone until published).
+4. Check-my-app: runs entirely in the browser (paste `package.json` or a lockfile; nothing uploaded) and as `npx @solid-ground/cli check` (or `pnpm check:app` from a clone).
 5. Maintainer tooling: attestation file schema and, later, a reusable Action.
 
 Complementary to existing tools, not competing: the Solid migration assistant scans **your source**; this tracker scans **your dependencies**.

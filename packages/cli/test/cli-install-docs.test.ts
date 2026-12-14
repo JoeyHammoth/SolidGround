@@ -34,10 +34,16 @@ describe("CLI install docs", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("points the README at the open publish decision, not the closed docs issue", () => {
+  it("gives the README the scoped install command once the package is published", () => {
     const readme = readFileSync(path.join(root, "README.md"), "utf8");
-    expect(readme).toContain("issues/127");
-    expect(readme).not.toMatch(/issues\/9\b/);
+    expect(readme).toContain("npx @solid-ground/cli check package.json");
+    expect(readme).toContain("0007-cli-package-scope.md");
+  });
+
+  it("gives the CLI README the scoped install command", () => {
+    const readme = readFileSync(path.join(root, "packages/cli/README.md"), "utf8");
+    expect(readme).toContain("npx @solid-ground/cli check package.json");
+    expect(readme).not.toMatch(/pending/i);
   });
 
   it("gives support a runnable clone-local command", () => {
