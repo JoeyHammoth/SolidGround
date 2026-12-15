@@ -399,6 +399,12 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- The landing page's 128-row package table is marked `content-visibility: auto`,
+  so the browser skips its style, layout and paint until it nears the viewport.
+  The rows stay in the HTML for no-JS readers; the first load no longer pays
+  for the offscreen cells. Measured locally with Lighthouse mobile throttling:
+  total blocking time 160 ms → 30 ms, style & layout 493 ms → 214 ms,
+  rendering 201 ms → 56 ms (issues #170).
 - `fixtures/live/controls.json` is refreshed from the `data` branch control log
   (18 days, 17 clean in a row, last run 2026-12-14T20:42:17.797Z), so the
   recorded deployed-API answer matches what `/api/v1/controls.json` serves and
