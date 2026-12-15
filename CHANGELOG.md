@@ -399,6 +399,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- The outbound link check job gets a 30-minute budget instead of 15: the
+  one-request-per-second loop with npm's bot-protection fallback takes about
+  13–15 minutes for roughly 200 links, so a slow host could hit the old limit
+  before reporting.
 - The fixture edition is refreshed after the first folded Verify smoke batch:
   eight `ready` records and their index rows move to `verified`, `meta.json`
   records the verify run, and `fixtures/live/controls.json` is rebuilt from the
