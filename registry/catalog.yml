@@ -35,6 +35,7 @@ entries:
     disposition: tracked
   - title: "@gapu/solid-query"
     url: https://github.com/pureliani/solid-query
+    link: https://www.npmjs.com/package/@gapu/solid-query
     pageCategories:
       - Primitives
       - Data
@@ -109,6 +110,7 @@ entries:
     disposition: tracked
   - title: "@tanstack/solid-query"
     url: https://tanstack.com/query/v4/docs/adapters/solid-query
+    link: https://tanstack.com/query/latest/docs/framework/solid/overview
     pageCategories:
       - Data
     npm:
@@ -116,6 +118,7 @@ entries:
     disposition: tracked
   - title: "@tanstack/solid-table"
     url: https://tanstack.com/table/v8/docs/adapters/solid-table
+    link: https://tanstack.com/table/latest/docs/framework/solid/overview
     pageCategories:
       - UI
     npm:
@@ -123,6 +126,7 @@ entries:
     disposition: tracked
   - title: "@tanstack/solid-virtual"
     url: https://tanstack.com/virtual/v3/docs/adapters/solid-virtual
+    link: https://tanstack.com/virtual/latest/docs/framework/solid/overview
     pageCategories:
       - UI
     npm:
@@ -146,6 +150,7 @@ entries:
     disposition: tracked
   - title: "@wundergraph/solid-query"
     url: https://github.com/wundergraph/wundergraph/tree/main/packages/solid-query
+    link: https://www.npmjs.com/package/@wundergraph/solid-query
     pageCategories:
       - Data
     npm:
@@ -229,6 +234,7 @@ entries:
     reason: starter/template, not a library
   - title: create-solidbase-app
     url: https://github.com/jehaad1/SolidBase
+    link: https://www.npmjs.com/package/create-solidbase-app
     pageCategories:
       - Starters
       - Build Utilities
@@ -579,6 +585,7 @@ entries:
     disposition: tracked
   - title: solid-element
     url: https://github.com/solidjs/solid/blob/main/packages/solid-element
+    link: https://github.com/solidjs/solid/tree/main/packages/element
     pageCategories:
       - Routers
     npm:
@@ -647,6 +654,7 @@ entries:
     disposition: tracked
   - title: solid-hcaptcha
     url: https://github.com/Vexcited/solid-hcaptcha
+    link: https://www.npmjs.com/package/solid-hcaptcha
     pageCategories:
       - Plugins
     npm:

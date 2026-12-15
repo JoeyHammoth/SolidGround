@@ -75,7 +75,7 @@ const linkOnly = counts["catalog-only"] + counts["out-of-scope"] + counts.supers
               return (
                 <tr>
                   <td>
-                    <a href={entry.url}>{entry.title}</a>
+                    <a href={entry.link ?? entry.url}>{entry.title}</a>
                   </td>
                   <td>
                     <span class="pill">{CATALOG_DISPOSITION_LABELS[entry.disposition]}</span>

@@ -102,6 +102,15 @@ describe("catalogProblems", () => {
     expect(catalogProblems(value, []).join(" ")).toContain("counts.candidate");
   });
 
+  it("accepts an https link override and rejects a non-https one", () => {
+    expect(
+      catalogProblems(catalog([entry({ link: "https://www.npmjs.com/package/example" })]), []),
+    ).toEqual([]);
+    expect(
+      catalogProblems(catalog([entry({ link: "http://example.com" })]), []).join(" "),
+    ).toContain("link must be an https URL");
+  });
+
   it("rejects duplicate urls and npm names", () => {
     const value = catalog([entry(), entry({ title: "another" })]);
     expect(catalogProblems(value, []).join(" ")).toContain("duplicate url");
