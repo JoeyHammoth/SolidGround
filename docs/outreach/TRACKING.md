@@ -23,14 +23,16 @@ Status values: `not sent`, `sent`, `replied`, `corrected`, `declined`,
 
 ## Status
 
-Snapshot: 2026-12-06.
+Snapshot: 2026-12-15.
+
+The `@suid/material` row was removed after the 2026-12-14 edition moved that
+package to `unmaintained`; no outreach draft is needed for it.
 
 | Package | Draft | Channel | Sent | Sent by | Reply | Record change | Status |
 |---|---|---|---|---|---|---|---|
 | `@tanstack/solid-virtual` | [draft](2026-12-blocked-packages.md#1-tanestacksolid-virtual) | TanStack/virtual Discussions | — | — | — | — | not sent |
 | `vite-plugin-solid` | [draft](2026-12-blocked-packages.md#2-vite-plugin-solid) | solidjs/solid-vite-plugin | — | — | — | — | not sent |
 | `@solidjs/start` | [draft](2026-12-blocked-packages.md#3-solidjsstart) | solidjs/solid-start | — | — | — | — | not sent |
-| `@suid/material` | [draft](2026-12-blocked-packages.md#4-suidmaterial) | swordev/suid | — | — | — | — | not sent |
 
 ## What counts as a correction
 
