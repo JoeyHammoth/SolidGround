@@ -399,6 +399,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- The weekly repository audit now compares its report with
+  `site/src/lib/known-missing.json` before touching the tracking issue: it
+  opens or updates the issue only for a newly missing repository, leaves it
+  untouched when a stored entry resolves again, and closes it once the
+  allowlist matches (issue #195).
 - The ecosystem catalog accepts an optional `link` override for rows whose
   page URL has rotted, while `url` remains the sync key. Eight dead outbound
   links on `/ecosystem/` now point at working destinations: current TanStack

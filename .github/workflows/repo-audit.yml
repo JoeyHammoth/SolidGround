@@ -47,16 +47,22 @@ jobs:
       - name: Keep the dataset files, not the checkout metadata
         run: rm -rf data/.git
       - name: Resolve every repository URL
+        id: resolve
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
+          set -o pipefail
           # Fails when site/src/lib/known-missing.json disagrees with the live
-          # answer, naming the repository that appeared or came back.
-          pnpm run audit:repos -- \
+          # answer, naming the repository that appeared or came back. The JSON
+          # document carries the drift for the issue step below; pnpm exec keeps
+          # the run banner out of stdout.
+          pnpm exec tsx scripts/repo-status.ts \
             --data data \
             --out "$RUNNER_TEMP/repo-status.md" \
             --known site/src/lib/known-missing.json \
-            --check-known
+            --json \
+            --check-known > "$RUNNER_TEMP/repo-status.json"
       - name: Put the report on the run page
         if: always()
         run: cat "$RUNNER_TEMP/repo-status.md" >> "$GITHUB_STEP_SUMMARY"
@@ -77,17 +83,29 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ ! -f "$RUNNER_TEMP/repo-status.md" ]; then
+          if [ ! -f "$RUNNER_TEMP/repo-status.md" ] || [ ! -f "$RUNNER_TEMP/repo-status.json" ]; then
             echo "::warning::The audit produced no report; leaving the issue untouched."
             exit 0
           fi
+          if ! jq -e '.knownMissing | type == "object"' "$RUNNER_TEMP/repo-status.json" >/dev/null; then
+            echo "::warning::The audit could not read known-missing.json; leaving the issue untouched."
+            exit 0
+          fi
 
+          matches="$(jq -r '.knownMissing.matches' "$RUNNER_TEMP/repo-status.json")"
+          added="$(jq -r '.knownMissing.added | length' "$RUNNER_TEMP/repo-status.json")"
           number="$(gh issue list --state open --search 'in:title "Repository audit"' --json number --jq '.[0].number // empty')"
-          if ! grep -qE '^\| Missing \(404\) \| [1-9]' "$RUNNER_TEMP/repo-status.md"; then
-            echo "::notice::Every tracked repository resolves."
+
+          if [ "$matches" = "true" ]; then
+            echo "::notice::Every tracked repository matches the known-missing allowlist."
             if [ -n "$number" ]; then
-              gh issue close "$number" --comment "Every tracked repository resolves again as of this run: https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+              gh issue close "$number" --comment "The repository audit matches site/src/lib/known-missing.json again as of this run: https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
             fi
+            exit 0
+          fi
+
+          if [ "$added" = "0" ]; then
+            echo "::warning::known-missing.json still names a repository that resolves again; regenerate it to clear the drift."
             exit 0
           fi
 
