@@ -340,10 +340,15 @@ for one pass; at 20 it is 7 nights.
 
 ### Task 13: Finish the docs and baselines
 
-- [ ] Update README's scope sentence and ROADMAP's snapshot to the final counts.
-- [ ] Regenerate the Linux visual baselines with the `Visual baselines`
-  workflow; do not regenerate them on macOS.
-- [ ] Run `pnpm run ci` and attach the result to the final PR.
+- [x] Update README's scope sentence and ROADMAP's snapshot to the final counts.
+  README carries no package count; the ROADMAP snapshot was refreshed to the
+  128-record edition in #188 and its counts to 17 blocked / 54 unmaintained in
+  #206.
+- [x] Regenerate the Linux visual baselines with the `Visual baselines`
+  workflow; do not regenerate them on macOS. Done in #188 and refreshed after
+  the fixture change in #206.
+- [x] Run `pnpm run ci` and attach the result to the final PR. CI green on
+  #198, #200 and #210.
 
 ## Phase 6 — keep the catalogue current
 
@@ -378,10 +383,11 @@ for one pass; at 20 it is 7 nights.
 - [x] Leave the 111 existing candidates on the phased rollout; do not
   bulk-promote them from the sync, which would bypass the pilot, batch and
   measurement gates.
-- [ ] Run the workflow once on `main` and confirm it opens no issue when the
+- [x] Run the workflow once on `main` and confirm it opens no issue when the
   catalog matches. Gate: `pnpm catalog:sync -- --html <saved page>` reports no
   change, `pnpm vitest run scripts/test/catalog-sync.test.ts` passes 22 tests,
-  and `pnpm catalog:check` stays green.
+  and `pnpm catalog:check` stays green. `Catalog sync` run 49440362301
+  succeeded on 2026-12-15 with no open catalog issue.
 
 ## Review focus
 
