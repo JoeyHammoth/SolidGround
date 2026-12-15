@@ -151,14 +151,14 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-14T19:19:13.384Z",
+  "checkedAt": "2026-12-15T23:09:32.610Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 663,
+  "downloadsWeekly": 1280,
   "links": {
     "npm": "https://www.npmjs.com/package/@piying/view-solid",
     "repository": "https://github.com/piying-org/piying-view",
