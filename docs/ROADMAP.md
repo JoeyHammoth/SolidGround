@@ -16,7 +16,7 @@ what is planned.
 | **M7 Sustain** | Quarterly rules review, dependency hygiene, succession | Second maintainer onboarded; runbook exercised | ⬜ owner: #10 |
 | **M8 Full ecosystem coverage** | Catalogue every project on the official Solid ecosystem page; track every npm package in scope; scale collect, API and smoke; keep the catalog current | 156/156 dispositions; 128 tracked packages; budgets measured and re-based; all 156 visible on the site; weekly sync proposes changes for review | 🚧 156 dispositions done, 128 packages tracked, budgets measured; site and sync shipped |
 
-## Status snapshot (2026-12-12)
+## Status snapshot (2026-12-15)
 
 - **Ecosystem coverage.** The official Solid ecosystem page lists 156 projects.
   [`registry/catalog.yml`](../registry/catalog.yml) records a disposition for
@@ -36,13 +36,15 @@ what is planned.
   `automation/catalog-sync` plus one issue. It never merges or promotes, and it
   does not need the disabled Actions PR setting; see
   [the automation research](research/2026-12-ecosystem-automation.md).
-- Published edition: 128 tracked packages — 53 `ready`, 4 `prerelease`, 18
-  `blocked`, 53 `unmaintained` — checked against Solid `2.0.5`.
-- Publish gate: 10 of 14 clean control days after the 2026-12-07 run, so four
-  remain. `publish` stays off until 14; the design's `--skip-audit` bootstrap
-  exists but CI never passes it. The recording lag that made the nightly API
-  check red is cleared: the fixture is current, and the check now runs in its
-  own `Live API` workflow rather than inside Verify.
+- Published edition: 128 tracked packages — 53 `ready`, 4 `prerelease`, 17
+  `blocked`, 54 `unmaintained` — checked against Solid `2.0.5`. `@suid/material`
+  crossed the 18-month window on 2026-12-14 and became `unmaintained`.
+- Publish gate: the 14-day gate is met — 17 clean control days in a row as of
+  the 2026-12-14 run. `publish` stays off until a maintainer dispatches Verify
+  with `publish: true`; the design's `--skip-audit` bootstrap exists but CI
+  never passes it. The recording lag that made the nightly API check red is
+  cleared: the check now runs in its own `Live API` workflow rather than inside
+  Verify.
 - Solid `2.0.5` landed on 2026-12-06 with an export surface identical to
   `2.0.4`, so the rules stay at `2026.11.1` and only the recorded versions
   moved. The edition, controls and blocked-package note were regenerated
@@ -63,10 +65,10 @@ what is planned.
   own `next` cell (advisory), and both the cell and `/health/` mark a result or
   channel older than 48 hours as stale, so a stopped Canary workflow no longer
   looks like a pass.
-- `/needs-help/` lists the published edition's four blocked packages by weekly
+- `/needs-help/` lists the published edition's blocked packages by weekly
   downloads with the reason, upstream work, attestation state and migration
-  link. The committed fixture snapshot now matches that count: `@astrojs/solid-js`
-  and `@kobalte/core` were refreshed to their published `ready` records.
+  link. The committed fixture snapshot matches the published edition after the
+  `@suid/material` record, index row and counts were refreshed.
   Attestation
   claims now require an allowlisted public evidence host, a namespaced handle
   and a real expiry date; CI probes the links, and a manual self-test runs the

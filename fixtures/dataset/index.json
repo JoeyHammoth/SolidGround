@@ -518,14 +518,14 @@
   },
   {
     "name": "@suid/material",
-    "status": "blocked",
+    "status": "unmaintained",
     "confidence": [],
     "verified": false,
     "solid2Version": null,
     "category": "ui-components",
     "family": "suid",
-    "downloadsWeekly": 3526,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "downloadsWeekly": 3780,
+    "checkedAt": "2026-12-14T19:19:13.384Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
