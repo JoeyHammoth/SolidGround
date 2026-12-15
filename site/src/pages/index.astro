@@ -157,43 +157,31 @@ const remaining = Math.max(0, AUDIT_DAYS - controls.streak);
           <th scope="col">Package</th>
           <th scope="col">Status</th>
           <th scope="col">Solid 2 version</th>
-          <th scope="col">Evidence</th>
-          <th scope="col">Probed</th>
           <th scope="col">Downloads</th>
-          <th scope="col">Last checked</th>
         </tr>
       </thead>
       <tbody>
         {records.map((record) => (
-          <tr data-name={record.name.toLowerCase()} data-status={record.status} data-category={record.category}>
+          <tr
+            data-name={record.name.toLowerCase()}
+            data-status={record.status}
+            data-category={record.category}
+            data-family={record.family ?? ""}
+            data-category-label={(CATEGORY_LABELS[record.category] ?? record.category).toLowerCase()}
+          >
             <td>
-              <a href={`${base}/packages/${record.name.replace(/\//g, "__")}/`}>{record.name}</a>
-              {record.family && <span class="pill" style="margin-left:6px">{record.family}</span>}
-              <div class="small muted">{CATEGORY_LABELS[record.category] ?? record.category}</div>
+              <a href={`${base}/packages/${record.name.replace(/\//g, "__")}/`} title={`${CATEGORY_LABELS[record.category] ?? record.category} · checked ${relativeAge(record.checkedAt)}`}>{record.name}</a>
             </td>
             <td><span class={`status status-${record.status}`}>{record.status}</span></td>
-            <td>{record.solid2Version ? <code>{record.solid2Version}</code> : <span class="muted">—</span>}</td>
-            <td><span class="evidence">{["D", "S", "B", "T", "A", "U"].map((level) => (
-              <span class={record.confidence.includes(level as never) ? "on" : ""}>{level}</span>
-            ))}</span></td>
-            <td>
-              {record.smokeTarget ? (
-                <code title={record.smokeAt ? `Probed at ${record.smokeAt}` : "Probed by the sandbox"}>{record.smokeTarget}</code>
-              ) : record.smokeTarget === null && record.smokeAt ? (
-                <span class="muted" title={`Root import passed at ${record.smokeAt}`}>root</span>
-              ) : (
-                <span class="muted" title="No sandbox pass has been published yet">—</span>
-              )}
-            </td>
+            <td>{record.solid2Version ?? "—"}</td>
             <td>{formatDownloads(record.downloadsWeekly)}</td>
-            <td title={record.checkedAt}>{relativeAge(record.checkedAt)}</td>
           </tr>
         ))}
       </tbody>
     </table>
   </div>
   <p class="small muted">
-    Probed is the subpath the sandbox actually imported, with the pass date in its tooltip; root means the package root passed; — means no pass is published yet.
+    Evidence levels, the probed subpath and last-checked dates are on each package page.
     Downloads are context, never a quality ranking. Data generated {relativeAge(meta.generatedAt)} · rules {meta.versions.rules} · tested against Solid {meta.solid.stable2}{meta.solid.next ? ` and ${meta.solid.next}` : ""}.
   </p>
 
@@ -210,7 +198,12 @@ const remaining = Math.max(0, AUDIT_DAYS - controls.streak);
       const term = (search?.value ?? "").trim().toLowerCase();
       const shown: HTMLTableRowElement[] = [];
       for (const row of rows) {
-        const matchesText = !term || (row.dataset.name ?? "").includes(term) || (row.textContent ?? "").toLowerCase().includes(term);
+        const matchesText =
+          !term ||
+          (row.dataset.name ?? "").includes(term) ||
+          (row.dataset.family ?? "").includes(term) ||
+          (row.dataset.category ?? "").includes(term) ||
+          (row.dataset.categoryLabel ?? "").includes(term);
         const matchesStatus = !status?.value || row.dataset.status === status.value;
         const matchesCategory = !category?.value || row.dataset.category === category.value;
         const show = matchesText && matchesStatus && matchesCategory;
