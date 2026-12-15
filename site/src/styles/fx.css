@@ -198,15 +198,6 @@ main h2::after {
 
 /* ---------- Tables ---------- */
 
-/* The landing page's 128-row package table is below the fold. Skipping its
-   style, layout and paint until it nears the viewport keeps the first load
-   cheap while every row stays in the HTML for no-JS readers. Kept global so
-   Astro does not stamp a scope attribute on all ~4,000 table nodes (that
-   inflation was what made the first attempt heavier on the slow runner). */
-.packages-wrap {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 9000px;
-}
 
 .table-wrap {
   transition:

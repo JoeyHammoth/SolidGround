@@ -53,11 +53,11 @@ test("decorative motion is off and content is visible", async ({ page }) => {
 
 test("the filters still apply with reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/packages/");
   await page.locator("#status").selectOption("blocked");
   await page.waitForFunction(() => {
-    const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>("#packages tbody tr"));
-    return rows.every((row) => row.hidden === (row.dataset.status !== "blocked"));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-package]"));
+    return cards.length > 0 && cards.every((card) => card.hidden === (card.dataset.status !== "blocked"));
   });
   await expect(page.locator("#count")).toContainText("of");
 });

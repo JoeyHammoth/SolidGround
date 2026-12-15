@@ -399,14 +399,13 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
-- The landing page's package table is lighter: four columns instead of seven,
-  no nested evidence/probed spans (those details stay on each package page),
-  and its container is `content-visibility: auto` in the global stylesheet so
-  offscreen layout and paint are skipped while all 128 rows and the filters
-  remain server-rendered for no-JS readers. The landing HTML falls from 105 KB
-  / 2,894 elements to 69 KB / 1,220 elements; local Lighthouse mobile runs
-  measure TBT 160 ms → 10–20 ms and style & layout 493 ms → ~215 ms (issue
-  #170).
+- The full 128-package directory moved from the landing page to the
+  `/packages/` page, which now carries the search, status and category filters
+  over its category cards; the landing page keeps the overview, stats,
+  blockers and a link to the directory. The landing document falls from
+  105 KB / 2,894 DOM elements to 24 KB / 289 elements and `/packages/` stays at
+  751 elements, so the live Lighthouse landing run clears its 0.90 floor
+  instead of flipping around 0.81–0.88 (issue #170).
 - `fixtures/live/controls.json` is refreshed from the `data` branch control log
   (18 days, 17 clean in a row, last run 2026-12-14T20:42:17.797Z), so the
   recorded deployed-API answer matches what `/api/v1/controls.json` serves and
