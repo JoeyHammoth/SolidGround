@@ -67,6 +67,11 @@ Every report is also compared with the generated allowlist the site reads,
   run matches, goes green and closes the issue. Until then the site stops
   linking a repository the report calls missing (`repositoryLink`), which
   changes package pages and `/needs-help/`.
+- **Issue lifecycle.** The workflow opens or updates the issue only when a
+  newly missing repository makes `--check-known` fail, and closes it on the
+  first run that matches the allowlist again, even while allowlisted missing
+  repositories remain in the report. A stale entry that resolves again fails
+  the check without opening a missing-repository issue.
 - **Monitors.** `pnpm audit:repos --data data --json` prints the same audit as
   a document — counts, one entry per repository with its packages, and
   `archivedReady` — and, with `--known`, the drift. Exit codes are unchanged:
