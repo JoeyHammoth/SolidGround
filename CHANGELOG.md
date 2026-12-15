@@ -399,6 +399,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- `fixtures/live/controls.json` is refreshed from the `data` branch control log
+  (18 days, 17 clean in a row, last run 2026-12-14T20:42:17.797Z), so the
+  recorded deployed-API answer matches what `/api/v1/controls.json` serves and
+  `pnpm check:live --strict` passes again.
 - The fixture dataset and the blocked-package audit follow the published
   edition's move of `@suid/material` to `unmaintained` (its last stable
   release crossed the 18-month window on 2026-12-14): the record, its index
