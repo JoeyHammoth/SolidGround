@@ -404,6 +404,10 @@ All notable changes to this project are documented here. The format follows
   opens or updates the issue only for a newly missing repository, leaves it
   untouched when a stored entry resolves again, and closes it once the
   allowlist matches (issue #195).
+- The December maintainer outreach drafts and tracking table are refreshed to
+  the 2026-12-14 edition: `@suid/material` is dropped now that it is
+  `unmaintained`, and the remaining three drafts carry the current stable
+  versions (`@tanstack/solid-virtual` 3.14.0, `@solidjs/start` 2.2.5).
 - The ecosystem catalog accepts an optional `link` override for rows whose
   page URL has rotted, while `url` remains the sync key. Eight dead outbound
   links on `/ecosystem/` now point at working destinations: current TanStack

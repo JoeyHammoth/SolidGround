@@ -1,21 +1,24 @@
-# Maintainer outreach drafts: the four blocked packages (December 2026)
+# Maintainer outreach drafts: the three blocked packages (December 2026)
 
 **Not sent.** These are drafts for a human maintainer to review, adapt and send
 from a personal account. Solid Ground's methodology forbids opening issues on
 other repositories automatically and forbids unsolicited bulk outreach; nothing
 here should be posted by a workflow.
 
-Snapshot: the published edition of 2026-12-05, checked against Solid `2.0.4`.
+Snapshot: the published edition of 2026-12-14, checked against Solid `2.0.5`.
 Weekly downloads are context, not a ranking. Record each send, reply and
 correction in [`TRACKING.md`](TRACKING.md); do not edit a draft in place after
 it has been sent.
 
+The earlier `@suid/material` draft was dropped: the 2026-12-14 edition moved
+that package to `unmaintained` after 18 months without a release, so it is no
+longer a blocked package to ask about.
+
 | Package | Weekly downloads | Newest stable | Declares | Repository |
 |---|---:|---|---|---|
-| `@tanstack/solid-virtual` | ≈4.3M | 3.13.59 | `solid-js: ^1.3.0` | [TanStack/virtual](https://github.com/TanStack/virtual) |
+| `@tanstack/solid-virtual` | ≈4.3M | 3.14.0 | `solid-js: ^1.3.0` | [TanStack/virtual](https://github.com/TanStack/virtual) |
 | `vite-plugin-solid` | ≈2.26M | 2.11.17 | `solid-js: ^1.7.2` | [solidjs/solid-vite-plugin](https://github.com/solidjs/solid-vite-plugin) |
-| `@solidjs/start` | ≈323k | 2.2.4 | `solid-js: ^1.9.15` | [solidjs/solid-start](https://github.com/solidjs/solid-start) |
-| `@suid/material` | ≈3.3k | 0.19.0 | `solid-js: ^1.9.7` | [swordev/suid](https://github.com/swordev/suid) |
+| `@solidjs/start` | ≈323k | 2.2.5 | `solid-js: ^1.9.15` | [solidjs/solid-start](https://github.com/solidjs/solid-start) |
 
 ## Guardrails
 
@@ -65,7 +68,7 @@ uses for feature requests. **Subject:** Solid 2 compatibility for
 > SolidJS team.
 >
 > We currently list `@tanstack/solid-virtual` as **blocked** because the newest
-> stable release (3.13.59) declares `solid-js: ^1.3.0`, so it does not admit
+> stable release (3.14.0) declares `solid-js: ^1.3.0`, so it does not admit
 > Solid 2:
 > <https://joeyhammoth.github.io/SolidGround/packages/@tanstack__solid-virtual/>
 >
@@ -118,7 +121,7 @@ link for @solidjs/start?
 > Solid Ground (<https://joeyhammoth.github.io/SolidGround/>) is a community
 > SolidJS 2 readiness tracker, not affiliated with the SolidJS team.
 >
-> We list `@solidjs/start` as **blocked** because 2.2.4 declares
+> We list `@solidjs/start` as **blocked** because 2.2.5 declares
 > `solid-js: ^1.9.15`. I assume the Solid 2 line is planned in this repository;
 > if there is a public issue, branch or milestone, a link would let us point
 > readers at it instead of saying no work is visible:
@@ -132,29 +135,3 @@ link for @solidjs/start?
 >
 > Thanks for the work on the Solid 2 line.
 
-## 4. `@suid/material`
-
-**Where:** swordev/suid issue tracker or Discussions. **Subject:** Solid 2
-support in @suid/material
-
-> Hi <maintainer>,
->
-> I maintain Solid Ground (<https://joeyhammoth.github.io/SolidGround/>), a
-> community tracker of SolidJS 2 readiness; it is not affiliated with the
-> SolidJS team.
->
-> We list `@suid/material` as **blocked** because 0.19.0 declares
-> `solid-js: ^1.9.7`. If Solid 2 support is already planned or in progress, a
-> link to the issue or branch will let us correct the entry:
-> <https://joeyhammoth.github.io/SolidGround/packages/@suid__material/>
->
-> The migration guide is at
-> <https://docs.solidjs.com/migration/from-solid-1>, and this reusable workflow
-> can run your suite against `solid-js@latest` and `next` without changing your
-> published range:
-> <https://github.com/JoeyHammoth/SolidGround/blob/main/docs/runbooks/maintainers.md>
->
-> If the status is wrong, the correction form is here:
-> <https://github.com/JoeyHammoth/SolidGround/issues/new?template=correct-status.yml>
->
-> No reply is needed if this is not useful.
