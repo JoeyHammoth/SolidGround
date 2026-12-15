@@ -169,11 +169,11 @@
   },
   "attestations": [],
   "smoke": {
-    "import": null,
-    "build": null,
-    "types": null
+    "import": false,
+    "build": false,
+    "types": false
   },
-  "smokeAt": null,
+  "smokeAt": "2026-12-15T11:25:14.099Z",
   "shipsTypes": true,
   "checkedAt": "2026-12-14T19:19:13.384Z",
   "tested": {
@@ -199,5 +199,6 @@
   ],
   "recommendedVersion": "6.0.0-rc.6",
   "solid2Version": "6.0.0-rc.6",
-  "solid2Tag": "rc"
+  "solid2Tag": "rc",
+  "smokeTarget": "@tanstack/solid-query/@tanstack/custom-condition"
 }

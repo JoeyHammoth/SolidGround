@@ -133,11 +133,11 @@
   },
   "attestations": [],
   "smoke": {
-    "import": null,
-    "build": null,
-    "types": null
+    "import": false,
+    "build": false,
+    "types": false
   },
-  "smokeAt": null,
+  "smokeAt": "2026-12-15T11:25:20.539Z",
   "shipsTypes": true,
   "checkedAt": "2026-12-14T19:19:13.384Z",
   "tested": {
@@ -163,5 +163,6 @@
   ],
   "recommendedVersion": "0.8.10",
   "solid2Version": "0.8.10",
-  "solid2Tag": "latest"
+  "solid2Tag": "latest",
+  "smokeTarget": "@solidjs/testing-library/import"
 }

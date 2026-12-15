@@ -181,11 +181,11 @@
   },
   "attestations": [],
   "smoke": {
-    "import": null,
-    "build": null,
-    "types": null
+    "import": false,
+    "build": false,
+    "types": false
   },
-  "smokeAt": null,
+  "smokeAt": "2026-12-15T11:24:05.816Z",
   "shipsTypes": true,
   "checkedAt": "2026-12-14T19:19:13.384Z",
   "tested": {
@@ -212,5 +212,6 @@
   ],
   "recommendedVersion": "3.0.0",
   "solid2Version": "3.0.0",
-  "solid2Tag": "latest"
+  "solid2Tag": "latest",
+  "smokeTarget": "@solid-primitives/event-listener/import"
 }
