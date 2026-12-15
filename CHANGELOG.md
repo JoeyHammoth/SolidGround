@@ -399,6 +399,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- The ecosystem catalog accepts an optional `link` override for rows whose
+  page URL has rotted, while `url` remains the sync key. Eight dead outbound
+  links on `/ecosystem/` now point at working destinations: current TanStack
+  docs for the three Solid adapters, the moved `@solidjs/element` path, and
+  npm package pages for repositories that were deleted (issue #185).
 - The full 128-package directory moved from the landing page to the
   `/packages/` page, which now carries the search, status and category filters
   over its category cards; the landing page keeps the overview, stats,

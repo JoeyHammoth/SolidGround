@@ -148,6 +148,19 @@ describe("catalog merge", () => {
     expect(merged.entries.map((entry) => entry.title)).toEqual(["solid-dnd", "terracotta"]);
   });
 
+  it("preserves a human link override when the page url still matches", () => {
+    const withLink: CoverageCatalog = {
+      ...catalog,
+      entries: [{ ...catalog.entries[0]!, link: "https://www.npmjs.com/package/solid-dnd" }],
+    };
+    const merged = mergeCatalog(withLink, [project], {
+      version: "2026.12.2",
+      retrievedAt: "2026-12-18",
+    });
+    expect(merged.entries[0]?.url).toBe(project.url);
+    expect(merged.entries[0]?.link).toBe("https://www.npmjs.com/package/solid-dnd");
+  });
+
   it("drops entries that are no longer on the page", () => {
     const merged = mergeCatalog(catalog, [], { version: "2026.12.2", retrievedAt: "2026-12-18" });
     expect(merged.entries).toEqual([]);

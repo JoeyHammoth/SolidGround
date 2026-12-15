@@ -19,6 +19,11 @@ export type CatalogDisposition = (typeof DISPOSITIONS)[number];
 export interface CatalogEntry {
   title: string;
   url: string;
+  /**
+   * Optional working destination when the page's own `url` has rotted.
+   * `url` stays the sync key; the site links to `link` instead when present.
+   */
+  link?: string;
   pageCategories: string[];
   npm: string[];
   disposition: CatalogDisposition;
@@ -120,6 +125,13 @@ export function catalogProblems(value: unknown, registry: RegistryPackage[]): st
     if (!url.startsWith("https://")) fail(`${label}: url must be an https URL`);
     else if (urls.has(url)) fail(`${label}: duplicate url ${url}`);
     else urls.add(url);
+
+    if (raw["link"] !== undefined) {
+      const link = raw["link"];
+      if (typeof link !== "string" || !link.startsWith("https://")) {
+        fail(`${label}: link must be an https URL`);
+      }
+    }
 
     if (!isStringArray(raw["pageCategories"]) || raw["pageCategories"].length === 0) {
       fail(`${label}: pageCategories must be a non-empty string array`);

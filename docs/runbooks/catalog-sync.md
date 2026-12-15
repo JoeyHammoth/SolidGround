@@ -51,6 +51,8 @@ Useful flags:
 - Generated categories and families are a starting point; correct them if the
   heuristic is wrong.
 - `out-of-scope` and `catalog-only` rows have a reason a reader can understand.
+- A row with `link` sends readers to a working destination while `url` stays
+the page's sync key; drop `link` if the page fixes the URL.
 - A removed row is genuinely gone from the page, not a parse regression.
 - Generated registry files do not overwrite an existing package or file.
 - No new row maps to an npm package that is already catalogued under another
