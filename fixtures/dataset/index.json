@@ -20,16 +20,17 @@
     "status": "ready",
     "confidence": [
       "D",
-      "S"
+      "S",
+      "B"
     ],
-    "verified": false,
+    "verified": true,
     "solid2Version": "8.0.1",
     "category": "meta-frameworks",
     "family": null,
-    "downloadsWeekly": 398362,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "downloadsWeekly": 398617,
+    "checkedAt": "2026-12-14T19:19:13.384Z",
     "smokeTarget": null,
-    "smokeAt": null,
+    "smokeAt": "2026-12-15T11:25:35.301Z",
     "isArchived": false
   },
   {
@@ -204,16 +205,18 @@
     "status": "ready",
     "confidence": [
       "D",
-      "S"
+      "S",
+      "B",
+      "T"
     ],
-    "verified": false,
-    "solid2Version": "2.1.0",
+    "verified": true,
+    "solid2Version": "2.1.1",
     "category": "ui-components",
     "family": null,
-    "downloadsWeekly": 7982711,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
-    "smokeTarget": null,
-    "smokeAt": null,
+    "downloadsWeekly": 7939744,
+    "checkedAt": "2026-12-14T19:19:13.384Z",
+    "smokeTarget": "@kobalte/core/accordion",
+    "smokeAt": "2026-12-15T11:24:07.930Z",
     "isArchived": false
   },
   {
@@ -361,16 +364,18 @@
     "status": "ready",
     "confidence": [
       "D",
-      "S"
+      "S",
+      "B",
+      "T"
     ],
-    "verified": false,
+    "verified": true,
     "solid2Version": "5.0.2",
     "category": "primitives",
     "family": "solid-primitives",
-    "downloadsWeekly": 7389491,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "downloadsWeekly": 7347808,
+    "checkedAt": "2026-12-14T19:19:13.384Z",
     "smokeTarget": null,
-    "smokeAt": null,
+    "smokeAt": "2026-12-15T11:24:35.994Z",
     "isArchived": false
   },
   {
@@ -378,16 +383,18 @@
     "status": "ready",
     "confidence": [
       "D",
-      "S"
+      "S",
+      "B",
+      "T"
     ],
-    "verified": false,
+    "verified": true,
     "solid2Version": "7.1.0",
     "category": "primitives",
     "family": "solid-primitives",
-    "downloadsWeekly": 10722182,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "downloadsWeekly": 10668835,
+    "checkedAt": "2026-12-14T19:19:13.384Z",
     "smokeTarget": null,
-    "smokeAt": null,
+    "smokeAt": "2026-12-15T11:24:10.328Z",
     "isArchived": false
   },
   {
@@ -395,16 +402,18 @@
     "status": "ready",
     "confidence": [
       "D",
-      "S"
+      "S",
+      "B",
+      "T"
     ],
-    "verified": false,
+    "verified": true,
     "solid2Version": "2.0.0",
     "category": "other",
     "family": null,
-    "downloadsWeekly": 840477,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "downloadsWeekly": 838426,
+    "checkedAt": "2026-12-14T19:19:13.384Z",
     "smokeTarget": null,
-    "smokeAt": null,
+    "smokeAt": "2026-12-15T11:24:39.806Z",
     "isArchived": false
   },
   {
@@ -412,16 +421,18 @@
     "status": "ready",
     "confidence": [
       "D",
-      "S"
+      "S",
+      "B",
+      "T"
     ],
-    "verified": false,
+    "verified": true,
     "solid2Version": "2.0.1",
     "category": "routing",
     "family": null,
-    "downloadsWeekly": 1133162,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "downloadsWeekly": 1135773,
+    "checkedAt": "2026-12-14T19:19:13.384Z",
     "smokeTarget": null,
-    "smokeAt": null,
+    "smokeAt": "2026-12-15T11:24:34.023Z",
     "isArchived": false
   },
   {
@@ -443,16 +454,18 @@
     "status": "ready",
     "confidence": [
       "D",
-      "S"
+      "S",
+      "B",
+      "T"
     ],
-    "verified": false,
+    "verified": true,
     "solid2Version": "1.0.1",
     "category": "devtools",
     "family": null,
-    "downloadsWeekly": 4964,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "downloadsWeekly": 4762,
+    "checkedAt": "2026-12-14T19:19:13.384Z",
     "smokeTarget": null,
-    "smokeAt": null,
+    "smokeAt": "2026-12-15T11:27:09.718Z",
     "isArchived": false
   },
   {
@@ -476,16 +489,18 @@
     "status": "ready",
     "confidence": [
       "D",
-      "S"
+      "S",
+      "B",
+      "T"
     ],
-    "verified": false,
+    "verified": true,
     "solid2Version": "3.0.1",
     "category": "build-tools",
     "family": null,
-    "downloadsWeekly": 580408,
-    "checkedAt": "2026-12-13T10:26:27.052Z",
+    "downloadsWeekly": 610566,
+    "checkedAt": "2026-12-14T19:19:13.384Z",
     "smokeTarget": null,
-    "smokeAt": null,
+    "smokeAt": "2026-12-15T11:25:08.574Z",
     "isArchived": false
   },
   {
