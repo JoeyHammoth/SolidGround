@@ -399,6 +399,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- The fixture edition is refreshed after the first folded Verify smoke batch:
+  eight `ready` records and their index rows move to `verified`, `meta.json`
+  records the verify run, and `fixtures/live/controls.json` is rebuilt from the
+  data branch's 19-day control log (18 clean in a row). The ROADMAP publish-gate
+  status now records the folded batch.
 - The weekly repository audit now compares its report with
   `site/src/lib/known-missing.json` before touching the tracking issue: it
   opens or updates the issue only for a newly missing repository, leaves it
