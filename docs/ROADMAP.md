@@ -115,7 +115,7 @@ what is planned.
   packages before adding the rest. When the workflow is enabled, review its
   first proposal with [the catalog-sync runbook](runbooks/catalog-sync.md).
 - M6: the first three maintainer attestations or corrections, and outreach to
-  the maintainers of the four blocked packages using the drafts in
+  the maintainers named in the drafts in
   [`docs/outreach/2026-12-blocked-packages.md`](outreach/2026-12-blocked-packages.md);
   record each send and reply in
   [`docs/outreach/TRACKING.md`](outreach/TRACKING.md).
