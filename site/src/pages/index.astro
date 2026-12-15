@@ -150,7 +150,7 @@ const remaining = Math.max(0, AUDIT_DAYS - controls.streak);
     <span class="pill" id="count">{records.length} packages</span>
   </div>
 
-  <div class="table-wrap">
+  <div class="table-wrap packages-wrap">
     <table id="packages">
       <thead>
         <tr>
@@ -292,3 +292,16 @@ const remaining = Math.max(0, AUDIT_DAYS - controls.streak);
     }
   </script>
 </Base>
+
+<style>
+  /* The 128-row table is below the fold at every viewport. `content-visibility:
+     auto` lets the browser skip its style, layout and paint until it nears the
+     viewport, so the first paint no longer pays for ~2,000 offscreen cells; the
+     rows stay in the HTML for no-JS readers. The intrinsic size reserves the
+     table's height before it is rendered, and `auto` remembers the real size
+     after the first reveal. */
+  .packages-wrap {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 9000px;
+  }
+</style>
