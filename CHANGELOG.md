@@ -399,6 +399,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- The site header keeps the brand, gate badge, navigation and theme toggle on
+  one centered row at desktop widths: tightened spacing keeps the navigation
+  from wrapping away from the brand, and below 1120 px the navigation wraps
+  onto its own full-width row aligned with the brand instead of hanging right.
 - The outbound link check job gets a 30-minute budget instead of 15: the
   one-request-per-second loop with npm's bot-protection fallback takes about
   13–15 minutes for roughly 200 links, so a slow host could hit the old limit
