@@ -3,10 +3,8 @@ import Base from "../layouts/Base.astro";
 import Constellation from "../components/Constellation.astro";
 import { AUDIT_DAYS } from "@solid-ground/smoke/status";
 import {
-  CATEGORY_LABELS,
   controls,
   formatDownloads,
-  index,
   meta,
   records,
   relativeAge,
@@ -132,104 +130,14 @@ const remaining = Math.max(0, AUDIT_DAYS - controls.streak);
   <p class="small"><a href={`${base}/needs-help/`}>See every package that needs help, with reasons and migration links →</a></p>
 
   <h2>All tracked packages</h2>
-  <div class="filters">
-    <label class="small muted" for="search">Search</label>
-    <input id="search" type="search" placeholder="name, family or category" autocomplete="off" />
-    <label class="small muted" for="status">Status</label>
-    <select id="status">
-      <option value="">All</option>
-      {Object.keys(statusCounts).filter((key) => key !== "total").map((status) => <option value={status}>{status}</option>)}
-    </select>
-    <label class="small muted" for="category">Category</label>
-    <select id="category">
-      <option value="">All</option>
-      {[...new Set(records.map((record) => record.category))].sort().map((category) => (
-        <option value={category}>{CATEGORY_LABELS[category] ?? category}</option>
-      ))}
-    </select>
-    <span class="pill" id="count">{records.length} packages</span>
-  </div>
-
-  <div class="table-wrap packages-wrap">
-    <table id="packages">
-      <thead>
-        <tr>
-          <th scope="col">Package</th>
-          <th scope="col">Status</th>
-          <th scope="col">Solid 2 version</th>
-          <th scope="col">Downloads</th>
-        </tr>
-      </thead>
-      <tbody>
-        {records.map((record) => (
-          <tr
-            data-name={record.name.toLowerCase()}
-            data-status={record.status}
-            data-category={record.category}
-            data-family={record.family ?? ""}
-            data-category-label={(CATEGORY_LABELS[record.category] ?? record.category).toLowerCase()}
-          >
-            <td>
-              <a href={`${base}/packages/${record.name.replace(/\//g, "__")}/`} title={`${CATEGORY_LABELS[record.category] ?? record.category} · checked ${relativeAge(record.checkedAt)}`}>{record.name}</a>
-            </td>
-            <td><span class={`status status-${record.status}`}>{record.status}</span></td>
-            <td>{record.solid2Version ?? "—"}</td>
-            <td>{formatDownloads(record.downloadsWeekly)}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
+  <p class="lede">The full directory, grouped by category with search and filters, is on the packages page.</p>
+  <p><a class="btn" href={`${base}/packages/`}>Browse all {records.length} packages</a></p>
   <p class="small muted">
-    Evidence levels, the probed subpath and last-checked dates are on each package page.
     Downloads are context, never a quality ranking. Data generated {relativeAge(meta.generatedAt)} · rules {meta.versions.rules} · tested against Solid {meta.solid.stable2}{meta.solid.next ? ` and ${meta.solid.next}` : ""}.
   </p>
 
   <script>
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const search = document.querySelector<HTMLInputElement>("#search");
-    const status = document.querySelector<HTMLSelectElement>("#status");
-    const category = document.querySelector<HTMLSelectElement>("#category");
-    const count = document.querySelector<HTMLElement>("#count");
-    const tbody = document.querySelector<HTMLElement>("#packages tbody");
-    const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>("#packages tbody tr"));
-
-    function apply() {
-      const term = (search?.value ?? "").trim().toLowerCase();
-      const shown: HTMLTableRowElement[] = [];
-      for (const row of rows) {
-        const matchesText =
-          !term ||
-          (row.dataset.name ?? "").includes(term) ||
-          (row.dataset.family ?? "").includes(term) ||
-          (row.dataset.category ?? "").includes(term) ||
-          (row.dataset.categoryLabel ?? "").includes(term);
-        const matchesStatus = !status?.value || row.dataset.status === status.value;
-        const matchesCategory = !category?.value || row.dataset.category === category.value;
-        const show = matchesText && matchesStatus && matchesCategory;
-        row.hidden = !show;
-        if (show) shown.push(row);
-      }
-      if (count) count.textContent = `${shown.length} of ${rows.length} packages`;
-      // Filtering already moves the table; a short CSS fade explains the new set
-      // without delaying the reader. One class toggle restarts the keyframe and
-      // the stagger is a custom property, so no row reads layout. Capped so a
-      // broad search stays cheap.
-      if (tbody && !reduceMotion.matches) {
-        tbody.classList.remove("fx-filtered");
-        shown.slice(0, 30).forEach((row, index) => row.style.setProperty("--i", String(index)));
-        void tbody.offsetWidth;
-        tbody.classList.add("fx-filtered");
-      }
-    }
-    search?.addEventListener("input", apply);
-    status?.addEventListener("change", apply);
-    category?.addEventListener("change", apply);
-
-    // Stats are deliberately not counted up: a throttled frame can freeze an
-    // animation at 0, and a readiness tracker must never render a false number.
-    // The motion belongs to the table's state changes instead.
-
     // The constellation leans toward the pointer. Damped here rather than via
     // the library: one rAF loop, numbers written to CSS variables, so the SVG
     // itself is never re-rendered.

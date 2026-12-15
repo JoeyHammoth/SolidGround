@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { CATEGORY_LABELS, records, formatDownloads } from "../../lib/data";
+import { CATEGORY_LABELS, formatDownloads, meta, records } from "../../lib/data";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const groups = new Map<string, typeof records>();
 for (const record of records) {
@@ -8,17 +8,43 @@ for (const record of records) {
   list.push(record);
   groups.set(record.category, list);
 }
+const statusCounts = meta.counts;
 ---
 
 <Base title="Packages">
   <h1>Tracked packages</h1>
   <p class="lede">Grouped by category. Each package links to its evidence, version lines and upstream work.</p>
+  <div class="filters">
+    <label class="small muted" for="search">Search</label>
+    <input id="search" type="search" placeholder="name, family or category" autocomplete="off" />
+    <label class="small muted" for="status">Status</label>
+    <select id="status">
+      <option value="">All</option>
+      {Object.keys(statusCounts).filter((key) => key !== "total").map((status) => <option value={status}>{status}</option>)}
+    </select>
+    <label class="small muted" for="category">Category</label>
+    <select id="category">
+      <option value="">All</option>
+      {[...new Set(records.map((record) => record.category))].sort().map((category) => (
+        <option value={category}>{CATEGORY_LABELS[category] ?? category}</option>
+      ))}
+    </select>
+    <span class="pill" id="count" aria-live="polite">{records.length} packages</span>
+  </div>
   {[...groups.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([category, list]) => (
-    <section>
+    <section data-category-section>
       <h2>{CATEGORY_LABELS[category] ?? category}</h2>
       <div class="grid cols-3">
         {list.map((record) => (
-          <div class="card">
+          <div
+            class="card"
+            data-package
+            data-name={record.name.toLowerCase()}
+            data-status={record.status}
+            data-category={record.category}
+            data-family={record.family ?? ""}
+            data-category-label={(CATEGORY_LABELS[record.category] ?? record.category).toLowerCase()}
+          >
             <span class={`status status-${record.status}`}>{record.status}</span>
             {record.upstream.isArchived && (
               <span class="pill" style="margin-left:6px">archived</span>
@@ -30,4 +56,37 @@ for (const record of records) {
       </div>
     </section>
   ))}
+  <script>
+    const search = document.querySelector<HTMLInputElement>("#search");
+    const status = document.querySelector<HTMLSelectElement>("#status");
+    const category = document.querySelector<HTMLSelectElement>("#category");
+    const count = document.querySelector<HTMLElement>("#count");
+    const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-package]"));
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-category-section]"));
+
+    function apply() {
+      const term = (search?.value ?? "").trim().toLowerCase();
+      let shown = 0;
+      for (const card of cards) {
+        const matchesText =
+          !term ||
+          (card.dataset.name ?? "").includes(term) ||
+          (card.dataset.family ?? "").includes(term) ||
+          (card.dataset.category ?? "").includes(term) ||
+          (card.dataset.categoryLabel ?? "").includes(term);
+        const matchesStatus = !status?.value || card.dataset.status === status.value;
+        const matchesCategory = !category?.value || card.dataset.category === category.value;
+        const show = matchesText && matchesStatus && matchesCategory;
+        card.hidden = !show;
+        if (show) shown += 1;
+      }
+      for (const section of sections) {
+        section.hidden = !section.querySelector("[data-package]:not([hidden])");
+      }
+      if (count) count.textContent = `${shown} of ${cards.length} packages`;
+    }
+    search?.addEventListener("input", apply);
+    status?.addEventListener("change", apply);
+    category?.addEventListener("change", apply);
+  </script>
 </Base>

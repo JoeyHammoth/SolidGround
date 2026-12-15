@@ -9,7 +9,7 @@ import { expect, test } from "@playwright/test";
 test.use({ javaScriptEnabled: false });
 
 test.describe("without JavaScript", () => {
-  test("the landing page keeps its headline, stats and package table", async ({ page }) => {
+  test("the landing page keeps its headline, stats and directory link", async ({ page }) => {
     await page.goto("/");
 
     const heading = page.getByRole("heading", { level: 1 });
@@ -24,9 +24,16 @@ test.describe("without JavaScript", () => {
       await expect(stats.nth(index)).toHaveText(/^\d+$/);
     }
 
-    const rows = page.locator("#packages tbody tr");
-    expect(await rows.count()).toBeGreaterThan(10);
-    await expect(page.locator("#packages tbody tr").first()).toBeVisible();
+    await expect(page.locator('a[href$="/packages/"]').first()).toBeVisible();
+  });
+
+  test("the packages page keeps the full directory and its filters", async ({ page }) => {
+    await page.goto("/packages/");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tracked packages");
+
+    const cards = page.locator("[data-package]");
+    expect(await cards.count()).toBeGreaterThan(100);
+    await expect(cards.first()).toBeVisible();
 
     // The controls are present but inert; that is the documented degradation.
     await expect(page.locator("#search")).toBeVisible();
