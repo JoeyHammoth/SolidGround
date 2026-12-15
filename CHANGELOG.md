@@ -399,6 +399,12 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- The fixture dataset and the blocked-package audit follow the published
+  edition's move of `@suid/material` to `unmaintained` (its last stable
+  release crossed the 18-month window on 2026-12-14): the record, its index
+  row, `meta.json` and `solid.json` are refreshed to 17 blocked / 54
+  unmaintained, and `pnpm fixtures:drift --check` and `pnpm audit:blocked
+  --check` pass against the `data` branch again.
 - The release runbook and ADR 0007 catch up with the registry: the first
   publish went out through `npm stage publish` because the token is stage-only,
   approval needs maintainer 2FA, and a local staged release carries no

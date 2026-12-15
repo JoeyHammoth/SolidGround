@@ -139,25 +139,24 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-13T10:26:27.052Z",
+  "checkedAt": "2026-12-14T19:19:13.384Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 3526,
+  "downloadsWeekly": 3780,
   "links": {
     "npm": "https://www.npmjs.com/package/@suid/material",
     "repository": "https://github.com/swordev/suid",
     "migration": "https://docs.solidjs.com/migration/from-solid-1"
   },
-  "status": "blocked",
+  "status": "unmaintained",
   "confidence": [],
   "verified": false,
   "reasons": [
-    "The newest stable release 0.19.0 declares `^1.9.7` and does not admit Solid 2.",
-    "Published code in 0.19.0 imports APIs that Solid 2 removed (see static findings)."
+    "No release has been published for 18 months."
   ],
   "recommendedVersion": null,
   "solid2Version": null,
