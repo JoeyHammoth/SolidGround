@@ -52,10 +52,11 @@ what is planned.
   against it; the 2026-12-06 scheduled run failed only because that note was
   still stamped `2.0.4`, not because a control misbehaved, and the 2026-12-07
   run is green end to end.
-- Owner-only blockers: the automatic fixture refresh still cannot open its pull
-  request until the Actions PR permission is on or `FIXTURE_REFRESH_TOKEN` is
-  set; the state-based #105 closed when the fixture became current and reopens
-  if a future refresh is blocked. The second maintainer search is open (#10).
+- Fixture refresh permission: the repository's Actions setting now allows
+  workflows to create pull requests, so the automatic fixture refresh can open
+  its `automation/api-fixture` pull request instead of filing the `ci:` blocker;
+  a blocked refresh still owns that issue and appears on `/health/`. The second
+  maintainer search is open (#10).
 - The canary channel is published at `/api/v1/canary.json`: the latest smoke
   cell per package against `solid-js@next`, rebuilt daily. It is advisory and
   separate from the dataset, so it can never change a status. The first

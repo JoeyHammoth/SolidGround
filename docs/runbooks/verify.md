@@ -152,6 +152,10 @@ the header badge carries the same lag on every page.
 
 ## Enable the automatic refresh
 
+This repository uses Option A: GitHub Actions is allowed to create pull
+requests, so the scheduled job opens its refresh pull request. Use the steps
+below to restore the setting if it is turned off.
+
 The refresh step uses `github.token` unless `FIXTURE_REFRESH_TOKEN` is set. Pick
 one path; the secret wins when both exist. Without either, the job still pushes
 the `automation/api-fixture` branch, prints a warning and opens one `ci: …`

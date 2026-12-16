@@ -465,7 +465,9 @@ workflow (`links-external.yml`, 06:20 UTC). Requests are HEAD first and GET
 when a host refuses HEAD; timeouts and DNS failures get one retry. npm's website
 answers 403 to non-browser clients, so 403 and 429 are reported as unverified
 rather than broken, and the run fails only on a status that means the target is
-gone. The check is scheduled rather than attached to pull requests because a
+gone. The check prints its total and a progress line every ten URLs, so a
+scheduled run that takes 15 minutes is visible in the Actions log instead of
+silent. The check is scheduled rather than attached to pull requests because a
 third party's outage should not fail an unrelated change.
 
 The scheduled run adds `--issue`, which gives a broken link a durable home. It

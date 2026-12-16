@@ -399,6 +399,13 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- The outbound link check prints the total URL count and a progress line every
+  ten links, so a scheduled run that takes about 15 minutes no longer sits
+  silent in the Actions log.
+- The automatic fixture refresh can open its pull request: the repository's
+  Actions setting now allows workflows to create pull requests, so a nightly
+  refresh no longer files the `ci:` blocker while the fixture lags. The
+  runbook's Option A steps remain for restoring the setting if it is off.
 - The blocked-package audit and the recorded live controls fixture follow the
   published edition after the second folded smoke batch: the audit picks up
   `lucide-solid` `1.92.0`, and `fixtures/live/controls.json` is rebuilt from the
