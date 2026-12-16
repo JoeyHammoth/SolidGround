@@ -6,8 +6,20 @@
   "repository": "https://github.com/lucide-icons/lucide",
   "lines": [
     {
-      "version": "1.92.0",
+      "version": "1.93.0",
       "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.4.7",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-16T06:24:54.019Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.92.0",
+      "tag": null,
       "stability": "stable",
       "phase": "stable",
       "solidRange": "^1.4.7",
@@ -114,18 +126,6 @@
       "deprecated": false
     },
     {
-      "version": "1.83.0",
-      "tag": null,
-      "stability": "stable",
-      "phase": "stable",
-      "solidRange": "^1.4.7",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-11-28T06:17:02.895Z",
-      "deprecated": false
-    },
-    {
       "version": "1.3.0",
       "tag": "next",
       "stability": "stable",
@@ -175,7 +175,7 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-15T23:09:32.610Z",
+  "checkedAt": "2026-12-16T14:25:26.177Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
@@ -192,7 +192,7 @@
   "confidence": [],
   "verified": false,
   "reasons": [
-    "The newest stable release 1.92.0 declares `^1.4.7` and does not admit Solid 2."
+    "The newest stable release 1.93.0 declares `^1.4.7` and does not admit Solid 2."
   ],
   "recommendedVersion": null,
   "solid2Version": null,

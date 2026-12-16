@@ -181,20 +181,20 @@
   },
   "attestations": [],
   "smoke": {
-    "import": false,
-    "build": false,
-    "types": true
+    "import": null,
+    "build": null,
+    "types": null
   },
-  "smokeAt": "2026-12-16T12:47:44.693Z",
+  "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-15T23:09:32.610Z",
+  "checkedAt": "2026-12-16T14:25:26.177Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 193822,
+  "downloadsWeekly": 192742,
   "links": {
     "npm": "https://www.npmjs.com/package/@tanstack/solid-start",
     "repository": "https://github.com/TanStack/router",
@@ -212,6 +212,5 @@
   ],
   "recommendedVersion": "1.170.1",
   "solid2Version": "1.170.1",
-  "solid2Tag": "latest",
-  "smokeTarget": null
+  "solid2Tag": "latest"
 }

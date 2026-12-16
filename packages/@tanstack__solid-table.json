@@ -169,20 +169,20 @@
   },
   "attestations": [],
   "smoke": {
-    "import": false,
-    "build": false,
-    "types": true
+    "import": null,
+    "build": null,
+    "types": null
   },
-  "smokeAt": "2026-12-16T12:47:15.670Z",
+  "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-15T23:09:32.610Z",
+  "checkedAt": "2026-12-16T14:25:26.177Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 94086,
+  "downloadsWeekly": 92459,
   "links": {
     "npm": "https://www.npmjs.com/package/@tanstack/solid-table",
     "repository": "https://github.com/TanStack/table",
@@ -199,6 +199,5 @@
   ],
   "recommendedVersion": "9.3.1",
   "solid2Version": "9.3.1",
-  "solid2Tag": "latest",
-  "smokeTarget": null
+  "solid2Tag": "latest"
 }

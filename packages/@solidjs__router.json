@@ -169,20 +169,20 @@
   },
   "attestations": [],
   "smoke": {
-    "import": true,
-    "build": true,
-    "types": true
+    "import": null,
+    "build": null,
+    "types": null
   },
-  "smokeAt": "2026-12-16T12:45:25.071Z",
+  "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-15T23:09:32.610Z",
+  "checkedAt": "2026-12-16T14:25:26.177Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 1154695,
+  "downloadsWeekly": 1154952,
   "links": {
     "npm": "https://www.npmjs.com/package/@solidjs/router",
     "repository": "https://github.com/solidjs/solid-router",
@@ -191,17 +191,14 @@
   "status": "ready",
   "confidence": [
     "D",
-    "S",
-    "B",
-    "T"
+    "S"
   ],
-  "verified": true,
+  "verified": false,
   "reasons": [
     "Stable release 2.0.1 admits Solid 2 (`^2.0.0`).",
     "Static scan of the published code found no removed Solid 1 APIs."
   ],
   "recommendedVersion": "2.0.1",
   "solid2Version": "2.0.1",
-  "solid2Tag": "latest",
-  "smokeTarget": null
+  "solid2Tag": "latest"
 }

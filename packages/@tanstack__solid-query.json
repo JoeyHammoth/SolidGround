@@ -169,20 +169,20 @@
   },
   "attestations": [],
   "smoke": {
-    "import": false,
-    "build": false,
-    "types": false
+    "import": null,
+    "build": null,
+    "types": null
   },
-  "smokeAt": "2026-12-16T12:46:16.739Z",
+  "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-15T23:09:32.610Z",
+  "checkedAt": "2026-12-16T14:25:26.177Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 633186,
+  "downloadsWeekly": 640766,
   "links": {
     "npm": "https://www.npmjs.com/package/@tanstack/solid-query",
     "repository": "https://github.com/TanStack/query",
@@ -199,6 +199,5 @@
   ],
   "recommendedVersion": "6.0.0-rc.6",
   "solid2Version": "6.0.0-rc.6",
-  "solid2Tag": "rc",
-  "smokeTarget": "@tanstack/solid-query/@tanstack/custom-condition"
+  "solid2Tag": "rc"
 }
