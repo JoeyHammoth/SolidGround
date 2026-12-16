@@ -16,7 +16,7 @@ Generated from the published edition for Solid stable `2.0.5`, rules `2026.11.1`
 | `@urql/solid-start` | `0.2.0` | `^1.9.10` | removed APIs found | declares `^1.9.10`, which excludes 2.x; published code imports APIs Solid 2 removed | A release ported to Solid 2; a wider peer range alone would not be enough. |
 | `classy-solid` | `0.5.2` | `^1.3.13` | removed APIs found | declares `^1.3.13`, which excludes 2.x; published code imports APIs Solid 2 removed | A release ported to Solid 2; a wider peer range alone would not be enough. |
 | `ew-solid-ui` | `0.0.12` | `^1.9.0` | removed APIs found | declares `^1.9.0`, which excludes 2.x; published code imports APIs Solid 2 removed | A release ported to Solid 2; a wider peer range alone would not be enough. |
-| `lucide-solid` | `1.91.0` | `^1.4.7` | not scanned | declares `^1.4.7`, which excludes 2.x | A release whose peer range admits 2.x and targets `@solidjs/web`. |
+| `lucide-solid` | `1.92.0` | `^1.4.7` | not scanned | declares `^1.4.7`, which excludes 2.x | A release whose peer range admits 2.x and targets `@solidjs/web`. |
 | `solid-fontawesome` | `0.3.0` | `^1.9.0` | removed APIs found | declares `^1.9.0`, which excludes 2.x; published code imports APIs Solid 2 removed | A release ported to Solid 2; a wider peer range alone would not be enough. |
 | `solid-markdown` | `2.1.1` | `^1.6.0` | removed APIs found | declares `^1.6.0`, which excludes 2.x; published code imports APIs Solid 2 removed | A release ported to Solid 2; a wider peer range alone would not be enough. |
 | `solid-notifications` | `1.2.0` | `^1.9.4` | removed APIs found | declares `^1.9.4`, which excludes 2.x; published code imports APIs Solid 2 removed | A release ported to Solid 2; a wider peer range alone would not be enough. |
@@ -43,8 +43,8 @@ Generated from the published edition for Solid stable `2.0.5`, rules `2026.11.1`
 | `@solidjs/start` | `2.2.5` | 2028-06-08 |
 | `ew-solid-ui` | `0.0.12` | 2028-06-10 |
 | `@comvi/solid` | `0.8.0` | 2028-06-11 |
-| `lucide-solid` | `1.91.0` | 2028-06-12 |
 | `@tanstack/solid-virtual` | `3.14.0` | 2028-06-14 |
+| `lucide-solid` | `1.92.0` | 2028-06-15 |
 
 `solid-notifications` is first, on 2027-01-07, unless a release lands before then.
 

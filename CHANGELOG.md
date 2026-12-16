@@ -399,6 +399,12 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- The blocked-package audit and the recorded live controls fixture follow the
+  published edition after the second folded smoke batch: the audit picks up
+  `lucide-solid` `1.92.0`, and `fixtures/live/controls.json` is rebuilt from the
+  20-day control log (19 clean in a row, last run 2026-12-16T12:44:21.093Z), so
+  `pnpm audit:blocked --check` and `pnpm check:live --strict` pass against `data`
+  again (issues #219, #221).
 - The site header keeps the brand, gate badge, navigation and theme toggle on
   one centered row at desktop widths: tightened spacing keeps the navigation
   from wrapping away from the brand, and below 1120 px the navigation wraps
