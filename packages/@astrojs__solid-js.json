@@ -481,11 +481,11 @@
   },
   "attestations": [],
   "smoke": {
-    "import": null,
-    "build": null,
+    "import": true,
+    "build": true,
     "types": null
   },
-  "smokeAt": null,
+  "smokeAt": "2026-12-16T12:46:19.090Z",
   "shipsTypes": false,
   "checkedAt": "2026-12-15T23:09:32.610Z",
   "tested": {
@@ -503,14 +503,16 @@
   "status": "ready",
   "confidence": [
     "D",
-    "S"
+    "S",
+    "B"
   ],
-  "verified": false,
+  "verified": true,
   "reasons": [
     "Stable release 8.0.1 admits Solid 2 (`^2.0.0`).",
     "Static scan of the published code found no removed Solid 1 APIs."
   ],
   "recommendedVersion": "8.0.1",
   "solid2Version": "8.0.1",
-  "solid2Tag": "latest"
+  "solid2Tag": "latest",
+  "smokeTarget": null
 }

@@ -12,7 +12,7 @@
     "downloadsWeekly": 139612,
     "checkedAt": "2026-12-15T23:09:32.610Z",
     "smokeTarget": null,
-    "smokeAt": null,
+    "smokeAt": "2026-12-16T12:47:28.921Z",
     "isArchived": false
   },
   {
@@ -20,16 +20,17 @@
     "status": "ready",
     "confidence": [
       "D",
-      "S"
+      "S",
+      "B"
     ],
-    "verified": false,
+    "verified": true,
     "solid2Version": "8.0.1",
     "category": "meta-frameworks",
     "family": null,
     "downloadsWeekly": 403448,
     "checkedAt": "2026-12-15T23:09:32.610Z",
     "smokeTarget": null,
-    "smokeAt": null,
+    "smokeAt": "2026-12-16T12:46:19.090Z",
     "isArchived": false
   },
   {
@@ -131,7 +132,7 @@
     "downloadsWeekly": 7452,
     "checkedAt": "2026-12-15T23:09:32.610Z",
     "smokeTarget": null,
-    "smokeAt": null,
+    "smokeAt": "2026-12-16T12:48:12.358Z",
     "isArchived": false
   },
   {
@@ -204,16 +205,18 @@
     "status": "ready",
     "confidence": [
       "D",
-      "S"
+      "S",
+      "B",
+      "T"
     ],
-    "verified": false,
+    "verified": true,
     "solid2Version": "2.1.1",
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": 8028420,
     "checkedAt": "2026-12-15T23:09:32.610Z",
-    "smokeTarget": null,
-    "smokeAt": null,
+    "smokeTarget": "@kobalte/core/accordion",
+    "smokeAt": "2026-12-16T12:44:55.564Z",
     "isArchived": false
   },
   {
@@ -273,7 +276,7 @@
     "downloadsWeekly": 2684,
     "checkedAt": "2026-12-15T23:09:32.610Z",
     "smokeTarget": null,
-    "smokeAt": null,
+    "smokeAt": "2026-12-16T12:48:44.876Z",
     "isArchived": false
   },
   {
@@ -320,7 +323,7 @@
     "downloadsWeekly": 3410,
     "checkedAt": "2026-12-15T23:09:32.610Z",
     "smokeTarget": null,
-    "smokeAt": null,
+    "smokeAt": "2026-12-16T12:48:23.741Z",
     "isArchived": false
   },
   {
@@ -352,8 +355,8 @@
     "family": "solid-primitives",
     "downloadsWeekly": 10389081,
     "checkedAt": "2026-12-15T23:09:32.610Z",
-    "smokeTarget": null,
-    "smokeAt": null,
+    "smokeTarget": "@solid-primitives/event-listener/import",
+    "smokeAt": "2026-12-16T12:45:48.213Z",
     "isArchived": false
   },
   {
@@ -361,16 +364,18 @@
     "status": "ready",
     "confidence": [
       "D",
-      "S"
+      "S",
+      "B",
+      "T"
     ],
-    "verified": false,
+    "verified": true,
     "solid2Version": "5.0.2",
     "category": "primitives",
     "family": "solid-primitives",
     "downloadsWeekly": 7426172,
     "checkedAt": "2026-12-15T23:09:32.610Z",
     "smokeTarget": null,
-    "smokeAt": null,
+    "smokeAt": "2026-12-16T12:45:10.175Z",
     "isArchived": false
   },
   {
@@ -378,16 +383,18 @@
     "status": "ready",
     "confidence": [
       "D",
-      "S"
+      "S",
+      "B",
+      "T"
     ],
-    "verified": false,
+    "verified": true,
     "solid2Version": "7.1.0",
     "category": "primitives",
     "family": "solid-primitives",
     "downloadsWeekly": 10691023,
     "checkedAt": "2026-12-15T23:09:32.610Z",
     "smokeTarget": null,
-    "smokeAt": null,
+    "smokeAt": "2026-12-16T12:44:37.689Z",
     "isArchived": false
   },
   {
@@ -395,16 +402,18 @@
     "status": "ready",
     "confidence": [
       "D",
-      "S"
+      "S",
+      "B",
+      "T"
     ],
-    "verified": false,
+    "verified": true,
     "solid2Version": "2.0.0",
     "category": "other",
     "family": null,
     "downloadsWeekly": 851594,
     "checkedAt": "2026-12-15T23:09:32.610Z",
     "smokeTarget": null,
-    "smokeAt": null,
+    "smokeAt": "2026-12-16T12:45:42.223Z",
     "isArchived": false
   },
   {
@@ -412,16 +421,18 @@
     "status": "ready",
     "confidence": [
       "D",
-      "S"
+      "S",
+      "B",
+      "T"
     ],
-    "verified": false,
+    "verified": true,
     "solid2Version": "2.0.1",
     "category": "routing",
     "family": null,
     "downloadsWeekly": 1154695,
     "checkedAt": "2026-12-15T23:09:32.610Z",
     "smokeTarget": null,
-    "smokeAt": null,
+    "smokeAt": "2026-12-16T12:45:25.071Z",
     "isArchived": false
   },
   {
@@ -443,16 +454,18 @@
     "status": "ready",
     "confidence": [
       "D",
-      "S"
+      "S",
+      "B",
+      "T"
     ],
-    "verified": false,
+    "verified": true,
     "solid2Version": "1.0.1",
     "category": "devtools",
     "family": null,
     "downloadsWeekly": 4915,
     "checkedAt": "2026-12-15T23:09:32.610Z",
     "smokeTarget": null,
-    "smokeAt": null,
+    "smokeAt": "2026-12-16T12:48:11.791Z",
     "isArchived": false
   },
   {
@@ -467,8 +480,8 @@
     "family": null,
     "downloadsWeekly": 783881,
     "checkedAt": "2026-12-15T23:09:32.610Z",
-    "smokeTarget": null,
-    "smokeAt": null,
+    "smokeTarget": "@solidjs/testing-library/import",
+    "smokeAt": "2026-12-16T12:45:52.993Z",
     "isArchived": false
   },
   {
@@ -476,16 +489,18 @@
     "status": "ready",
     "confidence": [
       "D",
-      "S"
+      "S",
+      "B",
+      "T"
     ],
-    "verified": false,
+    "verified": true,
     "solid2Version": "3.0.1",
     "category": "build-tools",
     "family": null,
     "downloadsWeekly": 655109,
     "checkedAt": "2026-12-15T23:09:32.610Z",
     "smokeTarget": null,
-    "smokeAt": null,
+    "smokeAt": "2026-12-16T12:46:19.176Z",
     "isArchived": false
   },
   {
@@ -544,7 +559,7 @@
     "downloadsWeekly": 8771,
     "checkedAt": "2026-12-15T23:09:32.610Z",
     "smokeTarget": null,
-    "smokeAt": null,
+    "smokeAt": "2026-12-16T12:47:57.863Z",
     "isArchived": false
   },
   {
@@ -560,7 +575,7 @@
     "downloadsWeekly": 56858,
     "checkedAt": "2026-12-15T23:09:32.610Z",
     "smokeTarget": null,
-    "smokeAt": null,
+    "smokeAt": "2026-12-16T12:47:39.300Z",
     "isArchived": false
   },
   {
@@ -575,8 +590,8 @@
     "family": "tanstack",
     "downloadsWeekly": 633186,
     "checkedAt": "2026-12-15T23:09:32.610Z",
-    "smokeTarget": null,
-    "smokeAt": null,
+    "smokeTarget": "@tanstack/solid-query/@tanstack/custom-condition",
+    "smokeAt": "2026-12-16T12:46:16.739Z",
     "isArchived": false
   },
   {
@@ -592,7 +607,7 @@
     "downloadsWeekly": 301184,
     "checkedAt": "2026-12-15T23:09:32.610Z",
     "smokeTarget": null,
-    "smokeAt": null,
+    "smokeAt": "2026-12-16T12:46:44.722Z",
     "isArchived": false
   },
   {
@@ -609,7 +624,7 @@
     "downloadsWeekly": 193822,
     "checkedAt": "2026-12-15T23:09:32.610Z",
     "smokeTarget": null,
-    "smokeAt": null,
+    "smokeAt": "2026-12-16T12:47:44.693Z",
     "isArchived": false
   },
   {
@@ -625,7 +640,7 @@
     "downloadsWeekly": 94086,
     "checkedAt": "2026-12-15T23:09:32.610Z",
     "smokeTarget": null,
-    "smokeAt": null,
+    "smokeAt": "2026-12-16T12:47:15.670Z",
     "isArchived": false
   },
   {

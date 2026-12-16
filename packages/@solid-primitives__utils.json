@@ -229,11 +229,11 @@
   },
   "attestations": [],
   "smoke": {
-    "import": null,
-    "build": null,
-    "types": null
+    "import": true,
+    "build": true,
+    "types": true
   },
-  "smokeAt": null,
+  "smokeAt": "2026-12-16T12:44:37.689Z",
   "shipsTypes": true,
   "checkedAt": "2026-12-15T23:09:32.610Z",
   "tested": {
@@ -251,14 +251,17 @@
   "status": "ready",
   "confidence": [
     "D",
-    "S"
+    "S",
+    "B",
+    "T"
   ],
-  "verified": false,
+  "verified": true,
   "reasons": [
     "Stable release 7.1.0 admits Solid 2 (`^2.0.0`).",
     "Static scan of the published code found no removed Solid 1 APIs."
   ],
   "recommendedVersion": "7.1.0",
   "solid2Version": "7.1.0",
-  "solid2Tag": "latest"
+  "solid2Tag": "latest",
+  "smokeTarget": null
 }
