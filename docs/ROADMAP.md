@@ -39,12 +39,13 @@ what is planned.
 - Published edition: 128 tracked packages — 53 `ready`, 4 `prerelease`, 17
   `blocked`, 54 `unmaintained` — checked against Solid `2.0.5`. `@suid/material`
   crossed the 18-month window on 2026-12-14 and became `unmaintained`.
-- Publish gate: the 14-day gate was met and the first manual Verify dispatch
-  with `publish: true` folded a 20-cell batch on 2026-12-15; eight `ready`
-  packages moved to `verified` and the control log now holds 18 clean days in a
-  row. The design's `--skip-audit` bootstrap exists but CI never passes it. The
-  recording lag that made the nightly API check red is cleared: the check now
-  runs in its own `Live API` workflow rather than inside Verify.
+- Publish gate: the 14-day gate was met and manual Verify dispatches with
+  `publish: true` folded a 20-cell batch on 2026-12-15 (eight `ready` packages
+  moved to `verified`) and a second 20-cell batch on 2026-12-16; the control log
+  now holds 19 clean days in a row. The design's `--skip-audit` bootstrap exists
+  but CI never passes it. The recording lag that made the nightly API check red
+  is cleared: the check now runs in its own `Live API` workflow rather than
+  inside Verify.
 - Solid `2.0.5` landed on 2026-12-06 with an export surface identical to
   `2.0.4`, so the rules stay at `2026.11.1` and only the recorded versions
   moved. The edition, controls and blocked-package note were regenerated
