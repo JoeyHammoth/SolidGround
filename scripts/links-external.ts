@@ -264,12 +264,20 @@ async function main(): Promise<void> {
   const queue = [...links.values()];
   const results: Result[] = [];
   let next = 0;
+  console.log(`links: checking ${queue.length} outbound link(s)`);
   const worker = async (): Promise<void> => {
     while (next < queue.length) {
       const link = queue[next];
       next += 1;
       if (!link) return;
       results.push(await check(link));
+      if (results.length % 10 === 0 || results.length === queue.length) {
+        const broken = results.filter((result) => result.outcome === "broken").length;
+        const blocked = results.filter((result) => result.outcome === "blocked").length;
+        console.log(
+          `links: ${results.length}/${queue.length} checked (${broken} broken, ${blocked} blocked)`,
+        );
+      }
     }
   };
   await Promise.all(Array.from({ length: Math.min(CONCURRENCY, queue.length) }, worker));
