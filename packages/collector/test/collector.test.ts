@@ -270,6 +270,86 @@ describe("dataset events", () => {
   });
 });
 
+describe("collecting over a published edition", () => {
+  const policy = {
+    version: "2026.11.1",
+    unmaintainedAfterMonths: 18,
+    staleness: { metadataHours: 48, staticScanDays: 7, smokeDays: 21, attestationDays: 90 },
+  };
+  const readyPackument = {
+    name: "@example/lib",
+    "dist-tags": { latest: "2.0.0" },
+    versions: { "2.0.0": { peerDependencies: { "solid-js": "^2.0.0" }, types: "./index.d.ts" } },
+    time: { "2.0.0": "2026-11-01T00:00:00Z" },
+    repository: { url: "git+https://github.com/example/lib.git" },
+  };
+  const fetchImpl = async (input: RequestInfo | URL) => {
+    const url = String(input);
+    if (url.startsWith("https://api.npmjs.org/")) {
+      return new Response(JSON.stringify({ downloads: 100 }), { status: 200 });
+    }
+    return new Response(JSON.stringify(readyPackument), { status: 200 });
+  };
+  const solid = { stable2: "2.0.5", next: null, observedAt: "2026-12-13T00:00:00Z" };
+
+  async function publishedEdition() {
+    const first = await buildDataset({
+      entries: [entry],
+      policy,
+      solid,
+      now: new Date("2026-12-13T00:00:00Z"),
+      fetchImpl,
+    });
+    const previous = first.records[0] as PackageRecord;
+    previous.smoke = { import: true, build: true, types: true };
+    previous.verified = true;
+    previous.confidence = ["D", "S", "B", "T"];
+    previous.smokeAt = "2026-12-13T00:00:00Z";
+    previous.smokeTarget = null;
+    return {
+      previous,
+      previousRecords: new Map([[previous.name, previous]]),
+      previousMeta: { ...first.meta, lastSuccessfulVerify: "2026-12-13T00:00:00Z" },
+    };
+  }
+
+  it("keeps a fresh smoke pass and lastSuccessfulVerify across a collect", async () => {
+    const { previous, previousRecords, previousMeta } = await publishedEdition();
+    const next = await buildDataset({
+      entries: [entry],
+      policy,
+      solid,
+      now: new Date("2026-12-13T12:00:00Z"),
+      fetchImpl,
+      previousRecords,
+      previousMeta,
+    });
+    expect(previous.verified).toBe(true);
+    expect(next.records[0]?.verified).toBe(true);
+    expect(next.records[0]?.smoke).toEqual({ import: true, build: true, types: true });
+    expect(next.records[0]?.smokeAt).toBe("2026-12-13T00:00:00Z");
+    expect(next.records[0]?.confidence).toContain("B");
+    expect(next.index[0]?.verified).toBe(true);
+    expect(next.meta.lastSuccessfulVerify).toBe("2026-12-13T00:00:00Z");
+  });
+
+  it("drops the pass once Solid moves to another release", async () => {
+    const { previousRecords, previousMeta } = await publishedEdition();
+    const next = await buildDataset({
+      entries: [entry],
+      policy,
+      solid: { ...solid, stable2: "2.0.6", observedAt: "2026-12-14T00:00:00Z" },
+      now: new Date("2026-12-14T00:00:00Z"),
+      fetchImpl,
+      previousRecords,
+      previousMeta,
+    });
+    expect(next.records[0]?.verified).toBe(false);
+    expect(next.records[0]?.smoke).toEqual({ import: null, build: null, types: null });
+    expect(next.records[0]?.smokeAt).toBeNull();
+  });
+});
+
 describe("Solid state detection", () => {
   it("finds the highest stable 2.x version regardless of tags", () => {
     expect(

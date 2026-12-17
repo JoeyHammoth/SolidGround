@@ -227,11 +227,12 @@ and opens (or updates) an issue when it does not, then fails itself. That keeps
 a stale note visible without blocking the control runs the two-week gate depends
 on. The issue lifecycle is `pnpm audit:issue --stale|--clean`, whose
 create/comment/close branches are unit-tested against a fake `gh`. The same job
-runs `pnpm smoke:gate --notify` against the control log: once fourteen clean
-days are on record it opens one "the two-week control gate is met" issue with
-the publish command, and later runs leave it alone. The publish job runs
-`pnpm smoke:gate --close` after committing, so the reminder does not outlive
-the first batch. A scheduled
+runs `pnpm smoke:gate --notify --meta data/meta.json` against the control log:
+once fourteen clean days are on record it opens one "the two-week control gate
+is met" issue with the publish command, and later runs leave it alone. The
+publish job runs `pnpm smoke:gate --close` after committing, so the reminder
+does not outlive the first batch; once `meta.lastSuccessfulVerify` is set, the
+notify step does not open it again. A scheduled
 run stops after `history`: it records the control verdicts — the failures too —
 but cannot change a record. `publish` needs the manual input, so
 promoting a batch is a deliberate act rather than a cron side effect. Both write

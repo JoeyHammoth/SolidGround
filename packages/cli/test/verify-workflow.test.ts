@@ -83,6 +83,7 @@ describe("verify workflow issue wiring", () => {
   it("announces the publish gate from the job that already reads the control log", () => {
     const run = stepRun("audit", "Announce the publish gate");
     expect(run).toContain("pnpm run smoke:gate");
+    expect(run).toContain("--meta data/meta.json");
     expect(run).toContain("--notify");
   });
 

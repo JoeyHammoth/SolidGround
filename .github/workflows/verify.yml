@@ -421,5 +421,5 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: pnpm run smoke:gate --file data/smoke/controls.jsonl --notify
+        run: pnpm run smoke:gate --file data/smoke/controls.jsonl --meta data/meta.json --notify
 

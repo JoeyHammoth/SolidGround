@@ -10,6 +10,7 @@ import type {
   SolidFile,
   SolidState,
   Status,
+  Verdict,
 } from "@solid-ground/schema";
 import { STATUSES } from "@solid-ground/schema";
 import { compactEvents, diffMeta, diffRecords, evaluate, toRecord } from "@solid-ground/engine";
@@ -54,6 +55,10 @@ export interface BuildOptions {
   includeDownloads?: boolean;
   /** Reads the repository archive flag; null means the lookup was unavailable. */
   repoArchived?: ArchiveLookup;
+  /** Records from the previously published edition, keyed by package name. */
+  previousRecords?: Map<string, PackageRecord>;
+  /** Metadata from the previously published edition. */
+  previousMeta?: DatasetMeta | null;
   concurrency?: number;
   onProgress?: (message: string) => void;
 }
@@ -78,6 +83,34 @@ async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promis
   return results;
 }
 
+const DAY_MS = 86_400_000;
+
+/** True when the previous edition's smoke pass still stands behind the new verdict. */
+export function carriesSmoke(
+  previous: PackageRecord | undefined,
+  verdict: Pick<Verdict, "status" | "recommendedVersion">,
+  solid: SolidState,
+  policy: Policy,
+  now: Date,
+): previous is PackageRecord {
+  if (!previous || previous.status !== "ready" || verdict.status !== "ready") return false;
+  if (
+    previous.recommendedVersion === null ||
+    previous.recommendedVersion !== verdict.recommendedVersion
+  ) {
+    return false;
+  }
+  if (previous.tested?.solid !== solid.stable2) return false;
+  const smoke = previous.smoke;
+  if (!smoke || (smoke.import === null && smoke.build === null && smoke.types === null)) {
+    return false;
+  }
+  if (previous.smokeAt === null || previous.smokeAt === undefined) return true;
+  const at = new Date(previous.smokeAt).getTime();
+  if (Number.isNaN(at)) return false;
+  return now.getTime() - at <= policy.staleness.smokeDays * DAY_MS;
+}
+
 /** Collect facts for one package. Network failures keep the entry out of the run. */
 export async function collectPackage(
   entry: RegistryEntry,
@@ -89,6 +122,7 @@ export async function collectPackage(
     includeDownloads?: boolean;
     repoArchived?: ArchiveLookup;
     scan?: (name: string, versions: string[]) => Promise<Record<string, boolean>>;
+    previous?: PackageRecord;
   },
 ): Promise<PackageRecord> {
   const fetchOptions = options.fetchImpl ? { fetchImpl: options.fetchImpl } : {};
@@ -110,9 +144,20 @@ export async function collectPackage(
     const results = await options.scan(evidence.name, targets);
     evidence.lines = applyScan(evidence.lines, results);
   }
-  const verdict = evaluate(evidence, options.solid, options.policy, options.now);
+  let verdict = evaluate(evidence, options.solid, options.policy, options.now);
+  let carried: PackageRecord | null = null;
+  if (carriesSmoke(options.previous, verdict, options.solid, options.policy, options.now)) {
+    carried = options.previous;
+    evidence.smoke = { ...carried.smoke };
+    verdict = evaluate(evidence, options.solid, options.policy, options.now);
+  }
   const checkedAt = options.now.toISOString();
-  return toRecord(evidence, verdict, options.solid, options.policy, checkedAt, TOOL_VERSION);
+  const record = toRecord(evidence, verdict, options.solid, options.policy, checkedAt, TOOL_VERSION);
+  if (carried) {
+    record.smokeAt = carried.smokeAt ?? null;
+    record.smokeTarget = carried.smokeTarget ?? null;
+  }
+  return record;
 }
 
 export function applyScan(
@@ -169,8 +214,10 @@ export function buildMeta(
 
 export async function buildDataset(options: BuildOptions): Promise<Dataset> {
   const now = options.now ?? new Date();
+  const previousRecords = options.previousRecords ?? new Map<string, PackageRecord>();
   const records = await mapLimit(options.entries, options.concurrency ?? 4, async (entry) => {
     options.onProgress?.(`collecting ${entry.name}`);
+    const previous = previousRecords.get(entry.name);
     try {
       return await collectPackage(entry, {
         policy: options.policy,
@@ -180,16 +227,28 @@ export async function buildDataset(options: BuildOptions): Promise<Dataset> {
         ...(options.repoArchived ? { repoArchived: options.repoArchived } : {}),
         ...(options.scan ? { scan: options.scan } : {}),
         ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}),
+        ...(previous ? { previous } : {}),
       });
     } catch (error) {
       throw new Error(`failed to collect ${entry.name}: ${(error as Error).message}`);
     }
   });
 
+  const meta = buildMeta(
+    records,
+    options.solid,
+    options.policy,
+    now.toISOString(),
+    options.entries.length,
+  );
+  if (options.previousMeta?.lastSuccessfulVerify) {
+    meta.lastSuccessfulVerify = options.previousMeta.lastSuccessfulVerify;
+  }
+
   return {
     records,
     index: buildIndex(records),
-    meta: buildMeta(records, options.solid, options.policy, now.toISOString(), options.entries.length),
+    meta,
     solid: {
       schemaVersion: 1,
       ...options.solid,
@@ -201,7 +260,7 @@ export async function buildDataset(options: BuildOptions): Promise<Dataset> {
 }
 
 /** The records already published in `outDir`; anything unreadable is ignored. */
-async function readPreviousRecords(outDir: string): Promise<Map<string, PackageRecord>> {
+export async function readPreviousRecords(outDir: string): Promise<Map<string, PackageRecord>> {
   const previous = new Map<string, PackageRecord>();
   let files: string[];
   try {
@@ -228,7 +287,7 @@ async function readPreviousRecords(outDir: string): Promise<Map<string, PackageR
  * treated as absent, so the first run reports no dataset events rather than
  * inventing them from a half-read edition.
  */
-async function readPreviousMeta(outDir: string): Promise<DatasetMeta | null> {
+export async function readPreviousMeta(outDir: string): Promise<DatasetMeta | null> {
   let parsed: DatasetMeta;
   try {
     parsed = JSON.parse(await readFile(path.join(outDir, "meta.json"), "utf8")) as DatasetMeta;
