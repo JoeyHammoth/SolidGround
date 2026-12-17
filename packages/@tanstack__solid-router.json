@@ -181,11 +181,11 @@
   },
   "attestations": [],
   "smoke": {
-    "import": null,
-    "build": null,
-    "types": null
+    "import": false,
+    "build": true,
+    "types": true
   },
-  "smokeAt": null,
+  "smokeAt": "2026-12-16T12:46:44.722Z",
   "shipsTypes": true,
   "checkedAt": "2026-12-17T09:53:17.491Z",
   "tested": {
@@ -211,5 +211,6 @@
   ],
   "recommendedVersion": "2.0.0-rc.12",
   "solid2Version": "2.0.0-rc.12",
-  "solid2Tag": "rc"
+  "solid2Tag": "rc",
+  "smokeTarget": null
 }
