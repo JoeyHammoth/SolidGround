@@ -53,10 +53,12 @@ function openIssues(run: GhRunner, title: string): string[] {
 export function announceGate(options: {
   ready: boolean;
   streak: number;
+  /** True once a batch has been published; the reminder is one-time only. */
+  published?: boolean;
   run?: GhRunner;
   title?: string;
 }): GateAnnouncement {
-  if (!options.ready) return "none";
+  if (!options.ready || options.published === true) return "none";
   const run = options.run ?? defaultGh;
   const title = options.title ?? GATE_ISSUE_TITLE;
   if (openIssues(run, title).length > 0) return "existing";

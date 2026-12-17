@@ -399,6 +399,15 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- Collect keeps a fresh smoke pass and `meta.lastSuccessfulVerify` from the
+  previously published edition instead of rebuilding every record with empty
+  smoke fields. A nightly collect no longer clears `verified` or loses a folded
+  smoke batch, which also keeps `fixtures/dataset` and the blocked audit from
+  drifting the next morning.
+- The publish-gate reminder is one-time: `pnpm smoke:gate --notify --meta`
+  leaves the reminder closed once `meta.lastSuccessfulVerify` records a
+  published batch, so a nightly Verify run does not reopen the same gate issue
+  after the first publish.
 - The outbound link check prints the total URL count and a progress line every
   ten links, so a scheduled run that takes about 15 minutes no longer sits
   silent in the Actions log.

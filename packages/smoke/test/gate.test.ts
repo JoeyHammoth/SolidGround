@@ -75,6 +75,12 @@ describe("announceGate", () => {
     expect(announceGate({ ready: false, streak: 13, run: gh.run })).toBe("none");
     expect(gh.calls).toHaveLength(0);
   });
+
+  it("does not reopen the reminder after a batch was published", () => {
+    const gh = harness();
+    expect(announceGate({ ready: true, streak: 20, published: true, run: gh.run })).toBe("none");
+    expect(gh.calls).toHaveLength(0);
+  });
 });
 
 describe("closeGateIssue", () => {

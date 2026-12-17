@@ -1,5 +1,13 @@
 import path from "node:path";
-import { buildDataset, detectSolidState, loadPolicy, loadRegistry, writeDataset } from "./index.js";
+import {
+  buildDataset,
+  detectSolidState,
+  loadPolicy,
+  loadRegistry,
+  readPreviousMeta,
+  readPreviousRecords,
+  writeDataset,
+} from "./index.js";
 import { createArchiveLookup } from "./github.js";
 import { fetchPackument } from "./npm.js";
 import { createScanner } from "./scan.js";
@@ -17,6 +25,10 @@ const noDownloads = process.argv.includes("--no-downloads");
 const withScan = process.argv.includes("--scan");
 
 const [entries, policy] = await Promise.all([loadRegistry(registryDir), loadPolicy(rulesDir)]);
+const [previousRecords, previousMeta] = await Promise.all([
+  readPreviousRecords(outDir),
+  readPreviousMeta(outDir),
+]);
 console.log(`collecting ${entries.length} tracked packages into ${outDir}`);
 
 const githubToken = process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN ?? null;
@@ -36,6 +48,8 @@ const dataset = await buildDataset({
   solid: { stable2: solid.stable2, next: solid.next, observedAt },
   includeDownloads: !noDownloads,
   repoArchived,
+  previousRecords,
+  previousMeta,
   ...(withScan ? { scan: createScanner() } : {}),
   onProgress: (message) => console.log(`  ${message}`),
 });

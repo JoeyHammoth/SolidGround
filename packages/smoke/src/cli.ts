@@ -412,6 +412,16 @@ async function statusCommand(args: string[]): Promise<number> {
   return 0;
 }
 
+async function publishedEdition(metaFile: string | undefined): Promise<boolean> {
+  if (!metaFile) return false;
+  try {
+    const meta = (await readJsonFile(metaFile)) as { lastSuccessfulVerify?: unknown };
+    return typeof meta.lastSuccessfulVerify === "string" && meta.lastSuccessfulVerify.length > 0;
+  } catch {
+    return false;
+  }
+}
+
 async function gateCommand(args: string[]): Promise<number> {
   const asJson = args.includes("--json");
   if (args.includes("--close")) {
@@ -436,7 +446,8 @@ async function gateCommand(args: string[]): Promise<number> {
     return 0;
   }
 
-  const issue = announceGate({ ready: state.ready, streak: state.streak });
+  const published = await publishedEdition(flagValue(args, "--meta"));
+  const issue = announceGate({ ready: state.ready, streak: state.streak, published });
   console.log(asJson ? JSON.stringify({ ...state, issue }) : `gate issue: ${issue}`);
   return 0;
 }
