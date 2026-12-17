@@ -6,8 +6,20 @@
   "repository": "https://github.com/TanStack/db",
   "lines": [
     {
-      "version": "1.0.0-rc.1.8",
+      "version": "1.0.0-rc.1.10",
       "tag": "latest",
+      "stability": "prerelease",
+      "phase": "rc",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-16T16:30:20.581Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0-rc.1.8",
+      "tag": null,
       "stability": "prerelease",
       "phase": "rc",
       "solidRange": "^1.9.0",
@@ -139,7 +151,7 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-16T14:25:26.177Z",
+  "checkedAt": "2026-12-17T09:53:17.491Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",

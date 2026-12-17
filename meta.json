@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T14:25:26.177Z",
-  "lastSuccessfulCollect": "2026-12-16T14:25:26.177Z",
+  "generatedAt": "2026-12-17T09:53:17.491Z",
+  "lastSuccessfulCollect": "2026-12-17T09:53:17.491Z",
   "lastSuccessfulVerify": null,
   "solid": {
     "stable2": "2.0.5",
     "next": "2.0.0-rc.23",
-    "observedAt": "2026-12-16T14:25:26.176Z"
+    "observedAt": "2026-12-17T09:53:17.490Z"
   },
   "counts": {
     "ready": 53,

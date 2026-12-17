@@ -42,8 +42,44 @@
       "deprecated": false
     },
     {
-      "version": "0.0.13-beta.7",
+      "version": "0.0.13-beta.10",
       "tag": "beta",
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-17T08:28:32.714Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.13-beta.9",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-17T07:51:20.765Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.13-beta.8",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-17T05:29:05.120Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.13-beta.7",
+      "tag": null,
       "stability": "prerelease",
       "phase": "beta",
       "solidRange": "^1.9.0",
@@ -90,42 +126,6 @@
       "deprecated": false
     },
     {
-      "version": "0.0.13-beta.3",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "beta",
-      "solidRange": "^1.9.0",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-12-15T08:40:50.884Z",
-      "deprecated": false
-    },
-    {
-      "version": "0.0.13-beta.2",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "beta",
-      "solidRange": "^1.9.0",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-12-14T09:14:14.170Z",
-      "deprecated": false
-    },
-    {
-      "version": "0.0.13-beta.1",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "beta",
-      "solidRange": "^1.9.0",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-12-13T11:53:15.337Z",
-      "deprecated": false
-    },
-    {
       "version": "0.0.12",
       "tag": "latest",
       "stability": "stable",
@@ -151,7 +151,7 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-16T14:25:26.177Z",
+  "checkedAt": "2026-12-17T09:53:17.491Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
