@@ -192,7 +192,7 @@ ${chipShapes}
 </svg>`;
 }
 
-/** A standalone npm mark for the README and wiki header, linked to the CLI package. */
+/** A standalone npm mark for the README, wiki and site header, linked to the CLI package. */
 function npmLogo() {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="npm">
 <rect width="64" height="64" rx="13" fill="#cb3837"/>
@@ -304,6 +304,7 @@ for (const scheme of ["dark", "light"]) {
   outputs.set(`site/public/assets/hero-constellation-${scheme}.svg`, constellation(scheme));
 }
 outputs.set(".github/assets/npm.svg", npmLogo());
+outputs.set("site/public/assets/npm.svg", npmLogo());
 outputs.set("docs/assets/social-preview.svg", socialPreview());
 outputs.set("site/public/assets/social-preview.svg", socialPreview());
 

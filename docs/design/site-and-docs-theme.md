@@ -38,7 +38,7 @@ reader gets.
 | Asset | Source |
 |---|---|
 | `.github/assets/banner-{dark,light}.svg` | `node scripts/make-brand-assets.mjs` — SolidJS 2 signal graph with evidence nodes over layered ground |
-| `.github/assets/npm.svg` | same script — linked npm mark for `@solid-ground/cli` |
+| `.github/assets/npm.svg`, `site/public/assets/npm.svg` | same script — linked npm mark for `@solid-ground/cli` in the README, wiki and site header |
 | `docs/assets/hero-constellation-{dark,light}.svg` | same script — site hero and fallback only; not used as a README diagram |
 | `docs/assets/social-preview.svg` and `.png` | same script; the PNG is rasterised with headless Chrome |
 | `docs/assets/logo.svg` | original mark, not generated |

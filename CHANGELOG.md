@@ -8,6 +8,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- The site header carries the npm logo beside the theme control, linked to the
+  `@solid-ground/cli` package page. The generated mark is now written to
+  `site/public/assets/npm.svg` as well as `.github/assets/npm.svg`.
 - `pnpm audit:repos --json` prints the repository audit as a machine-readable
   document — counts, one entry per repository with its packages, the archived
   repositories still carrying a `ready` package, and, with `--known`, the drift

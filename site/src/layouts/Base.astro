@@ -341,6 +341,19 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
         border-color: color-mix(in oklab, var(--teal) 45%, var(--line));
       }
       .theme-toggle svg { display: none; width: 16px; height: 16px; }
+      .npm-link {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        margin-left: 4px;
+        border-radius: 999px;
+        transition: transform var(--dur-fast) var(--ease-standard);
+      }
+      .npm-link:hover { text-decoration: none; transform: translateY(-1px); }
+      .npm-link img { width: 22px; height: 22px; border-radius: 5px; display: block; }
       :root[data-theme-choice="system"] .theme-toggle .icon-system,
       :root[data-theme-choice="light"] .theme-toggle .icon-light,
       :root[data-theme-choice="dark"] .theme-toggle .icon-dark { display: block; }
@@ -696,6 +709,14 @@ const socialImage = `${theme.site.url}${theme.site.base}/assets/social-preview.p
               {item.label}
             </a>
           ))}
+          <a
+            class="npm-link"
+            href="https://www.npmjs.com/package/@solid-ground/cli"
+            aria-label="Solid Ground CLI on npm"
+            title="Solid Ground CLI on npm"
+          >
+            <img src={`${base}/assets/npm.svg`} alt="" width="22" height="22" />
+          </a>
           <button
             class="theme-toggle"
             type="button"
