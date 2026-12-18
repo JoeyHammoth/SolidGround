@@ -8,11 +8,70 @@
   </radialGradient>
 </defs>
 <rect width="1280" height="320" fill="url(#aurora)"/>
-<circle cx="754" cy="292" r="1.8" fill="#2dd4bf" opacity="0.21"/><circle cx="1180" cy="116" r="0.8" fill="#818cf8" opacity="0.77"/><circle cx="1261" cy="170" r="1.5" fill="#2dd4bf" opacity="0.54"/><circle cx="1126" cy="250" r="1.5" fill="#2dd4bf" opacity="0.69"/><circle cx="839" cy="154" r="0.9" fill="#2dd4bf" opacity="0.68"/><circle cx="836" cy="57" r="2.5" fill="#818cf8" opacity="0.45"/><circle cx="904" cy="35" r="0.9" fill="#2dd4bf" opacity="0.64"/><circle cx="647" cy="194" r="2.4" fill="#818cf8" opacity="0.53"/><circle cx="833" cy="100" r="1.6" fill="#2dd4bf" opacity="0.37"/><circle cx="698" cy="280" r="1.8" fill="#818cf8" opacity="0.78"/><circle cx="924" cy="57" r="1.2" fill="#2dd4bf" opacity="0.53"/><circle cx="929" cy="56" r="1.5" fill="#818cf8" opacity="0.18"/><circle cx="1067" cy="243" r="1.0" fill="#2dd4bf" opacity="0.63"/><circle cx="1199" cy="119" r="1.4" fill="#2dd4bf" opacity="0.68"/><circle cx="937" cy="154" r="2.1" fill="#2dd4bf" opacity="0.37"/><circle cx="1200" cy="66" r="1.2" fill="#2dd4bf" opacity="0.61"/><circle cx="733" cy="17" r="1.2" fill="#2dd4bf" opacity="0.64"/><circle cx="734" cy="163" r="2.1" fill="#818cf8" opacity="0.38"/><circle cx="832" cy="66" r="2.3" fill="#818cf8" opacity="0.59"/><circle cx="1072" cy="141" r="1.2" fill="#2dd4bf" opacity="0.38"/><circle cx="658" cy="124" r="1.5" fill="#2dd4bf" opacity="0.70"/><circle cx="1124" cy="74" r="1.9" fill="#2dd4bf" opacity="0.23"/><circle cx="1102" cy="263" r="1.7" fill="#2dd4bf" opacity="0.21"/><circle cx="1105" cy="139" r="2.5" fill="#2dd4bf" opacity="0.30"/><circle cx="784" cy="271" r="2.2" fill="#2dd4bf" opacity="0.75"/><circle cx="609" cy="283" r="1.1" fill="#2dd4bf" opacity="0.32"/><circle cx="1228" cy="267" r="1.9" fill="#2dd4bf" opacity="0.40"/><circle cx="717" cy="9" r="0.7" fill="#818cf8" opacity="0.64"/><circle cx="649" cy="117" r="1.6" fill="#2dd4bf" opacity="0.29"/><circle cx="972" cy="162" r="1.4" fill="#2dd4bf" opacity="0.21"/><circle cx="1057" cy="75" r="1.5" fill="#818cf8" opacity="0.63"/><circle cx="1106" cy="138" r="0.9" fill="#2dd4bf" opacity="0.23"/><circle cx="994" cy="49" r="2.2" fill="#818cf8" opacity="0.56"/><circle cx="908" cy="86" r="1.3" fill="#2dd4bf" opacity="0.36"/><circle cx="598" cy="252" r="1.7" fill="#2dd4bf" opacity="0.64"/><circle cx="957" cy="92" r="1.1" fill="#2dd4bf" opacity="0.65"/><circle cx="608" cy="104" r="1.6" fill="#818cf8" opacity="0.49"/><circle cx="1218" cy="137" r="2.4" fill="#818cf8" opacity="0.77"/><circle cx="758" cy="138" r="2.4" fill="#818cf8" opacity="0.26"/><circle cx="1242" cy="44" r="1.3" fill="#818cf8" opacity="0.50"/><circle cx="713" cy="218" r="2.4" fill="#818cf8" opacity="0.22"/><circle cx="1191" cy="145" r="0.7" fill="#2dd4bf" opacity="0.63"/><circle cx="789" cy="127" r="1.7" fill="#2dd4bf" opacity="0.76"/><circle cx="1019" cy="35" r="0.7" fill="#818cf8" opacity="0.74"/><circle cx="991" cy="259" r="1.9" fill="#2dd4bf" opacity="0.28"/><circle cx="1043" cy="72" r="0.8" fill="#2dd4bf" opacity="0.51"/><circle cx="843" cy="278" r="2.2" fill="#2dd4bf" opacity="0.18"/><circle cx="872" cy="266" r="2.3" fill="#2dd4bf" opacity="0.35"/><circle cx="1262" cy="0" r="2.5" fill="#818cf8" opacity="0.50"/><circle cx="1192" cy="133" r="1.9" fill="#2dd4bf" opacity="0.69"/><circle cx="922" cy="84" r="1.2" fill="#818cf8" opacity="0.41"/><circle cx="1083" cy="269" r="1.4" fill="#818cf8" opacity="0.61"/><circle cx="877" cy="211" r="2.1" fill="#818cf8" opacity="0.71"/><circle cx="1116" cy="149" r="1.5" fill="#818cf8" opacity="0.24"/><circle cx="803" cy="143" r="1.1" fill="#2dd4bf" opacity="0.22"/><circle cx="1168" cy="312" r="2.0" fill="#818cf8" opacity="0.54"/><circle cx="1188" cy="56" r="2.1" fill="#818cf8" opacity="0.39"/><circle cx="694" cy="258" r="1.4" fill="#818cf8" opacity="0.43"/><circle cx="868" cy="157" r="2.2" fill="#818cf8" opacity="0.60"/><circle cx="643" cy="179" r="1.6" fill="#2dd4bf" opacity="0.30"/><circle cx="751" cy="141" r="2.3" fill="#2dd4bf" opacity="0.35"/><circle cx="890" cy="58" r="1.1" fill="#2dd4bf" opacity="0.69"/><circle cx="1179" cy="245" r="2.4" fill="#818cf8" opacity="0.59"/><circle cx="1083" cy="117" r="1.1" fill="#2dd4bf" opacity="0.74"/><circle cx="710" cy="155" r="1.1" fill="#818cf8" opacity="0.21"/><circle cx="812" cy="81" r="2.4" fill="#818cf8" opacity="0.36"/><circle cx="1124" cy="152" r="1.4" fill="#2dd4bf" opacity="0.65"/><circle cx="718" cy="201" r="2.0" fill="#2dd4bf" opacity="0.20"/><circle cx="677" cy="298" r="2.0" fill="#818cf8" opacity="0.43"/><circle cx="780" cy="270" r="2.2" fill="#818cf8" opacity="0.34"/><circle cx="787" cy="303" r="1.2" fill="#818cf8" opacity="0.40"/><circle cx="617" cy="197" r="1.8" fill="#2dd4bf" opacity="0.76"/><circle cx="860" cy="64" r="1.5" fill="#818cf8" opacity="0.70"/><circle cx="1188" cy="153" r="1.3" fill="#818cf8" opacity="0.75"/><circle cx="1187" cy="83" r="1.6" fill="#2dd4bf" opacity="0.39"/><circle cx="924" cy="181" r="1.6" fill="#2dd4bf" opacity="0.32"/><circle cx="745" cy="222" r="2.4" fill="#818cf8" opacity="0.58"/><circle cx="925" cy="36" r="1.6" fill="#2dd4bf" opacity="0.39"/><circle cx="727" cy="9" r="2.0" fill="#2dd4bf" opacity="0.26"/><circle cx="1021" cy="297" r="1.0" fill="#2dd4bf" opacity="0.42"/><circle cx="763" cy="132" r="1.7" fill="#2dd4bf" opacity="0.57"/><circle cx="674" cy="64" r="1.4" fill="#2dd4bf" opacity="0.28"/><circle cx="1250" cy="142" r="0.9" fill="#2dd4bf" opacity="0.43"/><circle cx="1075" cy="81" r="1.6" fill="#818cf8" opacity="0.37"/><circle cx="1056" cy="216" r="0.9" fill="#2dd4bf" opacity="0.23"/><circle cx="693" cy="138" r="0.8" fill="#818cf8" opacity="0.25"/><circle cx="654" cy="285" r="2.0" fill="#818cf8" opacity="0.53"/><circle cx="1235" cy="62" r="1.0" fill="#2dd4bf" opacity="0.25"/><circle cx="659" cy="302" r="1.8" fill="#818cf8" opacity="0.78"/><circle cx="828" cy="285" r="2.2" fill="#818cf8" opacity="0.58"/>
-<rect x="80" y="92.8" width="56" height="4" rx="2" fill="#2dd4bf"/>
-<text x="80" y="140.8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" letter-spacing="3.2" fill="#9aa8c6">EVIDENCE-BASED SOLIDJS 2 READINESS</text>
-<text x="80" y="217.60000000000002" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="-2" fill="#e8eefc">Solid Ground</text>
-<text x="80" y="265.59999999999997" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" fill="#9aa8c6">Know what&#39;s solid before you upgrade.</text>
-<rect x="80" y="279" width="1120" height="1" fill="#243252"/>
-<text x="80" y="300" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#9aa8c6">joeyhammoth.github.io/SolidGround</text>
+
+<g transform="translate(704 12) scale(0.92)"><defs>
+  <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#2dd4bf" stop-opacity=".24"/>
+    <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="signalGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#2dd4bf" stop-opacity=".15"/>
+    <stop offset=".5" stop-color="#2dd4bf" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#818cf8" stop-opacity=".15"/>
+  </linearGradient>
+  <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#9aa8c6" opacity=".28"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="520" height="280" fill="url(#dotGrid)" opacity=".55"/>
+<circle cx="260" cy="138" r="112" fill="url(#coreGlow)"/>
+<path d="M6 148 C 48 112 80 184 122 148 S 192 112 234 148 S 306 184 348 148 S 420 112 462 148 S 500 162 514 148" fill="none" stroke="url(#signalGrad)" stroke-width="2"/>
+<g stroke="#2dd4bf" stroke-width="5" opacity=".07"><line x1="260" y1="138" x2="260" y2="54"/><line x1="260" y1="138" x2="366" y2="96"/><line x1="260" y1="138" x2="366" y2="180"/><line x1="260" y1="138" x2="260" y2="222"/><line x1="260" y1="138" x2="154" y2="180"/><line x1="260" y1="138" x2="154" y2="96"/></g>
+<g stroke="#818cf8" stroke-width="1.4" opacity=".4"><line x1="260" y1="138" x2="260" y2="54"/><line x1="260" y1="138" x2="366" y2="96"/><line x1="260" y1="138" x2="366" y2="180"/><line x1="260" y1="138" x2="260" y2="222"/><line x1="260" y1="138" x2="154" y2="180"/><line x1="260" y1="138" x2="154" y2="96"/></g>
+<circle cx="260" cy="138" r="56" fill="none" stroke="#2dd4bf" stroke-opacity=".16"/>
+<circle cx="260" cy="138" r="44" fill="none" stroke="#2dd4bf" stroke-opacity=".25"/>
+<circle cx="260" cy="54" r="20" fill="none" stroke="#2dd4bf" stroke-opacity=".18"/>
+<circle cx="260" cy="54" r="15" fill="#111a2e" stroke="#2dd4bf" stroke-width="1.6"/>
+<text x="260" y="58.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#e8eefc">D</text>
+<circle cx="366" cy="96" r="20" fill="none" stroke="#2dd4bf" stroke-opacity=".18"/>
+<circle cx="366" cy="96" r="15" fill="#111a2e" stroke="#2dd4bf" stroke-width="1.6"/>
+<text x="366" y="100.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#e8eefc">S</text>
+<circle cx="366" cy="180" r="20" fill="none" stroke="#2dd4bf" stroke-opacity=".18"/>
+<circle cx="366" cy="180" r="15" fill="#111a2e" stroke="#2dd4bf" stroke-width="1.6"/>
+<text x="366" y="184.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#e8eefc">B</text>
+<circle cx="260" cy="222" r="20" fill="none" stroke="#818cf8" stroke-opacity=".18"/>
+<circle cx="260" cy="222" r="15" fill="#111a2e" stroke="#818cf8" stroke-width="1.6"/>
+<text x="260" y="226.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#e8eefc">T</text>
+<circle cx="154" cy="180" r="20" fill="none" stroke="#818cf8" stroke-opacity=".18"/>
+<circle cx="154" cy="180" r="15" fill="#111a2e" stroke="#818cf8" stroke-width="1.6"/>
+<text x="154" y="184.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#e8eefc">A</text>
+<circle cx="154" cy="96" r="20" fill="none" stroke="#818cf8" stroke-opacity=".18"/>
+<circle cx="154" cy="96" r="15" fill="#111a2e" stroke="#818cf8" stroke-width="1.6"/>
+<text x="154" y="100.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#e8eefc">U</text>
+<rect x="206" y="116" width="108" height="44" rx="12" fill="#16213a" stroke="#2dd4bf" stroke-width="1.6"/>
+<text x="260" y="143" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#e8eefc">SolidJS 2</text>
+<path d="M0 236 C 70 224 140 246 210 236 S 350 224 520 240 V280 H0 Z" fill="#2dd4bf" opacity=".1"/>
+<path d="M0 246 C 90 235 170 256 260 246 S 400 234 520 250 V280 H0 Z" fill="#818cf8" opacity=".08"/>
+<path d="M0 236 C 70 224 140 246 210 236 S 350 224 520 240" fill="none" stroke="#2dd4bf" stroke-width="1.4" opacity=".38"/>
+<path d="M0 246 C 90 235 170 256 260 246 S 400 234 520 250" fill="none" stroke="#818cf8" stroke-width="1.1" opacity=".25"/></g>
+<g transform="translate(72 32)">
+  <rect width="28" height="28" rx="8" fill="#111a2e" stroke="#243252"/>
+  <path d="M6 19h16v3H6zM8 16h12v2H8zM10 13h8v2h-8z" fill="#2dd4bf"/>
+  <path d="M14 4l3.5 6h-7z" fill="#818cf8"/>
+</g>
+<text x="112" y="53" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" letter-spacing="2.5" fill="#9aa8c6">EVIDENCE-BASED SOLIDJS 2 READINESS</text>
+<text x="72" y="145" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-1.8" fill="#e8eefc">Solid Ground</text>
+<text x="72" y="186" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="23" fill="#9aa8c6">Know what&#39;s solid before you upgrade.</text>
+<rect x="72" y="204" width="92" height="28" rx="14" fill="#111a2e" stroke="#243252"/>
+<circle cx="86" cy="218" r="2.5" fill="#2dd4bf"/>
+<text x="96" y="222" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" letter-spacing=".4" fill="#e8eefc">SolidJS 2</text>
+<rect x="174" y="204" width="136" height="28" rx="14" fill="#111a2e" stroke="#243252"/>
+<circle cx="188" cy="218" r="2.5" fill="#818cf8"/>
+<text x="198" y="222" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" letter-spacing=".4" fill="#e8eefc">Evidence + dates</text>
+<rect x="320" y="204" width="86" height="28" rx="14" fill="#111a2e" stroke="#243252"/>
+<circle cx="334" cy="218" r="2.5" fill="#2dd4bf"/>
+<text x="344" y="222" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" letter-spacing=".4" fill="#e8eefc">JSON API</text>
+<rect x="72" y="283" width="1136" height="1" fill="#243252"/>
+<text x="72" y="302" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#9aa8c6">joeyhammoth.github.io/SolidGround</text>
+<text x="1208" y="302" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#9aa8c6">DATA CC BY 4.0 · CODE MIT</text>
 </svg>

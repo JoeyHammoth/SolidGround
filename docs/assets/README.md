@@ -1,8 +1,8 @@
 # Brand and media assets
 
-Every structural image here is generated from [`site/src/theme.json`](../site/src/theme.json)
-by one script, so the banner, the constellation and the social preview cannot
-drift from the palette or the tagline:
+The generated structural images come from [`site/src/theme.json`](../site/src/theme.json)
+through one script, so the banner, the npm logo, the constellation and the social
+preview cannot drift from the palette or the tagline:
 
 ```bash
 node scripts/make-brand-assets.mjs           # regenerate
@@ -14,7 +14,8 @@ node scripts/make-brand-assets.mjs --check   # fail if a committed file is stale
 | `logo.svg` | Original, drawn for this project | MIT; safe to reuse with attribution |
 | `hero-constellation.svg` (light/dark) | Generated — `scripts/make-brand-assets.mjs` | Aurora stage graphic: a decorative dependency constellation. Carries no status data, so it cannot go stale |
 | `social-preview.svg` / `.png` | Generated from the same script | 1280×640 PNG, under 1 MB; upload it in repository settings |
-| `../.github/assets/banner-*.svg` | Generated from the same script | 1280×320 README banner, light and dark pair |
+| `../.github/assets/banner-*.svg` | Generated from the same script | 1280×320 README and wiki banner: a SolidJS 2 signal graph with evidence nodes over layered ground, light and dark pair |
+| `../.github/assets/npm.svg` | Generated from the same script | Standalone npm mark linked to `@solid-ground/cli` in the README and wiki header |
 
 The site copies of the constellation and social preview are written to
 `site/public/assets/` by the same script. Edit the generator, not the SVGs.
