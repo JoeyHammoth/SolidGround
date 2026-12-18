@@ -223,14 +223,14 @@
   },
   "smokeAt": "2026-12-16T12:47:28.921Z",
   "shipsTypes": false,
-  "checkedAt": "2026-12-17T09:53:17.491Z",
+  "checkedAt": "2026-12-18T09:38:42.555Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 145731,
+  "downloadsWeekly": 147959,
   "links": {
     "npm": "https://www.npmjs.com/package/@ark-ui/solid",
     "repository": "https://github.com/chakra-ui/ark",
