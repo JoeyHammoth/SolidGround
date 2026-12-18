@@ -6,8 +6,32 @@
   "repository": "https://github.com/css-hooks/css-hooks",
   "lines": [
     {
-      "version": "4.0.1-next.3",
+      "version": "4.0.1-next.5",
       "tag": "next",
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": null,
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-13T12:06:25.206Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.1-next.4",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": null,
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-13T12:00:51.278Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.0.1-next.3",
+      "tag": null,
       "stability": "prerelease",
       "phase": "next",
       "solidRange": null,
@@ -102,30 +126,6 @@
       "deprecated": false
     },
     {
-      "version": "4.0.0-next.110",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "next",
-      "solidRange": null,
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-11-29T19:10:26.130Z",
-      "deprecated": false
-    },
-    {
-      "version": "4.0.0-next.109",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "next",
-      "solidRange": null,
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-11-29T18:45:56.883Z",
-      "deprecated": false
-    },
-    {
       "version": "3.1.2",
       "tag": null,
       "stability": "stable",
@@ -187,14 +187,14 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-13T10:26:27.052Z",
+  "checkedAt": "2026-12-18T09:38:42.555Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 1132,
+  "downloadsWeekly": 2312,
   "links": {
     "npm": "https://www.npmjs.com/package/@css-hooks/solid",
     "repository": "https://github.com/css-hooks/css-hooks",

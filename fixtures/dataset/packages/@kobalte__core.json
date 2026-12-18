@@ -137,16 +137,16 @@
     "build": true,
     "types": true
   },
-  "smokeAt": "2026-12-15T11:24:07.930Z",
+  "smokeAt": "2026-12-16T12:44:55.564Z",
   "shipsTypes": true,
-  "checkedAt": "2026-12-14T19:19:13.384Z",
+  "checkedAt": "2026-12-18T09:38:42.555Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 7939744,
+  "downloadsWeekly": 8189036,
   "links": {
     "npm": "https://www.npmjs.com/package/@kobalte/core",
     "repository": "https://github.com/kobaltedev/kobalte",
@@ -162,7 +162,8 @@
   "verified": true,
   "reasons": [
     "Stable release 2.1.1 admits Solid 2 (`^2.0.0`).",
-    "Static scan of the published code found no removed Solid 1 APIs."
+    "Static scan of the published code found no removed Solid 1 APIs.",
+    "The package imported successfully in a Solid 2 sandbox."
   ],
   "recommendedVersion": "2.1.1",
   "solid2Version": "2.1.1",

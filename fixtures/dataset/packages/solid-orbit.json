@@ -92,7 +92,7 @@
   ],
   "upstream": {
     "hasSolid2Work": false,
-    "isArchived": false,
+    "isArchived": true,
     "links": []
   },
   "attestations": [],
@@ -103,14 +103,14 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-13T10:26:27.052Z",
+  "checkedAt": "2026-12-18T09:38:42.555Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": null,
+  "downloadsWeekly": 72,
   "links": {
     "npm": "https://www.npmjs.com/package/solid-orbit",
     "repository": "https://github.com/andgate/solid-orbit",
@@ -120,6 +120,7 @@
   "confidence": [],
   "verified": false,
   "reasons": [
+    "The upstream repository is archived.",
     "No release has been published for 73 months."
   ],
   "recommendedVersion": null,

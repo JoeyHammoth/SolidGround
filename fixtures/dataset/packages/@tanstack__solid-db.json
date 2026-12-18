@@ -6,8 +6,20 @@
   "repository": "https://github.com/TanStack/db",
   "lines": [
     {
-      "version": "1.0.0-rc.1.8",
+      "version": "1.0.0-rc.1.10",
       "tag": "latest",
+      "stability": "prerelease",
+      "phase": "rc",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-16T16:30:20.581Z",
+      "deprecated": false
+    },
+    {
+      "version": "1.0.0-rc.1.8",
+      "tag": null,
       "stability": "prerelease",
       "phase": "rc",
       "solidRange": "^1.9.0",
@@ -133,20 +145,20 @@
   },
   "attestations": [],
   "smoke": {
-    "import": null,
-    "build": null,
-    "types": null
+    "import": false,
+    "build": false,
+    "types": true
   },
-  "smokeAt": null,
+  "smokeAt": "2026-12-16T12:47:57.863Z",
   "shipsTypes": true,
-  "checkedAt": "2026-12-13T10:26:27.052Z",
+  "checkedAt": "2026-12-18T09:38:42.555Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 12625,
+  "downloadsWeekly": 8631,
   "links": {
     "npm": "https://www.npmjs.com/package/@tanstack/solid-db",
     "repository": "https://github.com/TanStack/db",
@@ -164,5 +176,6 @@
   ],
   "recommendedVersion": "0.3.12",
   "solid2Version": "0.3.12",
-  "solid2Tag": null
+  "solid2Tag": null,
+  "smokeTarget": null
 }
