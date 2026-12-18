@@ -391,6 +391,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- The README and wiki headers use a new generated banner with a SolidJS 2
+  signal graph, six evidence-level nodes and layered ground, plus a linked npm
+  logo for `@solid-ground/cli`. The README drops the decorative constellation,
+  and the wiki adds live changelog, roadmap and data pages whose flow diagrams
+  are Mermaid.
 - `fixtures/dataset` is refreshed to the 128-record published edition, so the
   site build, link check and accessibility check in CI now run against the data
   the deploy serves. `events.ndjson` stays the curated seven-kind fixture the

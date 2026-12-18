@@ -3,9 +3,9 @@
  * Generate the brand assets from site/src/theme.json.
  *
  * Every structural image in the repository docs and the site comes from here:
- * the README banner, the wiki/README constellation, and the social preview.
- * They are committed, so GitHub serves them without a third-party host, and
- * regenerating them is one command:
+ * the README and wiki banner, the npm logo, the site constellation, and the
+ * social preview. They are committed, so GitHub serves them without a
+ * third-party host, and regenerating them is one command:
  *
  *   node scripts/make-brand-assets.mjs          # write
  *   node scripts/make-brand-assets.mjs --check  # fail if a committed file is stale
@@ -72,16 +72,16 @@ function random(seed) {
   };
 }
 
-function auroraMotif(palette, width, height, seed = 7) {
+function auroraMotif(palette, width, height, seed = 7, showParticles = true) {
   const next = random(seed);
-  const particles = Array.from({ length: 90 }, () => {
+  const particles = showParticles ? Array.from({ length: 90 }, () => {
     const x = width * 0.46 + next() * width * 0.54;
     const y = next() * height;
     const radius = (0.7 + next() * 1.8).toFixed(1);
     const colour = next() > 0.45 ? palette.accent : palette.accent2;
     const opacity = (0.18 + next() * 0.6).toFixed(2);
     return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${radius}" fill="${colour}" opacity="${opacity}"/>`;
-  }).join("");
+  }).join("") : "";
 
   return `<defs>
   <radialGradient id="aurora" cx="82%" cy="8%" r="78%">
@@ -94,20 +94,109 @@ function auroraMotif(palette, width, height, seed = 7) {
 ${particles}`;
 }
 
+/**
+ * The header illustration: a reactive signal graph around a SolidJS 2 core,
+ * with the six evidence levels as nodes above layered ground. It is
+ * decorative and encodes no live status or package counts, so it cannot go
+ * stale when the dataset changes. Local coordinates are 520 by 280.
+ */
+function headerArt(palette) {
+  const accent = palette.accent;
+  const accent2 = palette.accent2;
+  const core = { x: 260, y: 138 };
+  const nodes = [
+    { letter: "D", x: 260, y: 54, tone: accent },
+    { letter: "S", x: 366, y: 96, tone: accent },
+    { letter: "B", x: 366, y: 180, tone: accent },
+    { letter: "T", x: 260, y: 222, tone: accent2 },
+    { letter: "A", x: 154, y: 180, tone: accent2 },
+    { letter: "U", x: 154, y: 96, tone: accent2 },
+  ];
+  const links = nodes
+    .map((node) => `<line x1="${core.x}" y1="${core.y}" x2="${node.x}" y2="${node.y}"/>`)
+    .join("");
+  const evidence = nodes
+    .map(
+      (node) =>
+        `<circle cx="${node.x}" cy="${node.y}" r="20" fill="none" stroke="${node.tone}" stroke-opacity=".18"/>\n` +
+        `<circle cx="${node.x}" cy="${node.y}" r="15" fill="${palette.panel}" stroke="${node.tone}" stroke-width="1.6"/>\n` +
+        `<text x="${node.x}" y="${node.y + 4.5}" text-anchor="middle" font-family="${MONO}" font-size="12" font-weight="700" fill="${palette.fg}">${node.letter}</text>`,
+    )
+    .join("\n");
+  return `<defs>
+  <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="${accent}" stop-opacity=".24"/>
+    <stop offset="1" stop-color="${accent}" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="signalGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="${accent}" stop-opacity=".15"/>
+    <stop offset=".5" stop-color="${accent}" stop-opacity=".55"/>
+    <stop offset="1" stop-color="${accent2}" stop-opacity=".15"/>
+  </linearGradient>
+  <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="${palette.muted}" opacity=".28"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="520" height="280" fill="url(#dotGrid)" opacity=".55"/>
+<circle cx="${core.x}" cy="${core.y}" r="112" fill="url(#coreGlow)"/>
+<path d="M6 148 C 48 112 80 184 122 148 S 192 112 234 148 S 306 184 348 148 S 420 112 462 148 S 500 162 514 148" fill="none" stroke="url(#signalGrad)" stroke-width="2"/>
+<g stroke="${accent}" stroke-width="5" opacity=".07">${links}</g>
+<g stroke="${accent2}" stroke-width="1.4" opacity=".4">${links}</g>
+<circle cx="${core.x}" cy="${core.y}" r="56" fill="none" stroke="${accent}" stroke-opacity=".16"/>
+<circle cx="${core.x}" cy="${core.y}" r="44" fill="none" stroke="${accent}" stroke-opacity=".25"/>
+${evidence}
+<rect x="206" y="116" width="108" height="44" rx="12" fill="${palette.panel2}" stroke="${accent}" stroke-width="1.6"/>
+<text x="${core.x}" y="143" text-anchor="middle" font-family="${SANS}" font-size="15" font-weight="700" fill="${palette.fg}">SolidJS 2</text>
+<path d="M0 236 C 70 224 140 246 210 236 S 350 224 520 240 V280 H0 Z" fill="${accent}" opacity=".1"/>
+<path d="M0 246 C 90 235 170 256 260 246 S 400 234 520 250 V280 H0 Z" fill="${accent2}" opacity=".08"/>
+<path d="M0 236 C 70 224 140 246 210 236 S 350 224 520 240" fill="none" stroke="${accent}" stroke-width="1.4" opacity=".38"/>
+<path d="M0 246 C 90 235 170 256 260 246 S 400 234 520 250" fill="none" stroke="${accent2}" stroke-width="1.1" opacity=".25"/>`;
+}
+
 function banner(scheme, width = 1280, height = 320) {
   const palette = theme.palette[scheme];
   const title = theme.site.name;
   const tagline = theme.site.tagline;
   const kicker = "EVIDENCE-BASED SOLIDJS 2 READINESS";
+  const chips = [
+    { label: "SolidJS 2", width: 92, tone: palette.accent },
+    { label: "Evidence + dates", width: 136, tone: palette.accent2 },
+    { label: "JSON API", width: 86, tone: palette.accent },
+  ];
+  let chipX = 72;
+  const chipShapes = chips
+    .map((chip) => {
+      const shape = `<rect x="${chipX}" y="204" width="${chip.width}" height="28" rx="14" fill="${palette.panel}" stroke="${palette.line}"/>\n` +
+        `<circle cx="${chipX + 14}" cy="218" r="2.5" fill="${chip.tone}"/>\n` +
+        `<text x="${chipX + 24}" y="222" font-family="${MONO}" font-size="11.5" letter-spacing=".4" fill="${palette.fg}">${esc(chip.label)}</text>`;
+      chipX += chip.width + 10;
+      return shape;
+    })
+    .join("\n");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}: ${esc(tagline)}">
 <rect width="${width}" height="${height}" fill="${palette.bg}"/>
-${auroraMotif(palette, width, height)}
-<rect x="80" y="${height * 0.29}" width="56" height="4" rx="2" fill="${palette.accent}"/>
-<text x="80" y="${height * 0.44}" font-family="${MONO}" font-size="15" letter-spacing="3.2" fill="${palette.muted}">${esc(kicker)}</text>
-<text x="80" y="${height * 0.68}" font-family="${SANS}" font-size="62" font-weight="700" letter-spacing="-2" fill="${palette.fg}">${esc(title)}</text>
-<text x="80" y="${height * 0.83}" font-family="${SANS}" font-size="24" fill="${palette.muted}">${esc(tagline)}</text>
-<rect x="80" y="${height - 41}" width="${width - 160}" height="1" fill="${palette.line}"/>
-<text x="80" y="${height - 20}" font-family="${MONO}" font-size="13" fill="${palette.muted}">${esc(theme.site.url.replace(/^https:\/\//, ""))}${esc(theme.site.base)}</text>
+${auroraMotif(palette, width, height, 20261218, false)}
+<g transform="translate(704 12) scale(0.92)">${headerArt(palette)}</g>
+<g transform="translate(72 32)">
+  <rect width="28" height="28" rx="8" fill="${palette.panel}" stroke="${palette.line}"/>
+  <path d="M6 19h16v3H6zM8 16h12v2H8zM10 13h8v2h-8z" fill="${palette.accent}"/>
+  <path d="M14 4l3.5 6h-7z" fill="${palette.accent2}"/>
+</g>
+<text x="112" y="53" font-family="${MONO}" font-size="12" letter-spacing="2.5" fill="${palette.muted}">${esc(kicker)}</text>
+<text x="72" y="145" font-family="${SANS}" font-size="58" font-weight="700" letter-spacing="-1.8" fill="${palette.fg}">${esc(title)}</text>
+<text x="72" y="186" font-family="${SANS}" font-size="23" fill="${palette.muted}">${esc(tagline)}</text>
+${chipShapes}
+<rect x="72" y="283" width="${width - 144}" height="1" fill="${palette.line}"/>
+<text x="72" y="302" font-family="${MONO}" font-size="12.5" fill="${palette.muted}">${esc(theme.site.url.replace(/^https:\/\//, ""))}${esc(theme.site.base)}</text>
+<text x="${width - 72}" y="302" text-anchor="end" font-family="${MONO}" font-size="11.5" fill="${palette.muted}">DATA CC BY 4.0 · CODE MIT</text>
+</svg>`;
+}
+
+/** A standalone npm mark for the README and wiki header, linked to the CLI package. */
+function npmLogo() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="npm">
+<rect width="64" height="64" rx="13" fill="#cb3837"/>
+<text x="32" y="42" text-anchor="middle" font-family="${SANS}" font-size="27" font-weight="800" letter-spacing="-1.6" fill="#ffffff">npm</text>
 </svg>`;
 }
 
@@ -214,6 +303,7 @@ for (const scheme of ["dark", "light"]) {
   outputs.set(`docs/assets/hero-constellation-${scheme}.svg`, constellation(scheme));
   outputs.set(`site/public/assets/hero-constellation-${scheme}.svg`, constellation(scheme));
 }
+outputs.set(".github/assets/npm.svg", npmLogo());
 outputs.set("docs/assets/social-preview.svg", socialPreview());
 outputs.set("site/public/assets/social-preview.svg", socialPreview());
 

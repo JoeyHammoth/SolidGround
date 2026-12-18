@@ -2,8 +2,11 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
-    <img alt="Solid Ground: know what's solid before you upgrade" src=".github/assets/banner-light.svg" width="100%">
+    <img alt="Solid Ground banner: a reactive signal graph with a SolidJS 2 core and evidence nodes above layered ground, with the tagline Know what's solid before you upgrade." src=".github/assets/banner-light.svg" width="100%">
   </picture>
+</p>
+<p align="center">
+  <a href="https://www.npmjs.com/package/@solid-ground/cli" title="View @solid-ground/cli on the npm registry"><img src=".github/assets/npm.svg" alt="npm: @solid-ground/cli" width="46" height="46"></a>
 </p>
 <!-- BANNER:END -->
 
@@ -30,6 +33,8 @@ Solid Ground answers one question with dates and evidence instead of vibes:
 > *Which Solid packages work with Solid 2, on which version, and how do we know?*
 
 [Live tracker](https://joeyhammoth.github.io/SolidGround/) ·
+[Live changes](https://joeyhammoth.github.io/SolidGround/changes/) ·
+[Roadmap](docs/ROADMAP.md) ·
 [Methodology](docs/METHODOLOGY.md) ·
 [JSON API](https://joeyhammoth.github.io/SolidGround/api/v1/index.json) ·
 [Wiki](https://github.com/JoeyHammoth/SolidGround/wiki) ·
@@ -92,13 +97,6 @@ flowchart LR
 
 Read [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) for the exact decision logic
 and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the pipeline.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-constellation-dark.svg">
-    <img alt="A constellation of connected nodes: the tracked packages and the dependency edges between them" src="docs/assets/hero-constellation-light.svg" width="360">
-  </picture>
-</p>
 
 ## Quick start
 
