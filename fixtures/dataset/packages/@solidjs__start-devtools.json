@@ -149,16 +149,16 @@
     "build": true,
     "types": true
   },
-  "smokeAt": "2026-12-15T11:27:09.718Z",
+  "smokeAt": "2026-12-16T12:48:11.791Z",
   "shipsTypes": true,
-  "checkedAt": "2026-12-14T19:19:13.384Z",
+  "checkedAt": "2026-12-18T09:38:42.555Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 4762,
+  "downloadsWeekly": 4611,
   "links": {
     "npm": "https://www.npmjs.com/package/@solidjs/start-devtools",
     "repository": "https://github.com/solidjs/solid-start-devtools",
@@ -174,7 +174,8 @@
   "verified": true,
   "reasons": [
     "Stable release 1.0.1 admits Solid 2 (`^2.0.0`).",
-    "Static scan of the published code found no removed Solid 1 APIs."
+    "Static scan of the published code found no removed Solid 1 APIs.",
+    "The package imported successfully in a Solid 2 sandbox."
   ],
   "recommendedVersion": "1.0.1",
   "solid2Version": "1.0.1",

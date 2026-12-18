@@ -6,8 +6,20 @@
   "repository": "https://github.com/TanStack/form",
   "lines": [
     {
-      "version": "2.0.0-alpha.3",
+      "version": "2.0.0-alpha.4",
       "tag": "alpha",
+      "stability": "prerelease",
+      "phase": "alpha",
+      "solidRange": ">=1.9.5",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-12-13T21:08:00.658Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.0.0-alpha.3",
+      "tag": null,
       "stability": "prerelease",
       "phase": "alpha",
       "solidRange": ">=1.9.5",
@@ -114,18 +126,6 @@
       "deprecated": false
     },
     {
-      "version": "1.33.1",
-      "tag": null,
-      "stability": "stable",
-      "phase": "stable",
-      "solidRange": ">=1.9.9",
-      "parsed": true,
-      "admitsSolid2": true,
-      "clean": null,
-      "publishedAt": "2026-07-09T10:48:56.216Z",
-      "deprecated": false
-    },
-    {
       "version": "0.48.2",
       "tag": null,
       "stability": "stable",
@@ -145,20 +145,20 @@
   },
   "attestations": [],
   "smoke": {
-    "import": null,
-    "build": null,
-    "types": null
+    "import": false,
+    "build": false,
+    "types": true
   },
-  "smokeAt": null,
+  "smokeAt": "2026-12-16T12:47:39.300Z",
   "shipsTypes": true,
-  "checkedAt": "2026-12-13T10:26:27.052Z",
+  "checkedAt": "2026-12-18T09:38:42.555Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 55438,
+  "downloadsWeekly": 53314,
   "links": {
     "npm": "https://www.npmjs.com/package/@tanstack/solid-form",
     "repository": "https://github.com/TanStack/form",
@@ -175,5 +175,6 @@
   ],
   "recommendedVersion": "1.33.5",
   "solid2Version": "1.33.5",
-  "solid2Tag": null
+  "solid2Tag": null,
+  "smokeTarget": null
 }
