@@ -15,10 +15,10 @@ node scripts/make-brand-assets.mjs --check   # fail if a committed file is stale
 | `hero-constellation.svg` (light/dark) | Generated — `scripts/make-brand-assets.mjs` | Aurora stage graphic: a decorative dependency constellation. Carries no status data, so it cannot go stale |
 | `social-preview.svg` / `.png` | Generated from the same script | 1280×640 PNG, under 1 MB; upload it in repository settings |
 | `../.github/assets/banner-*.svg` | Generated from the same script | 1280×320 README and wiki banner: a SolidJS 2 signal graph with evidence nodes over layered ground, light and dark pair |
-| `../.github/assets/npm.svg` | Generated from the same script | Standalone npm mark linked to `@solid-ground/cli` in the README and wiki header |
+| `../.github/assets/npm.svg` | Generated from the same script | Standalone npm mark linked to `@solid-ground/cli` in the README, wiki and site header |
 
-The site copies of the constellation and social preview are written to
-`site/public/assets/` by the same script. Edit the generator, not the SVGs.
+The site copies of the npm mark, constellation and social preview are written
+to `site/public/assets/` by the same script. Edit the generator, not the SVGs.
 
 ## Regenerating the social preview PNG
 
