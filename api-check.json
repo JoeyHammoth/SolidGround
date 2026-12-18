@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "ok": true,
-  "checkedAt": "2026-12-17T12:58:00Z",
+  "checkedAt": "2026-12-18T11:10:47Z",
   "base": "https://joeyhammoth.github.io/SolidGround",
   "endpoints": 8,
   "problems": [],
   "fixture": {
-    "status": "current",
+    "status": "behind",
     "lastRun": "2026-12-17T10:54:53.452Z",
-    "refresh": "current",
+    "refresh": "opened",
     "issue": null
   }
 }
