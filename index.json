@@ -9,8 +9,8 @@
     "solid2Version": "5.40.3",
     "category": "ui-components",
     "family": "ark-ui",
-    "downloadsWeekly": 147959,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 139381,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": "2026-12-16T12:47:28.921Z",
     "isArchived": false
@@ -27,8 +27,8 @@
     "solid2Version": "8.0.1",
     "category": "meta-frameworks",
     "family": null,
-    "downloadsWeekly": 400478,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 398510,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": "2026-12-16T12:46:19.090Z",
     "isArchived": false
@@ -41,8 +41,8 @@
     "solid2Version": null,
     "category": "ui-components",
     "family": null,
-    "downloadsWeekly": 179,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 198,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -55,8 +55,8 @@
     "solid2Version": null,
     "category": "other",
     "family": null,
-    "downloadsWeekly": 656,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 665,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -71,8 +71,8 @@
     "solid2Version": "3.1.2",
     "category": "styling",
     "family": null,
-    "downloadsWeekly": 2312,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 2391,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -85,8 +85,8 @@
     "solid2Version": null,
     "category": "ui-components",
     "family": null,
-    "downloadsWeekly": 110,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 121,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -99,8 +99,8 @@
     "solid2Version": null,
     "category": "ui-components",
     "family": null,
-    "downloadsWeekly": 98,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 115,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -113,8 +113,8 @@
     "solid2Version": null,
     "category": "forms",
     "family": null,
-    "downloadsWeekly": 2285,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 2490,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -129,8 +129,8 @@
     "solid2Version": "1.3.0",
     "category": "forms",
     "family": null,
-    "downloadsWeekly": 8133,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 7732,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": "2026-12-16T12:48:12.358Z",
     "isArchived": false
@@ -145,8 +145,8 @@
     "solid2Version": "2.0.2",
     "category": "forms",
     "family": null,
-    "downloadsWeekly": 68,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 69,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -162,8 +162,8 @@
     "solid2Version": "0.8.0",
     "category": "data-fetching",
     "family": null,
-    "downloadsWeekly": 33,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 35,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -178,8 +178,8 @@
     "solid2Version": "0.1.1",
     "category": "other",
     "family": null,
-    "downloadsWeekly": 57,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 59,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -194,8 +194,8 @@
     "solid2Version": "4.0.0-next.28",
     "category": "primitives",
     "family": null,
-    "downloadsWeekly": 606,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 672,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -213,8 +213,8 @@
     "solid2Version": "2.1.1",
     "category": "ui-components",
     "family": null,
-    "downloadsWeekly": 8189036,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 8170835,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": "@kobalte/core/accordion",
     "smokeAt": "2026-12-16T12:44:55.564Z",
     "isArchived": false
@@ -229,8 +229,8 @@
     "solid2Version": "0.2.1",
     "category": "ui-components",
     "family": null,
-    "downloadsWeekly": 1830,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 2112,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -243,8 +243,8 @@
     "solid2Version": null,
     "category": "forms",
     "family": null,
-    "downloadsWeekly": 25502,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 25619,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -257,8 +257,8 @@
     "solid2Version": null,
     "category": "ui-components",
     "family": null,
-    "downloadsWeekly": 2365,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 2374,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -273,8 +273,8 @@
     "solid2Version": "4.0.3",
     "category": "ui-components",
     "family": null,
-    "downloadsWeekly": 2054,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 2113,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": "2026-12-16T12:48:44.876Z",
     "isArchived": false
@@ -287,8 +287,8 @@
     "solid2Version": null,
     "category": "ui-components",
     "family": null,
-    "downloadsWeekly": 1348,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 1436,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -304,7 +304,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": 191,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -320,8 +320,8 @@
     "solid2Version": "2.1.0",
     "category": "ui-components",
     "family": null,
-    "downloadsWeekly": 4053,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 3031,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": "2026-12-16T12:48:23.741Z",
     "isArchived": false
@@ -336,8 +336,8 @@
     "solid2Version": "2.0.31",
     "category": "ui-components",
     "family": null,
-    "downloadsWeekly": 384,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 435,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -350,13 +350,13 @@
       "S"
     ],
     "verified": false,
-    "solid2Version": "3.0.0",
+    "solid2Version": "3.0.1",
     "category": "primitives",
     "family": "solid-primitives",
-    "downloadsWeekly": 10510724,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
-    "smokeTarget": "@solid-primitives/event-listener/import",
-    "smokeAt": "2026-12-16T12:45:48.213Z",
+    "downloadsWeekly": 10475555,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
+    "smokeTarget": null,
+    "smokeAt": null,
     "isArchived": false
   },
   {
@@ -372,8 +372,8 @@
     "solid2Version": "5.0.2",
     "category": "primitives",
     "family": "solid-primitives",
-    "downloadsWeekly": 7594407,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 7567570,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": "2026-12-16T12:45:10.175Z",
     "isArchived": false
@@ -383,18 +383,16 @@
     "status": "ready",
     "confidence": [
       "D",
-      "S",
-      "B",
-      "T"
+      "S"
     ],
-    "verified": true,
-    "solid2Version": "7.1.0",
+    "verified": false,
+    "solid2Version": "7.1.1",
     "category": "primitives",
     "family": "solid-primitives",
-    "downloadsWeekly": 10793392,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 10767982,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
-    "smokeAt": "2026-12-16T12:44:37.689Z",
+    "smokeAt": null,
     "isArchived": false
   },
   {
@@ -410,8 +408,8 @@
     "solid2Version": "2.0.0",
     "category": "other",
     "family": null,
-    "downloadsWeekly": 840308,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 831681,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": "2026-12-16T12:45:42.223Z",
     "isArchived": false
@@ -429,8 +427,8 @@
     "solid2Version": "2.0.1",
     "category": "routing",
     "family": null,
-    "downloadsWeekly": 1136383,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 1130681,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": "2026-12-16T12:45:25.071Z",
     "isArchived": false
@@ -443,8 +441,8 @@
     "solid2Version": null,
     "category": "meta-frameworks",
     "family": null,
-    "downloadsWeekly": 260888,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 257599,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -462,8 +460,8 @@
     "solid2Version": "1.0.1",
     "category": "devtools",
     "family": null,
-    "downloadsWeekly": 4611,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 4786,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": "2026-12-16T12:48:11.791Z",
     "isArchived": false
@@ -478,8 +476,8 @@
     "solid2Version": "0.8.10",
     "category": "testing",
     "family": null,
-    "downloadsWeekly": 839060,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 843880,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": "@solidjs/testing-library/import",
     "smokeAt": "2026-12-16T12:45:52.993Z",
     "isArchived": false
@@ -497,8 +495,8 @@
     "solid2Version": "3.0.1",
     "category": "build-tools",
     "family": null,
-    "downloadsWeekly": 696439,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 694551,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": "2026-12-16T12:46:19.176Z",
     "isArchived": false
@@ -511,8 +509,8 @@
     "solid2Version": null,
     "category": "forms",
     "family": null,
-    "downloadsWeekly": 240,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 246,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -525,8 +523,8 @@
     "solid2Version": null,
     "category": "data-fetching",
     "family": null,
-    "downloadsWeekly": 74,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 71,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -539,8 +537,8 @@
     "solid2Version": null,
     "category": "ui-components",
     "family": "suid",
-    "downloadsWeekly": 3502,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 3733,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -556,8 +554,8 @@
     "solid2Version": "0.3.12",
     "category": "data-fetching",
     "family": null,
-    "downloadsWeekly": 8631,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 8113,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": "2026-12-16T12:47:57.863Z",
     "isArchived": false
@@ -572,8 +570,8 @@
     "solid2Version": "1.33.5",
     "category": "forms",
     "family": null,
-    "downloadsWeekly": 53314,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 52474,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": "2026-12-16T12:47:39.300Z",
     "isArchived": false
@@ -588,8 +586,8 @@
     "solid2Version": "6.0.0-rc.6",
     "category": "data-fetching",
     "family": "tanstack",
-    "downloadsWeekly": 635771,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 628818,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -604,8 +602,8 @@
     "solid2Version": "2.0.0-rc.12",
     "category": "routing",
     "family": null,
-    "downloadsWeekly": 298140,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 298885,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -621,8 +619,8 @@
     "solid2Version": "1.170.1",
     "category": "meta-frameworks",
     "family": null,
-    "downloadsWeekly": 199023,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 196662,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": "2026-12-16T12:47:44.693Z",
     "isArchived": false
@@ -637,8 +635,8 @@
     "solid2Version": "9.3.1",
     "category": "ui-components",
     "family": null,
-    "downloadsWeekly": 94807,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": 93224,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": "2026-12-16T12:47:15.670Z",
     "isArchived": false
@@ -652,7 +650,7 @@
     "category": "other",
     "family": "tanstack",
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -666,7 +664,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -680,7 +678,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -694,7 +692,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -710,7 +708,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -724,7 +722,7 @@
     "category": "data-fetching",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -738,7 +736,7 @@
     "category": "data-fetching",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -754,7 +752,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -768,7 +766,7 @@
     "category": "build-tools",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -782,7 +780,7 @@
     "category": "build-tools",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -796,7 +794,7 @@
     "category": "primitives",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -810,7 +808,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -826,7 +824,7 @@
     "category": "state",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -840,7 +838,7 @@
     "category": "styling",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -857,7 +855,7 @@
     "category": "build-tools",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -871,7 +869,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -885,7 +883,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -899,7 +897,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -913,7 +911,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -927,7 +925,7 @@
     "category": "other",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -944,7 +942,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -958,7 +956,7 @@
     "category": "other",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": true
@@ -974,7 +972,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -990,7 +988,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1004,7 +1002,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1020,7 +1018,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1034,7 +1032,7 @@
     "category": "primitives",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1048,7 +1046,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1062,7 +1060,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1075,8 +1073,8 @@
     "solid2Version": null,
     "category": "primitives",
     "family": null,
-    "downloadsWeekly": 1883,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": null,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1090,7 +1088,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1104,7 +1102,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1118,7 +1116,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1132,7 +1130,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1147,8 +1145,8 @@
     "solid2Version": "0.3.0",
     "category": "data-fetching",
     "family": null,
-    "downloadsWeekly": 784,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": null,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1162,7 +1160,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1176,7 +1174,7 @@
     "category": "primitives",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1190,7 +1188,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1204,7 +1202,7 @@
     "category": "forms",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1220,7 +1218,7 @@
     "category": "forms",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1234,7 +1232,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1248,7 +1246,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1262,7 +1260,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1278,7 +1276,7 @@
     "category": "other",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1294,8 +1292,8 @@
     "solid2Version": "2.0.0",
     "category": "ui-components",
     "family": null,
-    "downloadsWeekly": 35375,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": null,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1311,7 +1309,7 @@
     "category": "forms",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1325,7 +1323,7 @@
     "category": "forms",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1341,7 +1339,7 @@
     "category": "build-tools",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1355,7 +1353,7 @@
     "category": "primitives",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1370,8 +1368,8 @@
     "solid2Version": "1.13.0",
     "category": "ui-components",
     "family": null,
-    "downloadsWeekly": 1585,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": null,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1387,7 +1385,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1401,7 +1399,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1418,7 +1416,7 @@
     "category": "build-tools",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1432,7 +1430,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1449,7 +1447,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1463,7 +1461,7 @@
     "category": "build-tools",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1477,7 +1475,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1491,7 +1489,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1504,8 +1502,8 @@
     "solid2Version": null,
     "category": "state",
     "family": null,
-    "downloadsWeekly": 72,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": null,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": true
@@ -1522,7 +1520,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1536,7 +1534,7 @@
     "category": "primitives",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1550,7 +1548,7 @@
     "category": "primitives",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1566,7 +1564,7 @@
     "category": "build-tools",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1579,8 +1577,8 @@
     "solid2Version": null,
     "category": "ui-components",
     "family": null,
-    "downloadsWeekly": 283,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": null,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1596,8 +1594,8 @@
     "solid2Version": "2.0.0",
     "category": "ui-components",
     "family": null,
-    "downloadsWeekly": 363,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": null,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1611,7 +1609,7 @@
     "category": "state",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1625,7 +1623,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1639,7 +1637,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1656,7 +1654,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1670,7 +1668,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1684,7 +1682,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1698,7 +1696,7 @@
     "category": "styling",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1712,7 +1710,7 @@
     "category": "styling",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1728,7 +1726,7 @@
     "category": "data-fetching",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1744,7 +1742,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1758,7 +1756,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1775,7 +1773,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1789,7 +1787,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1803,7 +1801,7 @@
     "category": "primitives",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1817,7 +1815,7 @@
     "category": "primitives",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1831,7 +1829,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1846,8 +1844,8 @@
     "solid2Version": "1.5.0",
     "category": "state",
     "family": null,
-    "downloadsWeekly": 6704,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "downloadsWeekly": null,
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1864,7 +1862,7 @@
     "category": "build-tools",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1881,7 +1879,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1895,7 +1893,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1911,7 +1909,7 @@
     "category": "ui-components",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1925,7 +1923,7 @@
     "category": "build-tools",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false
@@ -1942,7 +1940,7 @@
     "category": "build-tools",
     "family": null,
     "downloadsWeekly": null,
-    "checkedAt": "2026-12-18T09:38:42.555Z",
+    "checkedAt": "2026-12-19T09:15:19.484Z",
     "smokeTarget": null,
     "smokeAt": null,
     "isArchived": false

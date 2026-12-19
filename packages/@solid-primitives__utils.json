@@ -6,7 +6,7 @@
   "repository": "https://github.com/solidjs-community/solid-primitives",
   "lines": [
     {
-      "version": "7.1.0",
+      "version": "7.1.1",
       "tag": "latest",
       "stability": "stable",
       "phase": "stable",
@@ -14,6 +14,18 @@
       "parsed": true,
       "admitsSolid2": true,
       "clean": true,
+      "publishedAt": "2026-12-18T17:34:19.643Z",
+      "deprecated": false
+    },
+    {
+      "version": "7.1.0",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
       "publishedAt": "2026-12-12T12:13:44.448Z",
       "deprecated": false
     },
@@ -111,18 +123,6 @@
       "admitsSolid2": true,
       "clean": null,
       "publishedAt": "2026-07-04T20:05:01.165Z",
-      "deprecated": false
-    },
-    {
-      "version": "7.0.0-next.0",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "next",
-      "solidRange": "^2.0.0-beta.15",
-      "parsed": true,
-      "admitsSolid2": true,
-      "clean": null,
-      "publishedAt": "2026-06-26T03:59:38.879Z",
       "deprecated": false
     },
     {
@@ -229,20 +229,20 @@
   },
   "attestations": [],
   "smoke": {
-    "import": true,
-    "build": true,
-    "types": true
+    "import": null,
+    "build": null,
+    "types": null
   },
-  "smokeAt": "2026-12-16T12:44:37.689Z",
+  "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-18T09:38:42.555Z",
+  "checkedAt": "2026-12-19T09:15:19.484Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 10793392,
+  "downloadsWeekly": 10767982,
   "links": {
     "npm": "https://www.npmjs.com/package/@solid-primitives/utils",
     "repository": "https://github.com/solidjs-community/solid-primitives",
@@ -251,18 +251,14 @@
   "status": "ready",
   "confidence": [
     "D",
-    "S",
-    "B",
-    "T"
+    "S"
   ],
-  "verified": true,
+  "verified": false,
   "reasons": [
-    "Stable release 7.1.0 admits Solid 2 (`^2.0.0`).",
-    "Static scan of the published code found no removed Solid 1 APIs.",
-    "The package imported successfully in a Solid 2 sandbox."
+    "Stable release 7.1.1 admits Solid 2 (`^2.0.0`).",
+    "Static scan of the published code found no removed Solid 1 APIs."
   ],
-  "recommendedVersion": "7.1.0",
-  "solid2Version": "7.1.0",
-  "solid2Tag": "latest",
-  "smokeTarget": null
+  "recommendedVersion": "7.1.1",
+  "solid2Version": "7.1.1",
+  "solid2Tag": "latest"
 }

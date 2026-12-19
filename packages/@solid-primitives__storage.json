@@ -211,14 +211,14 @@
   },
   "smokeAt": "2026-12-16T12:45:10.175Z",
   "shipsTypes": true,
-  "checkedAt": "2026-12-18T09:38:42.555Z",
+  "checkedAt": "2026-12-19T09:15:19.484Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 7594407,
+  "downloadsWeekly": 7567570,
   "links": {
     "npm": "https://www.npmjs.com/package/@solid-primitives/storage",
     "repository": "https://github.com/solidjs-community/solid-primitives",
