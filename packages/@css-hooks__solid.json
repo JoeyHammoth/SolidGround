@@ -6,8 +6,68 @@
   "repository": "https://github.com/css-hooks/css-hooks",
   "lines": [
     {
-      "version": "4.1.0-next.0",
+      "version": "4.1.0-next.5",
       "tag": "next",
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": null,
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-19T13:46:59.713Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.1.0-next.4",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": null,
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-19T13:21:42.702Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.1.0-next.3",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": null,
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-19T12:37:42.053Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.1.0-next.2",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": null,
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-19T12:06:31.165Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.1.0-next.1",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "next",
+      "solidRange": null,
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-19T12:03:36.928Z",
+      "deprecated": false
+    },
+    {
+      "version": "4.1.0-next.0",
+      "tag": null,
       "stability": "prerelease",
       "phase": "next",
       "solidRange": null,
@@ -66,30 +126,6 @@
       "deprecated": false
     },
     {
-      "version": "4.0.1-next.1",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "next",
-      "solidRange": null,
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-12-06T13:49:02.733Z",
-      "deprecated": false
-    },
-    {
-      "version": "4.0.1-next.0",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "next",
-      "solidRange": null,
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-12-06T12:34:14.820Z",
-      "deprecated": false
-    },
-    {
       "version": "4.0.0",
       "tag": "latest",
       "stability": "stable",
@@ -99,30 +135,6 @@
       "admitsSolid2": false,
       "clean": true,
       "publishedAt": "2026-12-01T01:42:55.856Z",
-      "deprecated": false
-    },
-    {
-      "version": "4.0.0-next.113",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "next",
-      "solidRange": null,
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-11-29T22:49:18.027Z",
-      "deprecated": false
-    },
-    {
-      "version": "4.0.0-next.112",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "next",
-      "solidRange": null,
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-11-29T21:05:55.581Z",
       "deprecated": false
     },
     {
@@ -187,14 +199,14 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-19T09:15:19.484Z",
+  "checkedAt": "2026-12-20T09:24:59.828Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 2391,
+  "downloadsWeekly": 3208,
   "links": {
     "npm": "https://www.npmjs.com/package/@css-hooks/solid",
     "repository": "https://github.com/css-hooks/css-hooks",

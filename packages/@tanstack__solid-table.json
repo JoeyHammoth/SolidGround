@@ -175,14 +175,14 @@
   },
   "smokeAt": "2026-12-16T12:47:15.670Z",
   "shipsTypes": true,
-  "checkedAt": "2026-12-19T09:15:19.484Z",
+  "checkedAt": "2026-12-20T09:24:59.828Z",
   "tested": {
     "solid": "2.0.5",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 93224,
+  "downloadsWeekly": 83723,
   "links": {
     "npm": "https://www.npmjs.com/package/@tanstack/solid-table",
     "repository": "https://github.com/TanStack/table",
