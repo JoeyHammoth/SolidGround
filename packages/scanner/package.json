@@ -14,8 +14,8 @@
   },
   "dependencies": {
     "@solid-ground/schema": "workspace:*",
-    "es-module-lexer": "^3.0.5",
-    "tar": "^8.1.4",
+    "es-module-lexer": "^3.0.6",
+    "tar": "^8.1.8",
     "yaml": "^2.6.1"
   }
 }
