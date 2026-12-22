@@ -6,8 +6,20 @@
   "repository": "https://github.com/TanStack/query",
   "lines": [
     {
-      "version": "6.0.0-rc.6",
+      "version": "6.0.0-rc.7",
       "tag": "rc",
+      "stability": "prerelease",
+      "phase": "rc",
+      "solidRange": "^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-12-21T18:15:20.540Z",
+      "deprecated": false
+    },
+    {
+      "version": "6.0.0-rc.6",
+      "tag": null,
       "stability": "prerelease",
       "phase": "rc",
       "solidRange": "^2.0.0",
@@ -114,18 +126,6 @@
       "deprecated": false
     },
     {
-      "version": "6.0.0-beta.6",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "beta",
-      "solidRange": ">=2.0.0-beta.0 <3.0.0",
-      "parsed": true,
-      "admitsSolid2": true,
-      "clean": null,
-      "publishedAt": "2026-07-22T00:54:49.481Z",
-      "deprecated": false
-    },
-    {
       "version": "6.0.0-alpha.2",
       "tag": "alpha",
       "stability": "prerelease",
@@ -175,7 +175,7 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-21T10:38:06.110Z",
+  "checkedAt": "2026-12-22T10:16:30.630Z",
   "tested": {
     "solid": "2.0.6",
     "solidNext": "2.0.0-rc.23",
@@ -194,10 +194,10 @@
   ],
   "verified": false,
   "reasons": [
-    "Only a prerelease line admits Solid 2: 6.0.0-rc.6 (dist-tag rc).",
+    "Only a prerelease line admits Solid 2: 6.0.0-rc.7 (dist-tag rc).",
     "The newest stable release is 5.108.9 with `^1.6.0`, which does not admit Solid 2."
   ],
-  "recommendedVersion": "6.0.0-rc.6",
-  "solid2Version": "6.0.0-rc.6",
+  "recommendedVersion": "6.0.0-rc.7",
+  "solid2Version": "6.0.0-rc.7",
   "solid2Tag": "rc"
 }

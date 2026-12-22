@@ -1,3 +1,7 @@
+{"schemaVersion":1,"name":"@better-captcha/solidjs","at":"2026-12-22T10:16:30.630Z","kind":"status","from":"blocked","to":"ready"}
+{"schemaVersion":1,"name":"@pdfslick/solid","at":"2026-12-22T10:16:30.630Z","kind":"version","from":"4.0.3","to":"5.0.1"}
+{"schemaVersion":1,"name":"@tanstack/solid-query","at":"2026-12-22T10:16:30.630Z","kind":"version","from":"6.0.0-rc.6","to":"6.0.0-rc.7"}
+{"schemaVersion":1,"name":"@tanstack/solid-table","at":"2026-12-22T10:16:30.630Z","kind":"version","from":"9.3.3","to":"9.3.5"}
 {"schemaVersion":1,"name":"@tanstack/solid-table","at":"2026-12-21T10:38:06.110Z","kind":"version","from":"9.3.1","to":"9.3.3"}
 {"schemaVersion":1,"name":"solid-js","at":"2026-12-20T13:12:53.108Z","kind":"solid","from":"2.0.5","to":"2.0.6"}
 {"schemaVersion":1,"name":"@solid-primitives/event-listener","at":"2026-12-19T09:15:19.484Z","kind":"version","from":"3.0.0","to":"3.0.1"}
