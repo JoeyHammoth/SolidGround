@@ -127,14 +127,14 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-22T10:16:30.630Z",
+  "checkedAt": "2026-12-23T10:03:31.137Z",
   "tested": {
     "solid": "2.0.6",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 159,
+  "downloadsWeekly": 142,
   "links": {
     "npm": "https://www.npmjs.com/package/@srsholmes/solid-code-input",
     "repository": "https://github.com/srsholmes/solid-code-input",
