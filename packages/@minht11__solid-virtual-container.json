@@ -79,14 +79,14 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-23T10:03:31.137Z",
+  "checkedAt": "2026-12-24T10:25:27.877Z",
   "tested": {
     "solid": "2.0.6",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 2457,
+  "downloadsWeekly": 2604,
   "links": {
     "npm": "https://www.npmjs.com/package/@minht11/solid-virtual-container",
     "repository": "https://github.com/minht11/solid-virtual-container",

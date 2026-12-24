@@ -150,7 +150,7 @@
       "deprecated": false
     },
     {
-      "version": "1.170.44",
+      "version": "1.171.1",
       "tag": "latest",
       "stability": "stable",
       "phase": "stable",
@@ -158,7 +158,7 @@
       "parsed": true,
       "admitsSolid2": false,
       "clean": true,
-      "publishedAt": "2026-12-05T18:59:27.800Z",
+      "publishedAt": "2026-12-23T18:21:39.733Z",
       "deprecated": false
     },
     {
@@ -187,14 +187,14 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-23T10:03:31.137Z",
+  "checkedAt": "2026-12-24T10:25:27.877Z",
   "tested": {
     "solid": "2.0.6",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 260339,
+  "downloadsWeekly": 281562,
   "links": {
     "npm": "https://www.npmjs.com/package/@tanstack/solid-router",
     "repository": "https://github.com/TanStack/router",
@@ -207,7 +207,7 @@
   "verified": false,
   "reasons": [
     "Only a prerelease line admits Solid 2: 2.0.0-rc.12 (dist-tag rc).",
-    "The newest stable release is 1.170.44 with `^1.9.10`, which does not admit Solid 2."
+    "The newest stable release is 1.171.1 with `^1.9.10`, which does not admit Solid 2."
   ],
   "recommendedVersion": "2.0.0-rc.12",
   "solid2Version": "2.0.0-rc.12",

@@ -6,7 +6,7 @@
   "repository": "https://github.com/kobaltedev/kobalte",
   "lines": [
     {
-      "version": "2.1.1",
+      "version": "2.1.2",
       "tag": "latest",
       "stability": "stable",
       "phase": "stable",
@@ -14,6 +14,18 @@
       "parsed": true,
       "admitsSolid2": true,
       "clean": true,
+      "publishedAt": "2026-12-23T13:58:57.674Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.1.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
       "publishedAt": "2026-12-14T01:22:38.124Z",
       "deprecated": false
     },
@@ -139,14 +151,14 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-23T10:03:31.137Z",
+  "checkedAt": "2026-12-24T10:25:27.877Z",
   "tested": {
     "solid": "2.0.6",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 8051503,
+  "downloadsWeekly": 8126610,
   "links": {
     "npm": "https://www.npmjs.com/package/@kobalte/core",
     "repository": "https://github.com/kobaltedev/kobalte",
@@ -159,10 +171,10 @@
   ],
   "verified": false,
   "reasons": [
-    "Stable release 2.1.1 admits Solid 2 (`^2.0.0`).",
+    "Stable release 2.1.2 admits Solid 2 (`^2.0.0`).",
     "Static scan of the published code found no removed Solid 1 APIs."
   ],
-  "recommendedVersion": "2.1.1",
-  "solid2Version": "2.1.1",
+  "recommendedVersion": "2.1.2",
+  "solid2Version": "2.1.2",
   "solid2Tag": "latest"
 }

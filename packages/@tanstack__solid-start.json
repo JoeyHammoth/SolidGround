@@ -150,7 +150,7 @@
       "deprecated": false
     },
     {
-      "version": "1.170.1",
+      "version": "1.170.3",
       "tag": "latest",
       "stability": "stable",
       "phase": "stable",
@@ -158,7 +158,7 @@
       "parsed": true,
       "admitsSolid2": true,
       "clean": true,
-      "publishedAt": "2026-12-05T18:59:27.699Z",
+      "publishedAt": "2026-12-23T18:19:38.537Z",
       "deprecated": false
     },
     {
@@ -187,14 +187,14 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-23T10:03:31.137Z",
+  "checkedAt": "2026-12-24T10:25:27.877Z",
   "tested": {
     "solid": "2.0.6",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 154950,
+  "downloadsWeekly": 150910,
   "links": {
     "npm": "https://www.npmjs.com/package/@tanstack/solid-start",
     "repository": "https://github.com/TanStack/router",
@@ -207,10 +207,10 @@
   ],
   "verified": false,
   "reasons": [
-    "Stable release 1.170.1 admits Solid 2 (`>=1.0.0`).",
+    "Stable release 1.170.3 admits Solid 2 (`>=1.0.0`).",
     "Static scan of the published code found no removed Solid 1 APIs."
   ],
-  "recommendedVersion": "1.170.1",
-  "solid2Version": "1.170.1",
+  "recommendedVersion": "1.170.3",
+  "solid2Version": "1.170.3",
   "solid2Tag": "latest"
 }

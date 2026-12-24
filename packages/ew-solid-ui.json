@@ -3,11 +3,47 @@
   "name": "ew-solid-ui",
   "family": null,
   "category": "ui-components",
-  "repository": "https://github.com/eveningwater/ew-solid-ui",
+  "repository": "https://github.com/ew-solid-ui/ew-solid-ui",
   "lines": [
     {
-      "version": "0.0.13-nightly.20261217",
+      "version": "0.0.14-beta.1",
+      "tag": "beta",
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-24T09:37:11.918Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.13",
+      "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2026-12-23T13:31:05.386Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.13-nightly.20261223",
       "tag": "nightly",
+      "stability": "prerelease",
+      "phase": "dev",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-23T22:47:06.495Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.13-nightly.20261217",
+      "tag": null,
       "stability": "prerelease",
       "phase": "dev",
       "solidRange": "^1.9.0",
@@ -55,7 +91,7 @@
     },
     {
       "version": "0.0.13-beta.12",
-      "tag": "beta",
+      "tag": null,
       "stability": "prerelease",
       "phase": "beta",
       "solidRange": "^1.9.0",
@@ -88,54 +124,6 @@
       "clean": null,
       "publishedAt": "2026-12-17T08:28:32.714Z",
       "deprecated": false
-    },
-    {
-      "version": "0.0.13-beta.9",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "beta",
-      "solidRange": "^1.9.0",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-12-17T07:51:20.765Z",
-      "deprecated": false
-    },
-    {
-      "version": "0.0.13-beta.8",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "beta",
-      "solidRange": "^1.9.0",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-12-17T05:29:05.120Z",
-      "deprecated": false
-    },
-    {
-      "version": "0.0.13-beta.7",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "beta",
-      "solidRange": "^1.9.0",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-12-16T09:43:34.366Z",
-      "deprecated": false
-    },
-    {
-      "version": "0.0.12",
-      "tag": "latest",
-      "stability": "stable",
-      "phase": "stable",
-      "solidRange": "^1.9.0",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": false,
-      "publishedAt": "2026-12-10T08:51:15.148Z",
-      "deprecated": false
     }
   ],
   "upstream": {
@@ -151,7 +139,7 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-23T10:03:31.137Z",
+  "checkedAt": "2026-12-24T10:25:27.877Z",
   "tested": {
     "solid": "2.0.6",
     "solidNext": "2.0.0-rc.23",
@@ -161,15 +149,15 @@
   "downloadsWeekly": null,
   "links": {
     "npm": "https://www.npmjs.com/package/ew-solid-ui",
-    "repository": "https://github.com/eveningwater/ew-solid-ui",
+    "repository": "https://github.com/ew-solid-ui/ew-solid-ui",
     "migration": "https://docs.solidjs.com/migration/from-solid-1"
   },
   "status": "blocked",
   "confidence": [],
   "verified": false,
   "reasons": [
-    "The newest stable release 0.0.12 declares `^1.9.0` and does not admit Solid 2.",
-    "Published code in 0.0.12 imports APIs that Solid 2 removed (see static findings)."
+    "The newest stable release 0.0.13 declares `^1.9.0` and does not admit Solid 2.",
+    "Published code in 0.0.13 imports APIs that Solid 2 removed (see static findings)."
   ],
   "recommendedVersion": null,
   "solid2Version": null,
