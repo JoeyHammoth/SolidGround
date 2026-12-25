@@ -1,3 +1,5 @@
+{"schemaVersion":1,"name":"@tanstack/solid-table","at":"2026-12-25T10:35:56.025Z","kind":"version","from":"9.3.7","to":"9.3.8"}
+{"schemaVersion":1,"name":"solid-bootstrap","at":"2026-12-25T10:35:56.025Z","kind":"version","from":"1.0.21","to":"2.0.0"}
 {"schemaVersion":1,"name":"@kobalte/core","at":"2026-12-24T10:25:27.877Z","kind":"version","from":"2.1.1","to":"2.1.2"}
 {"schemaVersion":1,"name":"@tanstack/solid-start","at":"2026-12-24T10:25:27.877Z","kind":"version","from":"1.170.1","to":"1.170.3"}
 {"schemaVersion":1,"name":"@tanstack/solid-table","at":"2026-12-23T10:03:31.137Z","kind":"version","from":"9.3.5","to":"9.3.7"}

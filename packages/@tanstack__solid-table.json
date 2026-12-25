@@ -6,7 +6,7 @@
   "repository": "https://github.com/TanStack/table",
   "lines": [
     {
-      "version": "9.3.7",
+      "version": "9.3.8",
       "tag": "latest",
       "stability": "stable",
       "phase": "stable",
@@ -14,6 +14,18 @@
       "parsed": true,
       "admitsSolid2": true,
       "clean": false,
+      "publishedAt": "2026-12-25T03:53:42.853Z",
+      "deprecated": false
+    },
+    {
+      "version": "9.3.7",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.3",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
       "publishedAt": "2026-12-22T21:00:06.460Z",
       "deprecated": false
     },
@@ -114,18 +126,6 @@
       "deprecated": false
     },
     {
-      "version": "9.2.5",
-      "tag": null,
-      "stability": "stable",
-      "phase": "stable",
-      "solidRange": ">=1.3",
-      "parsed": true,
-      "admitsSolid2": true,
-      "clean": null,
-      "publishedAt": "2026-10-04T04:21:06.821Z",
-      "deprecated": false
-    },
-    {
       "version": "9.0.0-beta.80",
       "tag": "beta",
       "stability": "prerelease",
@@ -175,14 +175,14 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-24T10:25:27.877Z",
+  "checkedAt": "2026-12-25T10:35:56.025Z",
   "tested": {
     "solid": "2.0.6",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 77500,
+  "downloadsWeekly": 67068,
   "links": {
     "npm": "https://www.npmjs.com/package/@tanstack/solid-table",
     "repository": "https://github.com/TanStack/table",
@@ -194,10 +194,10 @@
   ],
   "verified": false,
   "reasons": [
-    "Stable release 9.3.6 admits Solid 2 (`>=1.3`).",
+    "Stable release 9.3.7 admits Solid 2 (`>=1.3`).",
     "The published code has not been statically scanned yet."
   ],
-  "recommendedVersion": "9.3.7",
-  "solid2Version": "9.3.7",
+  "recommendedVersion": "9.3.8",
+  "solid2Version": "9.3.8",
   "solid2Tag": "latest"
 }

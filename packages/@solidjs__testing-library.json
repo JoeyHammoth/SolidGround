@@ -139,14 +139,14 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-24T10:25:27.877Z",
+  "checkedAt": "2026-12-25T10:35:56.025Z",
   "tested": {
     "solid": "2.0.6",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 848437,
+  "downloadsWeekly": 845614,
   "links": {
     "npm": "https://www.npmjs.com/package/@solidjs/testing-library",
     "repository": "https://github.com/solidjs/solid-testing-library",
