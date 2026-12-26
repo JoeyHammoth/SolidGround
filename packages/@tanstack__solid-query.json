@@ -138,7 +138,7 @@
       "deprecated": false
     },
     {
-      "version": "5.108.9",
+      "version": "5.108.10",
       "tag": "latest",
       "stability": "stable",
       "phase": "stable",
@@ -146,7 +146,7 @@
       "parsed": true,
       "admitsSolid2": false,
       "clean": false,
-      "publishedAt": "2026-12-18T18:46:04.361Z",
+      "publishedAt": "2026-12-25T18:56:24.087Z",
       "deprecated": false
     },
     {
@@ -175,14 +175,14 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-25T10:35:56.025Z",
+  "checkedAt": "2026-12-26T10:01:39.899Z",
   "tested": {
     "solid": "2.0.6",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 608187,
+  "downloadsWeekly": 587933,
   "links": {
     "npm": "https://www.npmjs.com/package/@tanstack/solid-query",
     "repository": "https://github.com/TanStack/query",
@@ -195,7 +195,7 @@
   "verified": false,
   "reasons": [
     "Only a prerelease line admits Solid 2: 6.0.0-rc.7 (dist-tag rc).",
-    "The newest stable release is 5.108.9 with `^1.6.0`, which does not admit Solid 2."
+    "The newest stable release is 5.108.10 with `^1.6.0`, which does not admit Solid 2."
   ],
   "recommendedVersion": "6.0.0-rc.7",
   "solid2Version": "6.0.0-rc.7",

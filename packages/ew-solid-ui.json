@@ -6,8 +6,20 @@
   "repository": "https://github.com/ew-solid-ui/ew-solid-ui",
   "lines": [
     {
-      "version": "0.0.14-nightly.20261224",
+      "version": "0.0.14-nightly.20261225",
       "tag": "nightly",
+      "stability": "prerelease",
+      "phase": "dev",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-25T22:36:36.835Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.14-nightly.20261224",
+      "tag": null,
       "stability": "prerelease",
       "phase": "dev",
       "solidRange": "^1.9.0",
@@ -18,8 +30,56 @@
       "deprecated": false
     },
     {
-      "version": "0.0.14-beta.1",
+      "version": "0.0.14-beta.5",
       "tag": "beta",
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-26T09:07:16.258Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.14-beta.4",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-26T08:49:18.391Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.14-beta.3",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-26T08:05:53.123Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.14-beta.2",
+      "tag": null,
+      "stability": "prerelease",
+      "phase": "beta",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2026-12-25T14:21:26.832Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.14-beta.1",
+      "tag": null,
       "stability": "prerelease",
       "phase": "beta",
       "solidRange": "^1.9.0",
@@ -64,66 +124,6 @@
       "clean": null,
       "publishedAt": "2026-12-17T21:55:46.909Z",
       "deprecated": false
-    },
-    {
-      "version": "0.0.13-nightly.20261216",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "dev",
-      "solidRange": "^1.9.0",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-12-16T08:32:50.166Z",
-      "deprecated": false
-    },
-    {
-      "version": "0.0.13-nightly.20261215",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "dev",
-      "solidRange": "^1.9.0",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-12-15T13:48:59.137Z",
-      "deprecated": false
-    },
-    {
-      "version": "0.0.13-nightly.20261214",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "dev",
-      "solidRange": "^1.9.0",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-12-14T07:30:20.832Z",
-      "deprecated": false
-    },
-    {
-      "version": "0.0.13-beta.12",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "beta",
-      "solidRange": "^1.9.0",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-12-23T09:45:07.363Z",
-      "deprecated": false
-    },
-    {
-      "version": "0.0.13-beta.11",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "beta",
-      "solidRange": "^1.9.0",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-12-23T06:49:53.295Z",
-      "deprecated": false
     }
   ],
   "upstream": {
@@ -139,7 +139,7 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-25T10:35:56.025Z",
+  "checkedAt": "2026-12-26T10:01:39.899Z",
   "tested": {
     "solid": "2.0.6",
     "solidNext": "2.0.0-rc.23",

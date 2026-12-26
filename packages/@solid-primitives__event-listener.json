@@ -6,7 +6,7 @@
   "repository": "https://github.com/solidjs-community/solid-primitives",
   "lines": [
     {
-      "version": "3.0.1",
+      "version": "3.0.2",
       "tag": "latest",
       "stability": "stable",
       "phase": "stable",
@@ -14,6 +14,18 @@
       "parsed": true,
       "admitsSolid2": true,
       "clean": true,
+      "publishedAt": "2026-12-25T14:45:28.632Z",
+      "deprecated": false
+    },
+    {
+      "version": "3.0.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
       "publishedAt": "2026-12-18T17:36:53.516Z",
       "deprecated": false
     },
@@ -114,18 +126,6 @@
       "deprecated": false
     },
     {
-      "version": "3.0.0-next.1",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "next",
-      "solidRange": "^2.0.0-beta.15",
-      "parsed": true,
-      "admitsSolid2": true,
-      "clean": null,
-      "publishedAt": "2026-07-04T20:04:56.752Z",
-      "deprecated": false
-    },
-    {
       "version": "2.4.8",
       "tag": "solid-1",
       "stability": "stable",
@@ -187,14 +187,14 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-25T10:35:56.025Z",
+  "checkedAt": "2026-12-26T10:01:39.899Z",
   "tested": {
     "solid": "2.0.6",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 9888215,
+  "downloadsWeekly": 9377211,
   "links": {
     "npm": "https://www.npmjs.com/package/@solid-primitives/event-listener",
     "repository": "https://github.com/solidjs-community/solid-primitives",
@@ -207,10 +207,10 @@
   ],
   "verified": false,
   "reasons": [
-    "Stable release 3.0.1 admits Solid 2 (`^2.0.0`).",
+    "Stable release 3.0.2 admits Solid 2 (`^2.0.0`).",
     "Static scan of the published code found no removed Solid 1 APIs."
   ],
-  "recommendedVersion": "3.0.1",
-  "solid2Version": "3.0.1",
+  "recommendedVersion": "3.0.2",
+  "solid2Version": "3.0.2",
   "solid2Tag": "latest"
 }
