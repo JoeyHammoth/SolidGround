@@ -6,7 +6,7 @@
   "repository": "https://github.com/solidjs-community/solid-primitives",
   "lines": [
     {
-      "version": "7.1.1",
+      "version": "7.1.3",
       "tag": "latest",
       "stability": "stable",
       "phase": "stable",
@@ -14,6 +14,30 @@
       "parsed": true,
       "admitsSolid2": true,
       "clean": true,
+      "publishedAt": "2026-12-28T17:14:27.146Z",
+      "deprecated": false
+    },
+    {
+      "version": "7.1.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
+      "publishedAt": "2026-12-28T14:27:20.790Z",
+      "deprecated": false
+    },
+    {
+      "version": "7.1.1",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
       "publishedAt": "2026-12-18T17:34:19.643Z",
       "deprecated": false
     },
@@ -99,30 +123,6 @@
       "admitsSolid2": true,
       "clean": null,
       "publishedAt": "2026-07-20T12:51:48.632Z",
-      "deprecated": false
-    },
-    {
-      "version": "7.0.0-next.2",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "next",
-      "solidRange": "^2.0.0-beta.20",
-      "parsed": true,
-      "admitsSolid2": true,
-      "clean": null,
-      "publishedAt": "2026-07-18T15:41:54.555Z",
-      "deprecated": false
-    },
-    {
-      "version": "7.0.0-next.1",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "next",
-      "solidRange": "^2.0.0-beta.15",
-      "parsed": true,
-      "admitsSolid2": true,
-      "clean": null,
-      "publishedAt": "2026-07-04T20:05:01.165Z",
       "deprecated": false
     },
     {
@@ -235,14 +235,14 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-28T11:33:10.957Z",
+  "checkedAt": "2026-12-29T11:00:06.218Z",
   "tested": {
     "solid": "2.0.6",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 9883084,
+  "downloadsWeekly": 9729698,
   "links": {
     "npm": "https://www.npmjs.com/package/@solid-primitives/utils",
     "repository": "https://github.com/solidjs-community/solid-primitives",
@@ -255,10 +255,10 @@
   ],
   "verified": false,
   "reasons": [
-    "Stable release 7.1.1 admits Solid 2 (`^2.0.0`).",
+    "Stable release 7.1.3 admits Solid 2 (`^2.0.0`).",
     "Static scan of the published code found no removed Solid 1 APIs."
   ],
-  "recommendedVersion": "7.1.1",
-  "solid2Version": "7.1.1",
+  "recommendedVersion": "7.1.3",
+  "solid2Version": "7.1.3",
   "solid2Tag": "latest"
 }

@@ -6,7 +6,7 @@
   "repository": "https://github.com/kobaltedev/kobalte",
   "lines": [
     {
-      "version": "2.1.2",
+      "version": "2.2.0",
       "tag": "latest",
       "stability": "stable",
       "phase": "stable",
@@ -14,6 +14,18 @@
       "parsed": true,
       "admitsSolid2": true,
       "clean": true,
+      "publishedAt": "2026-12-28T20:45:56.312Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.1.2",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^2.0.0",
+      "parsed": true,
+      "admitsSolid2": true,
+      "clean": null,
       "publishedAt": "2026-12-23T13:58:57.674Z",
       "deprecated": false
     },
@@ -114,18 +126,6 @@
       "deprecated": false
     },
     {
-      "version": "2.0.0-alpha.0",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "alpha",
-      "solidRange": "2.0.0-rc.0",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-08-13T12:06:00.475Z",
-      "deprecated": false
-    },
-    {
       "version": "0.13.15",
       "tag": null,
       "stability": "stable",
@@ -150,15 +150,15 @@
     "types": null
   },
   "smokeAt": null,
-  "shipsTypes": true,
-  "checkedAt": "2026-12-28T11:33:10.957Z",
+  "shipsTypes": false,
+  "checkedAt": "2026-12-29T11:00:06.218Z",
   "tested": {
     "solid": "2.0.6",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 7651846,
+  "downloadsWeekly": 7533727,
   "links": {
     "npm": "https://www.npmjs.com/package/@kobalte/core",
     "repository": "https://github.com/kobaltedev/kobalte",
@@ -171,10 +171,10 @@
   ],
   "verified": false,
   "reasons": [
-    "Stable release 2.1.2 admits Solid 2 (`^2.0.0`).",
+    "Stable release 2.2.0 admits Solid 2 (`^2.0.0`).",
     "Static scan of the published code found no removed Solid 1 APIs."
   ],
-  "recommendedVersion": "2.1.2",
-  "solid2Version": "2.1.2",
+  "recommendedVersion": "2.2.0",
+  "solid2Version": "2.2.0",
   "solid2Tag": "latest"
 }

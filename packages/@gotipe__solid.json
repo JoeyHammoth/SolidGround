@@ -6,14 +6,26 @@
   "repository": "https://github.com/veniameen/gotipe",
   "lines": [
     {
-      "version": "0.1.1",
+      "version": "0.1.7",
       "tag": "latest",
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": ">=1.8.0 <2",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": false,
+      "publishedAt": "2026-12-28T11:54:07.730Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.1.1",
+      "tag": null,
       "stability": "stable",
       "phase": "stable",
       "solidRange": ">=1.8",
       "parsed": true,
       "admitsSolid2": true,
-      "clean": false,
+      "clean": null,
       "publishedAt": "2026-11-17T20:47:29.508Z",
       "deprecated": false
     },
@@ -55,14 +67,14 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-28T11:33:10.957Z",
+  "checkedAt": "2026-12-29T11:00:06.218Z",
   "tested": {
     "solid": "2.0.6",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 27,
+  "downloadsWeekly": 233,
   "links": {
     "npm": "https://www.npmjs.com/package/@gotipe/solid",
     "repository": "https://github.com/veniameen/gotipe",
@@ -74,10 +86,10 @@
   ],
   "verified": false,
   "reasons": [
-    "Stable release 0.1.0 admits Solid 2 (`>=1.8`).",
+    "Stable release 0.1.1 admits Solid 2 (`>=1.8`).",
     "The published code has not been statically scanned yet."
   ],
   "recommendedVersion": "0.1.1",
   "solid2Version": "0.1.1",
-  "solid2Tag": "latest"
+  "solid2Tag": null
 }
