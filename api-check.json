@@ -1,12 +1,10 @@
 {
   "schemaVersion": 1,
-  "ok": false,
-  "checkedAt": "2026-12-28T14:05:32Z",
+  "ok": true,
+  "checkedAt": "2026-12-29T13:27:09Z",
   "base": "https://joeyhammoth.github.io/SolidGround",
-  "endpoints": 7,
-  "problems": [
-    "/api/v1/api-check.json: recorded at 2026-12-27T11:42:49Z, 26 hours ago; the live API job has not recorded a check within 26 hours"
-  ],
+  "endpoints": 8,
+  "problems": [],
   "fixture": {
     "status": "stale",
     "lastRun": "2026-12-17T10:54:53.452Z",
