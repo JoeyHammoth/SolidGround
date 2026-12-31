@@ -31,7 +31,7 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2026-12-30T10:47:30.079Z",
+  "checkedAt": "2026-12-31T10:58:07.667Z",
   "tested": {
     "solid": "2.0.6",
     "solidNext": "2.0.0-rc.23",
@@ -51,7 +51,7 @@
   "verified": false,
   "reasons": [
     "The package is deprecated on npm.",
-    "No release has been published for 26 months."
+    "No release has been published for 27 months."
   ],
   "recommendedVersion": "1.0.0",
   "solid2Version": "1.0.0",
