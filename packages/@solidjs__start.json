@@ -6,7 +6,7 @@
   "repository": "https://github.com/solidjs/solid-start",
   "lines": [
     {
-      "version": "2.2.6",
+      "version": "2.2.7",
       "tag": "latest",
       "stability": "stable",
       "phase": "stable",
@@ -14,6 +14,18 @@
       "parsed": true,
       "admitsSolid2": false,
       "clean": false,
+      "publishedAt": "2027-01-01T18:36:47.505Z",
+      "deprecated": false
+    },
+    {
+      "version": "2.2.6",
+      "tag": null,
+      "stability": "stable",
+      "phase": "stable",
+      "solidRange": "^1.9.15",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
       "publishedAt": "2026-12-28T00:56:21.808Z",
       "deprecated": false
     },
@@ -114,18 +126,6 @@
       "deprecated": false
     },
     {
-      "version": "2.0.5",
-      "tag": null,
-      "stability": "stable",
-      "phase": "stable",
-      "solidRange": "^1.9.15",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-09-10T20:37:16.909Z",
-      "deprecated": false
-    },
-    {
       "version": "2.0.0-rc.10",
       "tag": "rc",
       "stability": "prerelease",
@@ -199,14 +199,14 @@
   },
   "smokeAt": null,
   "shipsTypes": false,
-  "checkedAt": "2027-01-01T11:07:36.897Z",
+  "checkedAt": "2027-01-02T10:25:35.903Z",
   "tested": {
     "solid": "2.0.6",
     "solidNext": "2.0.0-rc.23",
     "rules": "2026.11.1",
     "tool": "0.1.0"
   },
-  "downloadsWeekly": 248152,
+  "downloadsWeekly": 243158,
   "links": {
     "npm": "https://www.npmjs.com/package/@solidjs/start",
     "repository": "https://github.com/solidjs/solid-start",
@@ -216,8 +216,8 @@
   "confidence": [],
   "verified": false,
   "reasons": [
-    "The newest stable release 2.2.6 declares `^1.9.15` and does not admit Solid 2.",
-    "Published code in 2.2.6 imports APIs that Solid 2 removed (see static findings)."
+    "The newest stable release 2.2.7 declares `^1.9.15` and does not admit Solid 2.",
+    "Published code in 2.2.7 imports APIs that Solid 2 removed (see static findings)."
   ],
   "recommendedVersion": null,
   "solid2Version": null,

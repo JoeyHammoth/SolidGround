@@ -55,7 +55,7 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2027-01-01T11:07:36.897Z",
+  "checkedAt": "2027-01-02T10:25:35.903Z",
   "tested": {
     "solid": "2.0.6",
     "solidNext": "2.0.0-rc.23",
@@ -72,7 +72,7 @@
   "confidence": [],
   "verified": false,
   "reasons": [
-    "No release has been published for 27 months."
+    "No release has been published for 28 months."
   ],
   "recommendedVersion": null,
   "solid2Version": null,

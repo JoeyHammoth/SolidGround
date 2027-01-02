@@ -6,8 +6,20 @@
   "repository": "https://github.com/ew-solid-ui/ew-solid-ui",
   "lines": [
     {
-      "version": "0.0.14-nightly.20261231",
+      "version": "0.0.14-nightly.20270101",
       "tag": "nightly",
+      "stability": "prerelease",
+      "phase": "dev",
+      "solidRange": "^1.9.0",
+      "parsed": true,
+      "admitsSolid2": false,
+      "clean": null,
+      "publishedAt": "2027-01-01T23:22:12.167Z",
+      "deprecated": false
+    },
+    {
+      "version": "0.0.14-nightly.20261231",
+      "tag": null,
       "stability": "prerelease",
       "phase": "dev",
       "solidRange": "^1.9.0",
@@ -90,7 +102,7 @@
       "deprecated": false
     },
     {
-      "version": "0.0.14-beta.18",
+      "version": "0.0.14-beta.20",
       "tag": "beta",
       "stability": "prerelease",
       "phase": "beta",
@@ -98,11 +110,11 @@
       "parsed": true,
       "admitsSolid2": false,
       "clean": null,
-      "publishedAt": "2026-12-31T14:04:04.150Z",
+      "publishedAt": "2027-01-02T09:49:14.061Z",
       "deprecated": false
     },
     {
-      "version": "0.0.14-beta.17",
+      "version": "0.0.14-beta.19",
       "tag": null,
       "stability": "prerelease",
       "phase": "beta",
@@ -110,19 +122,7 @@
       "parsed": true,
       "admitsSolid2": false,
       "clean": null,
-      "publishedAt": "2026-12-31T13:18:20.229Z",
-      "deprecated": false
-    },
-    {
-      "version": "0.0.14-beta.16",
-      "tag": null,
-      "stability": "prerelease",
-      "phase": "beta",
-      "solidRange": "^1.9.0",
-      "parsed": true,
-      "admitsSolid2": false,
-      "clean": null,
-      "publishedAt": "2026-12-31T09:54:18.193Z",
+      "publishedAt": "2027-01-01T12:02:48.026Z",
       "deprecated": false
     },
     {
@@ -151,7 +151,7 @@
   },
   "smokeAt": null,
   "shipsTypes": true,
-  "checkedAt": "2027-01-01T11:07:36.897Z",
+  "checkedAt": "2027-01-02T10:25:35.903Z",
   "tested": {
     "solid": "2.0.6",
     "solidNext": "2.0.0-rc.23",
